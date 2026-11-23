@@ -54,6 +54,13 @@ FEAT_SPLITS = {
                              ('46', 'pku51_xsub_seen46_unseen5', 'pku51_xsub_unseen5'))
         for k in (1, 2, 3)
     },
+    # Flora's Table 13 (Appendix): PURLS challenging splits with Flora's 1s-Shift-GCN features (flora_features/).
+    'hard': {
+        '40': ('ntu60_xsub_seen40_unseen20',  'configs/purls_flora/ntu60_xsub_unseen20.yaml',  31.1),
+        '30': ('ntu60_xsub_seen30_unseen30',  'configs/purls_flora/ntu60_xsub_unseen30.yaml',  35.7),
+        '80': ('ntu120_xsub_seen80_unseen40', 'configs/purls_flora/ntu120_xsub_unseen40.yaml', 40.1),
+        '60': ('ntu120_xsub_seen60_unseen60', 'configs/purls_flora/ntu120_xsub_unseen60.yaml', 29.0),
+    },
 }
 
 # KG files of other datasets, keyed by the NTU file they replace (same vocabulary, own class rules)
@@ -219,11 +226,12 @@ def main(name, trainer_cls, method_args=(), default_kg_mode='compose', label_key
     flora_from_method(opts) -> dict: extra Flora args derived from method options."""
     ap = argparse.ArgumentParser(description=f'{name} on Flora', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     ap.add_argument('--feat', default='star', choices=list(FEAT_SPLITS),
-                    help='skeleton features: star (1s-Shift-GCN) or synse (4s-Shift-GCN, Flora†); '
-                         'synse runs go to <out-root>/synse/')
+                    help='skeleton features: star (1s-Shift-GCN), synse (4s-Shift-GCN, Flora†), '
+                         'sadave (ST-GCN random), or hard (Flora 1s-Shift-GCN PURLS splits); '
+                         'non-star runs go to <out-root>/<feat>/')
     ap.add_argument('--tasks', nargs='+', default=['48', '110'],
                     choices=sorted({k for splits in FEAT_SPLITS.values() for k in splits}),
-                    help='splits to run (sadave: 55s1..55s3, 110s1..110s3, 46s1..46s3 = PKU-MMD I)')
+                    help='splits to run (hard: 40 30 80 60; sadave: 55s1..55s3, 110s1..110s3, 46s1..46s3)')
     ap.add_argument('--seeds', nargs='+', type=int, default=[1])
     out_default = DRIVE_OUT if os.path.isdir(os.path.dirname(DRIVE_OUT)) else os.path.join(HERE, 'output', 'nesy')
     ap.add_argument('--out-root', default=out_default)
