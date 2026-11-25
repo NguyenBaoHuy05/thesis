@@ -85,6 +85,21 @@ def embed_texts(tokenizer, text_encoder, texts, max_length, device, cache_path=N
     return emb
 
 
+def embed_primitives(tokenizer, text_encoder, texts, max_length, device, cache_path=None):
+    """embed_texts for primitive descriptions, which are never truncated.
+    Some configs use a short max_length (PKU STAR-SMIE: 5 tokens). Truncating "First, a. Then, b." there
+    makes a>b and b>a identical. If a description is longer than max_length, it is encoded at full
+    length; the first max_length token states and the pooled state of the full sentence are kept.
+    Identical to embed_texts when every description fits (all NTU configs)."""
+    import torch
+    n_tok = max(len(tokenizer(t).input_ids) for t in texts)
+    if n_tok <= max_length:
+        return embed_texts(tokenizer, text_encoder, texts, max_length, device, cache_path)
+    full_cache = cache_path.replace('.pt', f'_full{n_tok}.pt') if cache_path else None
+    full = embed_texts(tokenizer, text_encoder, texts, n_tok, device, full_cache)
+    return torch.cat((full[:, :max_length], full[:, -1:]), dim=1)
+
+
 def compose_semantics(kg, prim_emb, text_dim_total, weighting='uniform'):
     """(n, token, text_dim_total) class embeddings composed from primitive embeddings.
     prim_emb: (P, token, 768). Flora's class embedding is [csv-text ; llm-text] = 1536 wide,

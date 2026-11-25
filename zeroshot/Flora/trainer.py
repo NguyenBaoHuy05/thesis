@@ -85,7 +85,7 @@ class Trainer:
         kg_sem = None
         if kg is not None and self.args.kg_mode in ('compose', 'both'):
             import os
-            from kg_semantics import embed_texts, compose_semantics, compose_text_semantics, mask_half
+            from kg_semantics import embed_primitives, compose_semantics, compose_text_semantics, mask_half
             m = self.mapping_model
             kg_dir = os.path.dirname(os.path.abspath(self.args.kg_prims))
             p_stem = os.path.splitext(os.path.basename(self.args.kg_prims))[0]
@@ -96,7 +96,7 @@ class Trainer:
                     raise ValueError('kg_learned_gate currently supports kg_compose_at=post only')
                 prim_cache = os.path.join(kg_dir, f'{p_stem}_clip_L{self.args.max_length}.pt')
                 text_cache = os.path.join(kg_dir, f'{r_stem}_classtext_n{semantic_embeddings.shape[0]}_L{self.args.max_length}.pt')
-                prim_emb = embed_texts(m.tokenizer, m.text_encoder, kg.prim_text, self.args.max_length, 'cuda', prim_cache).to(semantic_embeddings.device)
+                prim_emb = embed_primitives(m.tokenizer, m.text_encoder, kg.prim_text, self.args.max_length, 'cuda', prim_cache).to(semantic_embeddings.device)
                 text_sem = compose_text_semantics(kg, m.tokenizer, m.text_encoder, self.args.max_length, width, 'cuda', text_cache)
                 idf_sem = compose_semantics(kg, prim_emb, width, weighting='idf')
                 self.kg_gate_text = mask_half(text_sem.to(semantic_embeddings.device, semantic_embeddings.dtype), self.args.kg_compose_half)
@@ -107,13 +107,13 @@ class Trainer:
                 # same two branches as the learned gate, with a constant 0.5 instead of a trained sigmoid
                 prim_cache = os.path.join(kg_dir, f'{p_stem}_clip_L{self.args.max_length}.pt')
                 text_cache = os.path.join(kg_dir, f'{r_stem}_classtext_n{semantic_embeddings.shape[0]}_L{self.args.max_length}.pt')
-                prim_emb = embed_texts(m.tokenizer, m.text_encoder, kg.prim_text, self.args.max_length, 'cuda', prim_cache).to(semantic_embeddings.device)
+                prim_emb = embed_primitives(m.tokenizer, m.text_encoder, kg.prim_text, self.args.max_length, 'cuda', prim_cache).to(semantic_embeddings.device)
                 text_sem = compose_text_semantics(kg, m.tokenizer, m.text_encoder, self.args.max_length, width, 'cuda', text_cache)
                 idf_sem = compose_semantics(kg, prim_emb, width, weighting='idf')
                 kg_sem = 0.5 * text_sem.to(idf_sem.device, idf_sem.dtype) + 0.5 * idf_sem
             elif self.args.kg_compose_src == 'avg':
                 cache = os.path.join(kg_dir, f'{p_stem}_clip_L{self.args.max_length}.pt')
-                prim_emb = embed_texts(m.tokenizer, m.text_encoder, kg.prim_text, self.args.max_length, 'cuda', cache).to(semantic_embeddings.device)
+                prim_emb = embed_primitives(m.tokenizer, m.text_encoder, kg.prim_text, self.args.max_length, 'cuda', cache).to(semantic_embeddings.device)
                 weighting = 'idf' if self.args.kg_compose_idf else 'uniform'
                 kg_sem = compose_semantics(kg, prim_emb, width, weighting=weighting)
             else:

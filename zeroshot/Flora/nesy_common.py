@@ -61,6 +61,30 @@ FEAT_SPLITS = {
         '80': ('ntu120_xsub_seen80_unseen40', 'configs/purls_flora/ntu120_xsub_unseen40.yaml', 40.1),
         '60': ('ntu120_xsub_seen60_unseen60', 'configs/purls_flora/ntu120_xsub_unseen60.yaml', 29.0),
     },
+    # Flora's Table 10 (Appendix): NTU-60 Xview and NTU-120 Xset with STAR features. Flora released only the
+    # 55/5 Xview config; the others copy the Xsub config of the same split.
+    'xview': {
+        '55':  ('ntu60_xview_seen55_unseen5',   'configs/star/ntu60_xview_unseen5.yaml',  85.2),
+        '48':  ('ntu60_xview_seen48_unseen12',  'configs/star/ntu60_xview_unseen12.yaml', 64.9),
+        '110': ('ntu120_xset_seen110_unseen10', 'configs/star/ntu120_xset_unseen10.yaml', 76.0),
+        '96':  ('ntu120_xset_seen96_unseen24',  'configs/star/ntu120_xset_unseen24.yaml', 63.7),
+    },
+    # Flora's Table 11 (Appendix): PKU-MMD I basic splits with STAR features (configs copy the released
+    # STAR-SMIE PKU config). 'v' = Xview.
+    'pku': {
+        '46':  ('pku51_xsub_seen46_unseen5',   'configs/star/pku51_xsub_unseen5.yaml',   79.1),
+        '39':  ('pku51_xsub_seen39_unseen12',  'configs/star/pku51_xsub_unseen12.yaml',  55.4),
+        '46v': ('pku51_xview_seen46_unseen5',  'configs/star/pku51_xview_unseen5.yaml',  76.3),
+        '39v': ('pku51_xview_seen39_unseen12', 'configs/star/pku51_xview_unseen12.yaml', 58.7),
+    },
+    # Flora's Table 12 (Appendix): STAR-SMIE random splits with Shift-GCN features. Flora reports only the
+    # mean over the three splits (ZSL 85.1 NTU-60, 76.5 PKU-MMD I); splits 2-3 reuse the split-1 config.
+    'starsmie': {
+        f'{n}s{k}': (f'{task}_starsmie_split{k}', f'configs/starsmie_random_split/{cfg}_split{k}.yaml', float('nan'))
+        for n, task, cfg in (('55', 'ntu60_xsub_seen55_unseen5', 'ntu60_xsub_unseen5'),
+                             ('46', 'pku51_xsub_seen46_unseen5', 'pku51_xsub_unseen5'))
+        for k in (1, 2, 3)
+    },
 }
 
 # KG files of other datasets, keyed by the NTU file they replace (same vocabulary, own class rules)
@@ -227,11 +251,13 @@ def main(name, trainer_cls, method_args=(), default_kg_mode='compose', label_key
     ap = argparse.ArgumentParser(description=f'{name} on Flora', formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     ap.add_argument('--feat', default='star', choices=list(FEAT_SPLITS),
                     help='skeleton features: star (1s-Shift-GCN), synse (4s-Shift-GCN, Flora†), '
-                         'sadave (ST-GCN random), or hard (Flora 1s-Shift-GCN PURLS splits); '
+                         'sadave (ST-GCN random), hard (Flora 1s-Shift-GCN PURLS splits), '
+                         'xview (STAR NTU-60 Xview / NTU-120 Xset), pku (STAR PKU-MMD I), or starsmie (Shift-GCN random); '
                          'non-star runs go to <out-root>/<feat>/')
     ap.add_argument('--tasks', nargs='+', default=['48', '110'],
                     choices=sorted({k for splits in FEAT_SPLITS.values() for k in splits}),
-                    help='splits to run (hard: 40 30 80 60; sadave: 55s1..55s3, 110s1..110s3, 46s1..46s3)')
+                    help='splits to run (hard: 40 30 80 60; sadave: 55s1..55s3, 110s1..110s3, 46s1..46s3; '
+                         'xview: 55 48 110 96; pku: 46 39 46v 39v; starsmie: 55s1..55s3, 46s1..46s3)')
     ap.add_argument('--seeds', nargs='+', type=int, default=[1])
     out_default = DRIVE_OUT if os.path.isdir(os.path.dirname(DRIVE_OUT)) else os.path.join(HERE, 'output', 'nesy')
     ap.add_argument('--out-root', default=out_default)
@@ -384,7 +410,7 @@ def summarize_baselines(opts):
             for b in opts.baselines:
                 acc, _ = read_log(f'{opts.out_root}/{BASELINE_LABEL[b]}/{task}_{opts.setting}_seed{seed}')
                 st[b] = stats(acc) if acc else None
-            if not (st['none'] and st['compose']):
+            if not (st.get('none') and st.get('compose')):
                 continue
             rows.append(dict(split=short, seed=seed, paper=paper if opts.setting == 'ZSL' else float('nan'),
                              none_best=st['none']['best'], compose_best=st['compose']['best'],
