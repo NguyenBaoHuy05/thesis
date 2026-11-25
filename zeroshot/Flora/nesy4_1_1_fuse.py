@@ -19,7 +19,6 @@ Chạy: python nesy4_1_1_fuse.py --tasks 48 110 --seeds 1 --no-baselines        
       python nesy4_1_1_fuse.py --fuse-adaptive 0                                        (bước 1 + 2)
 """
 import json
-import os
 
 import nesy_common as C
 
@@ -90,11 +89,14 @@ class FuseTrainer(ForbidTrainer):
         self.logger.info(msg + '   (* = unseen)')
 
 
+def prepare_seq_kg(opts):
+    pku_only = all(C.SPLITS[split][0].startswith('pku51_') for split in opts.tasks)
+    build_seq_kg(pku_only=pku_only)
+
+
 if __name__ == '__main__':
-    if not (os.path.exists(DST_PRIMS) and os.path.exists(DST_RULES)):
-        build_seq_kg()
     C.main('seqkg_forbid_fuse', FuseTrainer, default_kg_mode='compose',
-           prepare=lambda opts: build_seq_kg(),
+           prepare=prepare_seq_kg,
            defaults=dict(kg_prims=DST_PRIMS, kg_rules=DST_RULES),
            method_args=[
                ('--forbid-lam', dict(type=float, default=1.0, help='sem = r + lam * (r - f)')),

@@ -25,8 +25,8 @@ $Lanes = [ordered]@{
             '--feat pku --tasks 46 39 46v 39v --setting GZSL',
             '--feat starsmie --tasks 46s1 46s2 46s3 --setting GZSL',
             # SA-DVAE PKU split 3 (max_length 20) had truncated primitive descriptions before embed_primitives
-            '--feat sadave --tasks 46s3 --no-baselines',
-            '--feat sadave --tasks 46s3 --no-baselines --setting GZSL')
+            '--feat sadave --tasks 46s3 --out-root output/nesy/pku_full_primitives',
+            '--feat sadave --tasks 46s3 --out-root output/nesy/pku_full_primitives --setting GZSL')
     'C' = @('--feat synse --tasks 55 48 110 96 --low-shot --percentage 0.05',
             '--feat synse --tasks 55 48 110 96 --low-shot --percentage 0.5')
 }

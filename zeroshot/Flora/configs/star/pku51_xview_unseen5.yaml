@@ -1,9 +1,9 @@
-# Not released by Flora: copy of starsmie_random_split/pku51_xsub_unseen5_split1.yaml with task / data / num_class changed.
+# Adapted from Flora's PKU STAR-SMIE split 1 for the STAR basic protocol.
 # seed
 seed: 1 
 
 # output_dir
-out_dir: output/star/pku51_xview_seen46_unseen5
+out_dir: output/star/pku_text_l30/pku51_xview_seen46_unseen5
 
 # dataset
 task_name: pku51_xview_seen46_unseen5
@@ -57,7 +57,7 @@ num_worker: 32
 
 # semantics data path
 semantic_path: semantics
-max_length: 5   
+max_length: 30  # Fits every PKU class description with CLIP's special tokens.
 topk: 3  
 mixed_weights: [0.4, 0.4]  
 

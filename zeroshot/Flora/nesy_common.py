@@ -356,6 +356,8 @@ def main(name, trainer_cls, method_args=(), default_kg_mode='compose', label_key
     # ---- parent: the grid
     if opts.feat != 'star':
         opts.out_root = os.path.join(opts.out_root, opts.feat)   # keep SynSE runs and baselines apart from STAR ones
+    if opts.feat == 'pku':
+        opts.out_root = os.path.join(opts.out_root, 'text_l30')  # do not reuse STAR basic runs with truncated text
     if opts.low_shot:
         opts.out_root = os.path.join(opts.out_root, f'lowshot{opts.percentage:g}')   # never mix with full-data runs
     feat_dir = os.path.dirname(data_path(SPLITS[opts.tasks[0]][0]))

@@ -34,10 +34,11 @@ def _sentence(desc):
     return desc[0].lower() + desc[1:] if desc else desc
 
 
-def build_seq_kg(verbose=True):
-    """Build the NTU SeqKG and, when kg_rules_pku51_v2.json exists, the PKU-MMD one. Returns the NTU paths."""
-    _build_seq_kg(SRC_PRIMS, SRC_RULES, DST_PRIMS, DST_RULES, verbose)
-    if os.path.exists(PKU_SRC_RULES):
+def build_seq_kg(verbose=True, *, pku_only=False):
+    """Build the available SeqKG files, or only PKU-MMD for a PKU-only run."""
+    if not pku_only:
+        _build_seq_kg(SRC_PRIMS, SRC_RULES, DST_PRIMS, DST_RULES, verbose)
+    if pku_only or os.path.exists(PKU_SRC_RULES):
         _build_seq_kg(SRC_PRIMS, PKU_SRC_RULES, PKU_DST_PRIMS, PKU_DST_RULES, verbose)
     return DST_PRIMS, DST_RULES
 
