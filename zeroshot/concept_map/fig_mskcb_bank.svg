@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 548" width="1440" height="548" role="img" aria-label="MSK-CB 6-Axis 3D Skeleton Concept Bank and Grounding">
+  <defs>
+    <!-- Crisp minimalist arrowheads -->
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#334155"/>
+    </marker>
+
+    <!-- Reusable 3D Perspective Floor Plane (centered at 0,0) -->
+    <g id="floor-3d">
+      <polygon points="-58,8 28,8 58,-8 -28,-8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+      <line x1="-15" y1="8" x2="15" y2="-8" stroke="#E2E8F0" stroke-width="0.7"/>
+      <line x1="-43" y1="0" x2="43" y2="0" stroke="#E2E8F0" stroke-width="0.7"/>
+    </g>
+
+    <!-- Wider 3D Floor Plane for Two-Person / Sequence -->
+    <g id="floor-wide">
+      <polygon points="-86,8 56,8 86,-8 -56,-8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+      <line x1="-38" y1="8" x2="-8" y2="-8" stroke="#E2E8F0" stroke-width="0.7"/>
+      <line x1="10" y1="8" x2="40" y2="-8" stroke="#E2E8F0" stroke-width="0.7"/>
+      <line x1="-71" y1="0" x2="71" y2="0" stroke="#E2E8F0" stroke-width="0.7"/>
+    </g>
+
+    <style>
+      .sans { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
+      .serif-it { font-family: 'Times New Roman', Georgia, serif; font-style: italic; }
+      .bone { fill: none; stroke: #334155; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .bone-dim { fill: none; stroke: #94A3B8; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+      .bone-ghost { fill: none; stroke: #CBD5E1; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .jnt { fill: #FFFFFF; stroke: #1E293B; stroke-width: 1.4; }
+    </style>
+  </defs>
+
+  <!-- Pure White Paper Background -->
+  <rect x="0" y="0" width="1440" height="548" fill="#FFFFFF"/>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION (a): 6 ORTHOGONAL SEMANTIC-KINEMATIC AXES (OPEN WHITE PAPER)  -->
+  <!-- ===================================================================== -->
+  <text x="24" y="32" class="sans" font-size="16.5" font-weight="700" fill="#111111">(a) Six Semantic-Kinematic Axes of MSK-CB (<tspan class="serif-it">P</tspan> = 72)</text>
+  <line x1="24" y1="43" x2="1416" y2="43" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Subtle Hairline Column Dividers for the 6 Open Panels (232px each: 24..1416) -->
+  <line x1="256" y1="54" x2="256" y2="256" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="488" y1="54" x2="488" y2="256" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="720" y1="54" x2="720" y2="256" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="952" y1="54" x2="952" y2="256" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="1184" y1="54" x2="1184" y2="256" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- ==================== 1. TOPOLOGY (10) : cx = 140 ==================== -->
+  <text x="140" y="70" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#111111">1. Topology <tspan font-weight="400" fill="#525252">(10)</tspan></text>
+  <use href="#floor-3d" x="140" y="218"/>
+  <!-- Symmetry midline -->
+  <line x1="140" y1="86" x2="140" y2="218" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <!-- NTU-25 Anatomical Skeleton: Bilateral Asymmetric -->
+  <g>
+    <!-- Spine + Pelvis + Shoulders -->
+    <polyline points="140,104 140,115 140,136 140,158" class="bone"/>
+    <line x1="122" y1="117" x2="158" y2="117" class="bone"/>
+    <line x1="129" y1="158" x2="151" y2="158" class="bone"/>
+    <!-- Left arm (passive) -->
+    <polyline points="122,117 110,141 120,154" class="bone-dim"/>
+    <!-- Right arm (active, highlighted teal) -->
+    <polyline points="158,117 178,124 190,100" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Legs -->
+    <polyline points="129,158 122,188 118,215 111,218" class="bone"/>
+    <polyline points="151,158 158,188 162,215 169,218" class="bone"/>
+    <!-- Head & Joints -->
+    <circle cx="140" cy="96" r="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+    <circle cx="140" cy="117" r="2.6" class="jnt"/>
+    <circle cx="140" cy="137" r="2.3" class="jnt"/>
+    <circle cx="140" cy="158" r="2.6" class="jnt"/>
+    <circle cx="122" cy="117" r="2.4" class="jnt"/>
+    <circle cx="158" cy="117" r="2.4" class="jnt"/>
+    <circle cx="110" cy="141" r="2.2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+    <circle cx="120" cy="154" r="2.4" fill="#94A3B8"/>
+    <circle cx="178" cy="124" r="2.6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+    <circle cx="190" cy="100" r="3.4" fill="#0F766E"/>
+    <circle cx="122" cy="188" r="2.4" class="jnt"/>
+    <circle cx="158" cy="188" r="2.4" class="jnt"/>
+  </g>
+  <text x="96" y="144" text-anchor="end" class="sans" font-size="9.5" fill="#64748B">hold</text>
+  <text x="195" y="96" class="sans" font-size="9.5" font-weight="700" fill="#0F766E">active</text>
+  <text x="140" y="246" text-anchor="middle" class="sans" font-size="10.8" fill="#404040">Limb &amp; body coordination</text>
+
+  <!-- ==================== 2. ZONE (12) : cx = 372 ==================== -->
+  <text x="372" y="70" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#111111">2. Zone <tspan font-weight="400" fill="#525252">(12)</tspan></text>
+  <use href="#floor-3d" x="348" y="218"/>
+  <!-- Clean Horizontal Spatial Reference Planes (minimalist thin dashed rules, NO colored boxes!) -->
+  <line x1="286" y1="88" x2="466" y2="88" stroke="#0F766E" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="286" y1="112" x2="466" y2="112" stroke="#0F766E" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="286" y1="152" x2="466" y2="152" stroke="#0F766E" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <line x1="286" y1="210" x2="466" y2="210" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3 3"/>
+  <text x="466" y="84" text-anchor="end" class="sans" font-size="9.2" fill="#0F766E">overhead</text>
+  <text x="466" y="108" text-anchor="end" class="sans" font-size="9.2" fill="#0F766E">face / head</text>
+  <text x="466" y="148" text-anchor="end" class="sans" font-size="9.2" fill="#0F766E">workspace</text>
+  <text x="466" y="206" text-anchor="end" class="sans" font-size="9.2" fill="#64748B">floor / foot</text>
+  <!-- Skeleton showing spatial zone targets -->
+  <g>
+    <polyline points="348,112 348,122 348,142 348,162" class="bone"/>
+    <line x1="331" y1="124" x2="365" y2="124" class="bone"/>
+    <line x1="338" y1="162" x2="358" y2="162" class="bone"/>
+    <!-- Left arm into workspace zone -->
+    <polyline points="331,124 318,144 334,142" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right arm into overhead zone -->
+    <polyline points="365,124 380,106 368,84" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Legs -->
+    <polyline points="338,162 332,190 328,215 322,218" class="bone"/>
+    <polyline points="358,162 364,190 368,215 374,218" class="bone"/>
+    <circle cx="348" cy="104" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+    <circle cx="348" cy="124" r="2.4" class="jnt"/>
+    <circle cx="348" cy="162" r="2.4" class="jnt"/>
+    <circle cx="332" cy="190" r="2.2" class="jnt"/>
+    <circle cx="364" cy="190" r="2.2" class="jnt"/>
+    <!-- Subtle concentric target rings at active zones -->
+    <circle cx="368" cy="84" r="6" fill="none" stroke="#0F766E" stroke-width="1.1"/>
+    <circle cx="368" cy="84" r="2.8" fill="#0F766E"/>
+    <circle cx="334" cy="142" r="6" fill="none" stroke="#0F766E" stroke-width="1.1"/>
+    <circle cx="334" cy="142" r="2.8" fill="#0F766E"/>
+  </g>
+  <text x="372" y="246" text-anchor="middle" class="sans" font-size="10.8" fill="#404040">Body-relative spatial zone</text>
+
+  <!-- ==================== 3. DYNAMICS (15) : cx = 604 ==================== -->
+  <text x="604" y="70" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#111111">3. Dynamics <tspan font-weight="400" fill="#525252">(15)</tspan></text>
+  <use href="#floor-3d" x="594" y="218"/>
+  <!-- Multi-frame ghost motion trail of swinging arm -->
+  <polyline points="602,126 574,108 556,94" class="bone-ghost"/>
+  <polyline points="602,126 608,104 620,88" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Velocity trajectory curve -->
+  <path d="M 552 90 Q 614 72 666 112" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr-b)"/>
+  <!-- Dynamic throwing/striking skeleton -->
+  <g>
+    <polyline points="592,110 590,124 587,144 584,162" class="bone"/>
+    <line x1="576" y1="126" x2="604" y2="124" class="bone"/>
+    <line x1="574" y1="162" x2="594" y2="162" class="bone"/>
+    <polyline points="576,126 558,144 548,160" class="bone-dim"/>
+    <polyline points="604,124 636,124 666,120" fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="574,162 560,190 548,215 540,218" class="bone"/>
+    <polyline points="594,162 612,190 626,215 634,218" class="bone"/>
+    <circle cx="592" cy="102" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+    <circle cx="590" cy="125" r="2.4" class="jnt"/>
+    <circle cx="584" cy="162" r="2.4" class="jnt"/>
+    <circle cx="636" cy="124" r="2.5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6"/>
+    <circle cx="666" cy="120" r="3.4" fill="#1D4ED8"/>
+    <circle cx="560" cy="190" r="2.2" class="jnt"/>
+    <circle cx="612" cy="190" r="2.2" class="jnt"/>
+  </g>
+  <text x="660" y="140" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#1D4ED8">velocity</text>
+  <text x="604" y="246" text-anchor="middle" class="sans" font-size="10.8" fill="#404040">Trajectory &amp; speed profile</text>
+
+  <!-- ==================== 4. INTERACTION (13) : cx = 836 ==================== -->
+  <text x="836" y="70" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#111111">4. Interaction <tspan font-weight="400" fill="#525252">(13)</tspan></text>
+  <use href="#floor-wide" x="836" y="218"/>
+  <g>
+    <!-- Person A (left) -->
+    <polyline points="784,112 784,162" class="bone"/>
+    <line x1="774" y1="124" x2="794" y2="124" class="bone"/>
+    <line x1="776" y1="162" x2="792" y2="162" class="bone"/>
+    <polyline points="794,124 816,136 832,136" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="774,124 764,146 768,162" class="bone-dim"/>
+    <polyline points="776,162 770,190 766,216" class="bone"/>
+    <polyline points="792,162 798,190 802,216" class="bone"/>
+    <circle cx="784" cy="104" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+    <circle cx="784" cy="124" r="2.3" class="jnt"/>
+    <circle cx="784" cy="162" r="2.3" class="jnt"/>
+
+    <!-- Person B (right) -->
+    <polyline points="888,112 888,162" class="bone-dim"/>
+    <line x1="878" y1="124" x2="898" y2="124" class="bone-dim"/>
+    <line x1="880" y1="162" x2="896" y2="162" class="bone-dim"/>
+    <polyline points="878,124 856,136 840,136" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="898,124 908,146 904,162" class="bone-dim"/>
+    <polyline points="880,162 874,190 870,216" class="bone-dim"/>
+    <polyline points="896,162 902,190 906,216" class="bone-dim"/>
+    <circle cx="888" cy="104" r="7.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+  </g>
+  <!-- Contact / Affordance ring -->
+  <circle cx="836" cy="136" r="11" fill="none" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <circle cx="836" cy="136" r="3" fill="#B91C1C"/>
+  <line x1="812" y1="112" x2="860" y2="112" stroke="#B91C1C" stroke-width="1.4" marker-start="url(#arr-r)" marker-end="url(#arr-r)"/>
+  <text x="836" y="246" text-anchor="middle" class="sans" font-size="10.8" fill="#404040">Contact, object &amp; social</text>
+
+  <!-- ==================== 5. TEMPORAL (6) : cx = 1068 ==================== -->
+  <text x="1068" y="70" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#111111">5. Temporal <tspan font-weight="400" fill="#525252">(6)</tspan></text>
+  <!-- 3-Frame Temporal Evolution (light -> medium -> dark) -->
+  <!-- Frame t1 -->
+  <g fill="none" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1006" cy="104" r="6" fill="#FFFFFF"/>
+    <line x1="1006" y1="110" x2="1006" y2="146"/>
+    <polyline points="1006,120 994,136 994,148"/>
+    <polyline points="1006,120 1018,136 1020,148"/>
+    <polyline points="1006,146 999,168 996,184"/>
+    <polyline points="1006,146 1013,168 1016,184"/>
+  </g>
+  <!-- Frame t2 (peak) -->
+  <g fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1068" cy="104" r="6" fill="#FFFFFF"/>
+    <line x1="1068" y1="110" x2="1068" y2="146"/>
+    <polyline points="1068,120 1056,134 1056,146"/>
+    <polyline points="1068,120 1084,112 1092,94" stroke="#0F766E" stroke-width="2.3"/>
+    <polyline points="1068,146 1061,168 1058,184"/>
+    <polyline points="1068,146 1075,168 1078,184"/>
+  </g>
+  <circle cx="1092" cy="94" r="2.8" fill="#0F766E"/>
+  <!-- Frame t3 -->
+  <g fill="none" stroke="#1E293B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1130" cy="104" r="6" fill="#FFFFFF"/>
+    <line x1="1130" y1="110" x2="1130" y2="146"/>
+    <polyline points="1130,120 1118,136 1118,148"/>
+    <polyline points="1130,120 1142,134 1144,146"/>
+    <polyline points="1130,146 1123,168 1120,184"/>
+    <polyline points="1130,146 1137,168 1140,184"/>
+  </g>
+  <!-- Clean Time Axis & Velocity Envelope -->
+  <line x1="974" y1="214" x2="1162" y2="214" stroke="#334155" stroke-width="1.3" marker-end="url(#arr-k)"/>
+  <path d="M 980 214 Q 1020 214 1044 194 T 1092 194 Q 1116 214 1152 214" fill="none" stroke="#0F766E" stroke-width="1.9"/>
+  <text x="1006" y="227" text-anchor="middle" class="sans" font-size="9.5" fill="#94A3B8"><tspan class="serif-it">t</tspan><tspan dy="2" font-size="7.5">1</tspan></text>
+  <text x="1068" y="227" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#0F766E"><tspan class="serif-it">t</tspan><tspan dy="2" font-size="7.5">2</tspan></text>
+  <text x="1130" y="227" text-anchor="middle" class="sans" font-size="9.5" fill="#1E293B"><tspan class="serif-it">t</tspan><tspan dy="2" font-size="7.5">3</tspan></text>
+  <text x="1068" y="246" text-anchor="middle" class="sans" font-size="10.8" fill="#404040">Phase &amp; temporal rhythm</text>
+
+  <!-- ==================== 6. INTENT (16) : cx = 1300 ==================== -->
+  <text x="1300" y="70" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#111111">6. Intent <tspan font-weight="400" fill="#525252">(16)</tspan></text>
+  <!-- 3 Minimalist Action Silhouettes -->
+  <!-- Drink -->
+  <g fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1234" cy="112" r="6" fill="#FFFFFF"/>
+    <line x1="1234" y1="118" x2="1234" y2="156"/>
+    <polyline points="1234,128 1248,134 1242,116" stroke="#0F766E" stroke-width="2.2"/>
+    <polyline points="1234,156 1226,180 1224,198"/>
+    <polyline points="1234,156 1242,180 1244,198"/>
+  </g>
+  <text x="1234" y="214" text-anchor="middle" class="sans" font-size="9.5" fill="#525252">eating</text>
+  <!-- Greet -->
+  <g fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1300" cy="112" r="6" fill="#FFFFFF"/>
+    <line x1="1300" y1="118" x2="1300" y2="156"/>
+    <polyline points="1300,128 1288,144 1286,156"/>
+    <polyline points="1300,128 1314,116 1322,98" stroke="#1D4ED8" stroke-width="2.2"/>
+    <polyline points="1300,156 1292,180 1290,198"/>
+    <polyline points="1300,156 1308,180 1310,198"/>
+  </g>
+  <text x="1300" y="214" text-anchor="middle" class="sans" font-size="9.5" fill="#525252">greeting</text>
+  <!-- Fitness / Squat -->
+  <g fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="1366" cy="122" r="6" fill="#FFFFFF"/>
+    <line x1="1366" y1="128" x2="1360" y2="162"/>
+    <polyline points="1364,138 1380,142 1390,138" stroke="#B91C1C" stroke-width="2.2"/>
+    <polyline points="1360,162 1372,178 1364,198"/>
+    <polyline points="1360,162 1348,178 1350,198"/>
+  </g>
+  <text x="1366" y="214" text-anchor="middle" class="sans" font-size="9.5" fill="#525252">fitness</text>
+  <!-- Clean thin horizontal bracket -->
+  <path d="M 1218 221 L 1218 226 L 1382 226 L 1382 221" fill="none" stroke="#525252" stroke-width="1.1"/>
+  <text x="1300" y="246" text-anchor="middle" class="sans" font-size="10.8" fill="#404040">Behavioral goal domain</text>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION (b): OPEN 3-COLUMN REAL ACTION GROUNDING (NO BOX CLUTTER!)    -->
+  <!-- ===================================================================== -->
+  <text x="24" y="294" class="sans" font-size="16.5" font-weight="700" fill="#111111">(b) Multi-Axis Grounding on Real NTU-120 Actions</text>
+  <line x1="24" y1="305" x2="1416" y2="305" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Subtle vertical column hairlines aligned with Section (a) (x=488, x=952) -->
+  <line x1="488" y1="318" x2="488" y2="528" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="952" y1="318" x2="952" y2="528" stroke="#E5E7EB" stroke-width="1"/>
+
+  <!-- ==================== EXAMPLE 1: DRINK WATER (x=24..476) ==================== -->
+  <text x="24" y="334" class="sans" font-size="14" font-weight="700" fill="#111111">1. <tspan class="serif-it">Drink Water</tspan> <tspan font-size="11.5" font-weight="400" fill="#525252">(Single-Person)</tspan></text>
+  <use href="#floor-3d" x="92" y="502"/>
+  <!-- Ghost start arm + curved lift arrow -->
+  <polyline points="104,404 122,430 126,452" class="bone-ghost"/>
+  <path d="M 128 446 Q 142 414 114 384" fill="none" stroke="#0F766E" stroke-width="1.7" stroke-dasharray="4 2" marker-end="url(#arr-t)"/>
+  <!-- Drinking skeleton -->
+  <g>
+    <polyline points="92,390 92,448" class="bone"/>
+    <line x1="78" y1="404" x2="106" y2="404" class="bone"/>
+    <line x1="82" y1="448" x2="102" y2="448" class="bone"/>
+    <polyline points="78,404 66,428 64,450" class="bone-dim"/>
+    <polyline points="106,404 124,414 106,386" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="82,448 76,476 72,500" class="bone"/>
+    <polyline points="102,448 108,476 112,500" class="bone"/>
+    <circle cx="92" cy="382" r="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+    <circle cx="92" cy="404" r="2.3" class="jnt"/>
+    <circle cx="92" cy="448" r="2.3" class="jnt"/>
+    <circle cx="106" cy="386" r="3.2" fill="#0F766E"/>
+  </g>
+  <!-- Clean Open Typographic List (Zero boxes!) -->
+  <line x1="176" y1="364" x2="176" y2="508" stroke="#0F766E" stroke-width="2.4"/>
+  <text x="190" y="378" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Topology:</tspan><tspan fill="#404040">  Unilateral hand, head/neck</tspan></text>
+  <text x="190" y="402" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Zone:</tspan><tspan fill="#404040">  Mouth, nose &amp; face</tspan></text>
+  <text x="190" y="426" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Dynamics:</tspan><tspan fill="#404040">  Lift upward, pull inward</tspan></text>
+  <text x="190" y="450" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Interaction:</tspan><tspan fill="#404040">  Single-hand object hold</tspan></text>
+  <text x="190" y="474" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Temporal:</tspan><tspan fill="#404040">  Reach-and-retract</tspan></text>
+  <text x="190" y="498" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Intent:</tspan><tspan fill="#404040">  Eating &amp; drinking</tspan></text>
+
+  <!-- ==================== EXAMPLE 2: READING vs WRITING (x=504..938) ==================== -->
+  <text x="504" y="334" class="sans" font-size="14" font-weight="700" fill="#111111">2. <tspan class="serif-it" fill="#B91C1C">Reading</tspan> vs. <tspan class="serif-it" fill="#0F766E">Writing</tspan> <tspan font-size="11.5" font-weight="400" fill="#525252">(Fine-Grained Pair)</tspan></text>
+  <use href="#floor-wide" x="582" y="502"/>
+  <!-- Reading skeleton -->
+  <text x="544" y="362" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#B91C1C">Reading</text>
+  <g>
+    <polyline points="544,394 544,448" class="bone"/>
+    <line x1="532" y1="406" x2="556" y2="406" class="bone"/>
+    <line x1="536" y1="448" x2="552" y2="448" class="bone"/>
+    <polyline points="532,406 520,424 532,434" fill="none" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="556,406 568,424 556,434" fill="none" stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="536,448 532,476 530,500" class="bone"/>
+    <polyline points="552,448 556,476 558,500" class="bone"/>
+    <circle cx="544" cy="386" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+  </g>
+  <!-- Writing skeleton -->
+  <text x="622" y="362" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#0F766E">Writing</text>
+  <g>
+    <polyline points="622,394 622,448" class="bone"/>
+    <line x1="610" y1="406" x2="634" y2="406" class="bone"/>
+    <line x1="614" y1="448" x2="630" y2="448" class="bone"/>
+    <polyline points="610,406 598,424 610,434" class="bone-dim"/>
+    <polyline points="634,406 648,420 640,434 652,436" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="614,448 610,476 608,500" class="bone"/>
+    <polyline points="630,448 634,476 636,500" class="bone"/>
+    <circle cx="622" cy="386" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+    <circle cx="652" cy="436" r="2.8" fill="#0F766E"/>
+  </g>
+  <!-- Clean Open Typographic Contrast (Zero boxes!) -->
+  <line x1="680" y1="364" x2="680" y2="508" stroke="#1D4ED8" stroke-width="2.4"/>
+  <text x="694" y="378" class="sans" font-size="11.5" font-weight="700" fill="#64748B">Shared</text>
+  <text x="694" y="396" class="sans" font-size="11" fill="#64748B">Front workspace · Head tilt · Paper/office</text>
+
+  <text x="694" y="426" class="sans" font-size="11.5" font-weight="700" fill="#B91C1C">Reading only</text>
+  <text x="694" y="444" class="sans" font-size="11" fill="#404040">Bilateral sym. · Static hold · Stationary</text>
+
+  <text x="694" y="474" class="sans" font-size="11.5" font-weight="700" fill="#0F766E">Writing only</text>
+  <text x="694" y="492" class="sans" font-size="11" fill="#404040">Bilateral asym. · Fine wrist · Cont. flow</text>
+
+  <!-- ==================== EXAMPLE 3: PUSHING OTHER PERSON (x=968..1416) ==================== -->
+  <text x="968" y="334" class="sans" font-size="14" font-weight="700" fill="#111111">3. <tspan class="serif-it">Pushing Other Person</tspan> <tspan font-size="11.5" font-weight="400" fill="#525252">(Two-Person)</tspan></text>
+  <use href="#floor-wide" x="1044" y="502"/>
+  <!-- Ghost initial upright target torso -->
+  <line x1="1084" y1="398" x2="1076" y2="448" class="bone-ghost"/>
+  <g>
+    <!-- Pusher -->
+    <polyline points="1008,392 1004,448" class="bone"/>
+    <line x1="998" y1="406" x2="1014" y2="406" class="bone"/>
+    <polyline points="1014,406 1062,406" fill="none" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round"/>
+    <polyline points="1004,448 990,476 984,500" class="bone"/>
+    <polyline points="1004,448 1018,476 1024,500" class="bone"/>
+    <circle cx="1008" cy="384" r="7.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.9"/>
+    <circle cx="1062" cy="406" r="3" fill="#B91C1C"/>
+    <!-- Pushed Person (leaning back) -->
+    <polyline points="1090,396 1076,450" class="bone-dim"/>
+    <polyline points="1084,412 1068,426" class="bone-dim"/>
+    <polyline points="1076,450 1066,476 1062,500" class="bone-dim"/>
+    <polyline points="1076,450 1090,476 1098,500" class="bone-dim"/>
+    <circle cx="1090" cy="388" r="7.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+  </g>
+  <!-- Forward thrust vector -->
+  <line x1="1016" y1="394" x2="1062" y2="394" stroke="#B91C1C" stroke-width="1.9" marker-end="url(#arr-r)"/>
+
+  <!-- Clean Open Typographic List (Zero boxes!) -->
+  <line x1="1138" y1="364" x2="1138" y2="508" stroke="#B91C1C" stroke-width="2.4"/>
+  <text x="1152" y="378" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Topology:</tspan><tspan fill="#404040">  Two-person directed, bilat. sym.</tspan></text>
+  <text x="1152" y="402" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Zone:</tspan><tspan fill="#404040">  Interpersonal gap, forward reach</tspan></text>
+  <text x="1152" y="426" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Dynamics:</tspan><tspan fill="#404040">  Push outward, ballistic strike</tspan></text>
+  <text x="1152" y="450" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Interaction:</tspan><tspan fill="#404040">  Aggressive contact</tspan></text>
+  <text x="1152" y="474" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Temporal:</tspan><tspan fill="#404040">  Single impulsive event</tspan></text>
+  <text x="1152" y="498" class="sans" font-size="11.5"><tspan font-weight="700" fill="#111111">Intent:</tspan><tspan fill="#404040">  Conflict &amp; aggression</tspan></text>
+</svg>

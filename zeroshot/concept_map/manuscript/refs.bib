@@ -1,0 +1,509 @@
+% Bibliography for CODA (Neural Networks submission).
+% Reuses verified ZSAR / skeleton / Elsevier entries and adds verified references
+% for Concept Bottleneck Models, CLIP embedding anisotropy, low-rank adaptation,
+% flow matching / DiT, IDF specificity weighting, and selective classification.
+
+% ---------------------------------------------------------------- Skeleton ZSAR
+
+@inproceedings{reVISE17,
+  author    = {Tsai, Yao-Hung Hubert and Huang, Liang-Kang and Salakhutdinov, Ruslan},
+  title     = {Learning Robust Visual-Semantic Embeddings},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  year      = {2017}
+}
+
+@inproceedings{jpose19,
+  author    = {Wray, Michael and Larlus, Diane and Csurka, Gabriela and Damen, Dima},
+  title     = {Fine-Grained Action Retrieval Through Multiple Parts-of-Speech Embeddings},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2019}
+}
+
+@inproceedings{cadavae19,
+  author    = {Sch{\"o}nfeld, Edgar and Ebrahimi, Sayna and Sinha, Samarth and Darrell, Trevor and Akata, Zeynep},
+  title     = {Generalized Zero- and Few-Shot Learning via Aligned Variational Autoencoders},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019}
+}
+
+@inproceedings{synse21,
+  author    = {Gupta, Pranay and Sharma, Divyanshu and Sarvadevabhatla, Ravi Kiran},
+  title     = {Syntactically Guided Generative Embeddings for Zero-Shot Skeleton Action Recognition},
+  booktitle = {Proceedings of the IEEE International Conference on Image Processing (ICIP)},
+  year      = {2021}
+}
+
+@inproceedings{smie23,
+  author    = {Zhou, Yujie and Qiang, Wenwen and Rao, Anyi and Lin, Ning and Su, Bing and Wang, Jiaqi},
+  title     = {Zero-shot Skeleton-based Action Recognition via Mutual Information Estimation and Maximization},
+  booktitle = {Proceedings of the 31st ACM International Conference on Multimedia (ACM MM)},
+  year      = {2023}
+}
+
+@inproceedings{gzssar23,
+  author    = {Li, Ming-Zhe and Jia, Zhen and Zhang, Zhang and Ma, Zhanyu and Wang, Liang},
+  title     = {Multi-Semantic Fusion Model for Generalized Zero-Shot Skeleton-Based Action Recognition},
+  booktitle = {Proceedings of the International Conference on Image and Graphics (ICIG)},
+  year      = {2023}
+}
+
+@inproceedings{purls24,
+  author    = {Zhu, Anqi and Ke, Qiuhong and Gong, Mingming and Bailey, James},
+  title     = {Part-aware Unified Representation of Language and Skeleton for Zero-shot Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2024}
+}
+
+@inproceedings{savae24,
+  author    = {Li, Sheng-Wei and Wei, Zi-Xiang and Chen, Wei-Jie and Yu, Yi-Hsin and Yang, Chih-Yuan and Hsu, Jane Yung-jen},
+  title     = {{SA-DVAE}: Improving Zero-Shot Skeleton-Based Action Recognition by Disentangled Variational Autoencoders},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2024}
+}
+
+@inproceedings{star24,
+  author    = {Chen, Yang and Guo, Jingcai and He, Tian and Lu, Xiaocheng and Wang, Ling},
+  title     = {Fine-Grained Side Information Guided Dual-Prompts for Zero-Shot Skeleton Action Recognition},
+  booktitle = {Proceedings of the 32nd ACM International Conference on Multimedia (ACM MM)},
+  year      = {2024}
+}
+
+@article{starpp26,
+  author    = {Chen, Yang and Guo, Jingcai and Li, Miaoge and Rao, Zhijie and Guo, Song},
+  title     = {{STAR++}: Region-Aware Conditional Semantics via Interpretable Side Information for Zero-Shot Skeleton Action Recognition},
+  journal   = {IEEE Transactions on Circuits and Systems for Video Technology},
+  volume    = {36},
+  number    = {5},
+  pages     = {7168--7183},
+  year      = {2026},
+  doi       = {10.1109/TCSVT.2026.3651695}
+}
+
+@article{dvta25,
+  author    = {Kuang, Jidong and Wang, Hongsong and Han, Chaolei and Zhang, Yang and Gui, Jie},
+  title     = {Zero-Shot Skeleton-based Action Recognition with Dual Visual-Text Alignment},
+  journal   = {Pattern Recognition},
+  volume    = {171},
+  pages     = {112342},
+  year      = {2026},
+  doi       = {10.1016/j.patcog.2025.112342}
+}
+
+@article{infocpl25,
+  author    = {Xu, Haojun and Gao, Yan and Li, Jie and Gao, Xinbo},
+  title     = {An Information Compensation Framework for Zero-Shot Skeleton-based Action Recognition},
+  journal   = {IEEE Transactions on Multimedia},
+  volume    = {27},
+  pages     = {4882--4894},
+  year      = {2025},
+  doi       = {10.1109/TMM.2025.3543004}
+}
+
+@inproceedings{scople25,
+  author    = {Zhu, Anqi and Zhu, Jingmin and Bailey, James and Gong, Mingming and Ke, Qiuhong},
+  title     = {Semantic-guided Cross-Modal Prompt Learning for Skeleton-based Zero-shot Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {13876--13885},
+  year      = {2025}
+}
+
+@inproceedings{neuron25,
+  author    = {Chen, Yang and Guo, Jingcai and Guo, Song and Tao, Dacheng},
+  title     = {Neuron: Learning Context-Aware Evolving Representations for Zero-Shot Skeleton Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {8721--8730},
+  year      = {2025}
+}
+
+@inproceedings{fsvae25,
+  author    = {Wu, Wenhan and Guo, Zhishuai and Chen, Chen and Xue, Hongfei and Lu, Aidong},
+  title     = {Frequency-Semantic Enhanced Variational Autoencoder for Zero-Shot Skeleton-based Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2025}
+}
+
+@inproceedings{tdsm25,
+  author    = {Do, Jeonghyeok and Kim, Munchurl},
+  title     = {Bridging the Skeleton-Text Modality Gap: Diffusion-Powered Modality Alignment for Zero-shot Skeleton-based Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2025}
+}
+
+@article{amsf25,
+  author    = {Li, Ming-Zhe and Jia, Zhen and Zhang, Zhang and Li, Yaoning and Ma, Zhanyu and Wang, Liang},
+  title     = {Multi-View Knowledge Guided Semantic Prototype Learning for Generalized Zero-Shot Action Recognition},
+  journal   = {IEEE Transactions on Multimedia},
+  volume    = {27},
+  pages     = {9735--9748},
+  year      = {2025},
+  doi       = {10.1109/TMM.2025.3618570}
+}
+
+@inproceedings{flora26,
+  author    = {Chen, Yang and Li, Miaoge and Rao, Zhijie and Zeng, Deze and Guo, Song and Guo, Jingcai},
+  title     = {Learning by Neighbor-Aware Semantics, Deciding by Open-form Flows: Towards Robust Zero-Shot Skeleton Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Findings},
+  year      = {2026}
+}
+
+@inproceedings{skelcache,
+  author    = {Zhu, Jingmin and Zhu, Anqi and Rahmani, Hossein and Liu, Jun and Bennamoun, Mohammed and Ke, Qiuhong},
+  title     = {Boosting Skeleton-based Zero-Shot Action Recognition with Training-Free Test-Time Adaptation},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}
+
+@article{dynapurls,
+  author    = {Zhu, Jingmin and Zhu, Anqi and Bailey, James and Liu, Jun and Rahmani, Hossein and Bennamoun, Mohammed and Boussaid, Farid and Ke, Qiuhong},
+  title     = {{DynaPURLS}: Dynamic Refinement of Part-Aware Representations for Skeleton-Based Zero-Shot Action Recognition},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {48},
+  number    = {8},
+  pages     = {9659--9674},
+  year      = {2026},
+  doi       = {10.1109/TPAMI.2026.3680873}
+}
+
+@inproceedings{skeletoncontext,
+  author    = {Wang, Ning and Wu, Tieyue and Sharif, Naeha and Boussaid, Farid and Zhu, Guangming and Mei, Lin and Bennamoun, Mohammed and Zhang, Liang},
+  title     = {{SkeletonContext}: Skeleton-side Context Prompt Learning for Zero-Shot Skeleton-based Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}
+
+@inproceedings{genprior26,
+  author    = {Kuang, Jidong and Wang, Hongsong and Gui, Jie},
+  title     = {{GenPrior}: Unleashing Text-to-Motion Generative Priors for Zero-Shot Skeleton-based Action Recognition},
+  booktitle = {Proceedings of the 34th ACM International Conference on Multimedia (ACM MM)},
+  year      = {2026}
+}
+
+% ---------------------------------------------------------------- Skeleton Datasets & Backbones
+
+@inproceedings{ntu60,
+  author    = {Shahroudy, Amir and Liu, Jun and Ng, Tian-Tsong and Wang, Gang},
+  title     = {{NTU RGB+D}: A Large Scale Dataset for {3D} Human Activity Analysis},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2016}
+}
+
+@article{ntu120,
+  author    = {Liu, Jun and Shahroudy, Amir and Perez, Mauricio and Wang, Gang and Duan, Ling-Yu and Kot, Alex C.},
+  title     = {{NTU RGB+D 120}: A Large-Scale Benchmark for {3D} Human Activity Understanding},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {42},
+  number    = {10},
+  pages     = {2684--2701},
+  year      = {2020}
+}
+
+@inproceedings{stgcn18,
+  author    = {Yan, Sijie and Xiong, Yuanjun and Lin, Dahua},
+  title     = {Spatial Temporal Graph Convolutional Networks for Skeleton-Based Action Recognition},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2018}
+}
+
+@inproceedings{agcn19,
+  author    = {Shi, Lei and Zhang, Yifan and Cheng, Jian and Lu, Hanqing},
+  title     = {Two-Stream Adaptive Graph Convolutional Networks for Skeleton-Based Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019}
+}
+
+@inproceedings{shiftgcn,
+  author    = {Cheng, Ke and Zhang, Yifan and He, Xiangyu and Chen, Weihan and Cheng, Jian and Lu, Hanqing},
+  title     = {Skeleton-Based Action Recognition With Shift Graph Convolutional Network},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2020}
+}
+
+@inproceedings{ctrgcn21,
+  author    = {Chen, Yuxin and Zhang, Ziqi and Yuan, Chunfeng and Li, Bing and Deng, Ying and Hu, Weiming},
+  title     = {Channel-wise Topology Refinement Graph Convolution for Skeleton-Based Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  year      = {2021}
+}
+
+% ---------------------------------------------------------------- Attributes, Concepts & CBMs
+
+@article{lampert14,
+  author    = {Lampert, Christoph H. and Nickisch, Hannes and Harmeling, Stefan},
+  title     = {Attribute-Based Classification for Zero-Shot Visual Object Categorization},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {36},
+  number    = {3},
+  pages     = {453--465},
+  year      = {2014}
+}
+
+@inproceedings{chao16,
+  author    = {Chao, Wei-Lun and Changpinyo, Soravit and Gong, Boqing and Sha, Fei},
+  title     = {An Empirical Study and Analysis of Generalized Zero-Shot Learning for Object Recognition in the Wild},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  year      = {2016}
+}
+
+@article{xian18,
+  author    = {Xian, Yongqin and Lampert, Christoph H. and Schiele, Bernt and Akata, Zeynep},
+  title     = {Zero-Shot Learning -- A Comprehensive Evaluation of the Good, the Bad and the Ugly},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  volume    = {41},
+  number    = {9},
+  pages     = {2251--2265},
+  year      = {2019}
+}
+
+@inproceedings{wang18kg,
+  author    = {Wang, Xiaolong and Ye, Yufei and Gupta, Abhinav},
+  title     = {Zero-shot Recognition via Semantic Embeddings and Knowledge Graphs},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2018}
+}
+
+@inproceedings{dgp19,
+  author    = {Kampffmeyer, Michael and Chen, Yinbo and Liang, Xiaodan and Wang, Hao and Zhang, Yujia and Xing, Eric P.},
+  title     = {Rethinking Knowledge Graph Propagation for Zero-Shot Learning},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2019}
+}
+
+@inproceedings{koh20cbm,
+  author    = {Koh, Pang Wei and Nguyen, Thao and Tang, Yew Siang and Mussmann, Stephen and Pierson, Emma and Kim, Been and Liang, Percy},
+  title     = {Concept Bottleneck Models},
+  booktitle = {Proceedings of the 37th International Conference on Machine Learning (ICML)},
+  year      = {2020}
+}
+
+@inproceedings{clip21,
+  author    = {Radford, Alec and Kim, Jong Wook and Hallacy, Chris and Ramesh, Aditya and Goh, Gabriel and Agarwal, Sandhini and Sastry, Girish and Askell, Amanda and Mishkin, Pamela and Clark, Jack and Krueger, Gretchen and Sutskever, Ilya},
+  title     = {Learning Transferable Visual Models From Natural Language Supervision},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning (ICML)},
+  year      = {2021}
+}
+
+@inproceedings{zarlenga22cem,
+  author    = {Espinosa Zarlenga, Mateo and Barbiero, Pietro and Ciravegna, Gabriele and Marra, Giuseppe and Giannini, Francesco and Diligenti, Michelangelo and Shams, Zohreh and Precioso, Frederic and Melacci, Stefano and Weller, Adrian and Li{\`o}, Pietro and Jamnik, Mateja},
+  title     = {Concept Embedding Models: Beyond the Accuracy-Explainability Trade-Off},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022}
+}
+
+@inproceedings{oikarinen23lfcbm,
+  author    = {Oikarinen, Tuomas and Das, Subhro and Nguyen, Lam M. and Weng, Tsui-Wei},
+  title     = {Label-Free Concept Bottleneck Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{yang23labo,
+  author    = {Yang, Yue and Panagopoulou, Artemis and Zhou, Shenghao and Jin, Daniel and Callison-Burch, Chris and Yatskar, Mark},
+  title     = {Language in a Bottle: Language Model Guided Concept Bottlenecks for Interpretable Image Classification},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {19187--19197},
+  year      = {2023}
+}
+
+@inproceedings{yuksekgonul23pcbm,
+  author    = {Yuksekgonul, Mert and Wang, Maggie and Zou, James},
+  title     = {Post-hoc Concept Bottleneck Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{menon23vcd,
+  author    = {Menon, Sachit and Vondrick, Carl},
+  title     = {Visual Classification via Description from Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{srivastava24vlgcbm,
+  author    = {Srivastava, Divyansh and Yan, Ge and Weng, Tsui-Wei},
+  title     = {{VLG-CBM}: Training Concept Bottleneck Models with Vision-Language Guidance},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024}
+}
+
+@inproceedings{pcbear,
+  author    = {Lee, Jongseo and Lee, Wooil and Park, Gyeong-Moon and Kim, Seong Tae and Choi, Jinwoo},
+  title     = {{PCBEAR}: Pose Concept Bottleneck for Explainable Action Recognition},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) Workshops},
+  pages     = {2690--2699},
+  year      = {2025}
+}
+
+@inproceedings{dance25,
+  author    = {Lee, Jongseo and Lee, Wooil and Park, Gyeong-Moon and Kim, Seong Tae and Choi, Jinwoo},
+  title     = {Disentangled Concepts Speak Louder Than Words: Explainable Video Action Recognition},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}
+
+@inproceedings{andolfi25,
+  author    = {Andolfi, Luca and Giunchiglia, Eleonora},
+  title     = {Right for the Right Reasons: Avoiding Reasoning Shortcuts via Prototypical Neurosymbolic {AI}},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}
+
+@article{marconato26,
+  author    = {Marconato, Emanuele and Bortolotti, Samuele and van Krieken, Emile and Morettin, Paolo and Umili, Elena and Vergari, Antonio and Tsamoura, Efthymia and Passerini, Andrea and Teso, Stefano},
+  title     = {Symbol Grounding in Neuro-Symbolic {AI}: A Gentle Introduction to Reasoning Shortcuts},
+  journal   = {Journal of Artificial Intelligence Research},
+  volume    = {86},
+  pages     = {40},
+  year      = {2026},
+  doi       = {10.1613/jair.1.22389}
+}
+
+% ---------------------------------------------------------------- Embedding Geometry, Adaptation, Flow & Selective Prediction
+
+@inproceedings{mu18allbutthetop,
+  author    = {Mu, Jiaqi and Bhat, Suma and Viswanath, Pramod},
+  title     = {All-but-the-Top: Simple and Effective Postprocessing for Word Representations},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018}
+}
+
+@inproceedings{ethayarajh19,
+  author    = {Ethayarajh, Kawin},
+  title     = {How Contextual are Contextualized Word Representations? Comparing the Geometry of {BERT}, {ELMo}, and {GPT-2} Embeddings},
+  booktitle = {Proceedings of the Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {55--65},
+  year      = {2019}
+}
+
+@inproceedings{liang22mindgap,
+  author    = {Liang, Victor Weixin and Zhang, Yuhui and Kwon, Yongchan and Yeung, Serena and Zou, James},
+  title     = {Mind the Gap: Understanding the Modality Gap in Multi-modal Contrastive Representation Learning},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022}
+}
+
+@inproceedings{hu22lora,
+  author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title     = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+
+@inproceedings{lipman23fm,
+  author    = {Lipman, Yaron and Chen, Ricky T. Q. and Ben-Hamu, Heli and Nickel, Maximilian and Le, Matt},
+  title     = {Flow Matching for Generative Modeling},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2023}
+}
+
+@inproceedings{peebles23dit,
+  author    = {Peebles, William and Xie, Saining},
+  title     = {Scalable Diffusion Models with Transformers},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {4195--4205},
+  year      = {2023}
+}
+
+@article{salton88tfidf,
+  author    = {Salton, Gerard and Buckley, Christopher},
+  title     = {Term-weighting approaches in automatic text retrieval},
+  journal   = {Information Processing \& Management},
+  volume    = {24},
+  number    = {5},
+  pages     = {513--523},
+  year      = {1988}
+}
+
+@inproceedings{hendrycks17baseline,
+  author    = {Hendrycks, Dan and Gimpel, Kevin},
+  title     = {A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2017}
+}
+
+@inproceedings{geifman17selective,
+  author    = {Geifman, Yonatan and El-Yaniv, Ran},
+  title     = {Selective Classification for Deep Neural Networks},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2017}
+}
+
+% ---------------------------------------------------------------- Neural Networks (Elsevier) & Related Author Works
+
+@article{gao23glimpse,
+  author    = {Gao, Xuehao and Du, Shaoyi and Yang, Yang},
+  title     = {Glimpse and focus: Global and local-scale graph convolution network for skeleton-based action recognition},
+  journal   = {Neural Networks},
+  volume    = {167},
+  pages     = {551--558},
+  year      = {2023},
+  doi       = {10.1016/j.neunet.2023.07.051}
+}
+
+@article{wu25adaptive,
+  author    = {Wu, Cong and Wu, Xiao-Jun and Xu, Tianyang and Kittler, Josef},
+  title     = {Adaptive pooling with dual-stage fusion for skeleton-based action recognition},
+  journal   = {Neural Networks},
+  volume    = {190},
+  pages     = {107615},
+  year      = {2025},
+  doi       = {10.1016/j.neunet.2025.107615}
+}
+
+@article{wang24pgzsl,
+  author    = {Wang, Yunyun and Mao, Jian and Guo, Chenguang and Chen, Songcan},
+  title     = {Contrastive prototype-guided generation for generalized zero-shot learning},
+  journal   = {Neural Networks},
+  volume    = {176},
+  pages     = {106324},
+  year      = {2024},
+  doi       = {10.1016/j.neunet.2024.106324}
+}
+
+@article{zhang23gemzsl,
+  author    = {Zhang, Haigang and Meng, Xianglong and Cao, Weipeng and Liu, Ye and Ming, Zhong and Yang, Jinfeng},
+  title     = {Graph embedding based multi-label Zero-shot Learning},
+  journal   = {Neural Networks},
+  volume    = {167},
+  pages     = {129--140},
+  year      = {2023},
+  doi       = {10.1016/j.neunet.2023.08.023}
+}
+
+@article{yu23nesy,
+  author    = {Yu, Dongran and Yang, Bo and Liu, Dayou and Wang, Hui and Pan, Shirui},
+  title     = {A survey on neural-symbolic learning systems},
+  journal   = {Neural Networks},
+  volume    = {166},
+  pages     = {105--126},
+  year      = {2023},
+  doi       = {10.1016/j.neunet.2023.06.028}
+}
+
+@inproceedings{nguyen2026multi,
+  title     = {{Multi-view Based Neuro-symbolic Approach for Facial Action Unit Recognition}},
+  author    = {Nguyen, Quoc-Trung and Vu, Chau and Tran, Dung and others},
+  booktitle = {Proceedings of 39th International Conference on Industrial, Engineering and Other Applications of Applied Intelligent Systems (IEA/AIE 2026), Part II},
+  pages     = {266--278},
+  year      = {2026},
+  doi       = {10.1007/978-981-92-2891-1\_21}
+}
+
+@article{nguyen2026feature,
+  title     = {{Feature Learning by Induction}},
+  author    = {Nguyen, Hien D. and Sakama, Chiaki},
+  journal   = {New Generation Computing},
+  volume    = {44},
+  number    = {4},
+  pages     = {29},
+  year      = {2026},
+  doi       = {10.1007/s00354-026-00333-9}
+}
+
+@inproceedings{phan2026neuro,
+  title     = {Neuro-symbolic framework for domain specific knowledge graph construction with {LLM}-based entity recognition},
+  author    = {Phan, Doan Thai Binh and Dang, Dung V. and Tran, Dung and others},
+  booktitle = {Proceedings of the 25th International Conference on New Trends in Intelligent Software Methodologies, Tools and Techniques (SoMeT 2026)},
+  pages     = {54--63},
+  year      = {2026},
+  doi       = {10.3233/FAIA260723}
+}

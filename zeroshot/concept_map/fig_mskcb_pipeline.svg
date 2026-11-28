@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 336" width="1440" height="336" role="img" aria-label="MSK-CB Zero-Shot Construction Pipeline">
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#1A1A1A"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arr-o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#B45309"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.6 L 9 5 L 1 8.4 z" fill="#0F766E"/>
+    </marker>
+    <style>
+      .sans { font-family: Arial, Helvetica, 'Liberation Sans', sans-serif; }
+      .math { font-family: 'Times New Roman', Georgia, serif; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- White Paper Canvas -->
+  <rect x="0" y="0" width="1440" height="336" fill="#FFFFFF"/>
+
+  <!-- Outer Frame -->
+  <rect x="16" y="16" width="1408" height="304" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.6"/>
+  <text x="34" y="44" class="sans" font-size="17" font-weight="700" fill="#111111">Zero-Shot Construction Pipeline of Multi-Axis Concept Bank (MSK-CB)</text>
+  <text x="1406" y="44" text-anchor="end" class="sans" font-size="11.5" font-weight="700" fill="#0F766E">No Skeleton Data · No Split Leakage</text>
+  <line x1="30" y1="56" x2="1410" y2="56" stroke="#1A1A1A" stroke-width="1.1"/>
+
+  <!-- Discovery Inputs -->
+  <rect x="36" y="80" width="170" height="58" rx="3" fill="#FAFAFA" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="121" y="105" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#111111">6-Axis Taxonomy</text>
+  <text x="121" y="123" text-anchor="middle" class="sans" font-size="11" fill="#525252">Biomechanics prompt</text>
+
+  <rect x="36" y="154" width="170" height="58" rx="3" fill="#FAFAFA" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="121" y="179" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#111111">Zero-Shot Rules</text>
+  <text x="121" y="197" text-anchor="middle" class="sans" font-size="11" fill="#525252">No class-name leakage</text>
+
+  <!-- LLM Discovery -->
+  <rect x="242" y="98" width="132" height="96" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.7"/>
+  <text x="308" y="140" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#1E3A8A">LLM</text>
+  <text x="308" y="159" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#1E3A8A">Discovery</text>
+
+  <!-- Concept Bank (P=72) -->
+  <rect x="408" y="72" width="212" height="168" rx="3" fill="#F8FAFC" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="514" y="93" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#111111">Concept Bank (<tspan class="math">P</tspan> = 72)</text>
+  <line x1="420" y1="101" x2="608" y2="101" stroke="#E5E7EB" stroke-width="1"/>
+
+  <text x="488" y="119" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#14532D">Topology</text>
+  <rect x="494" y="109" width="60" height="12" fill="#DCFCE7" stroke="#15803D" stroke-width="1.1"/>
+  <text x="560" y="119" class="sans" font-size="10" font-weight="700" fill="#14532D">10</text>
+
+  <text x="488" y="140" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#134E4A">Zone</text>
+  <rect x="494" y="130" width="72" height="12" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.1"/>
+  <text x="572" y="140" class="sans" font-size="10" font-weight="700" fill="#134E4A">12</text>
+
+  <text x="488" y="161" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#1E3A8A">Dynamics</text>
+  <rect x="494" y="151" width="90" height="12" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.1"/>
+  <text x="590" y="161" class="sans" font-size="10" font-weight="700" fill="#1E3A8A">15</text>
+
+  <text x="488" y="182" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#7C2D12">Interaction</text>
+  <rect x="494" y="172" width="78" height="12" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.1"/>
+  <text x="578" y="182" class="sans" font-size="10" font-weight="700" fill="#7C2D12">13</text>
+
+  <text x="488" y="203" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#475569">Temporal</text>
+  <rect x="494" y="193" width="36" height="12" fill="#F1F5F9" stroke="#64748B" stroke-width="1.1"/>
+  <text x="536" y="203" class="sans" font-size="10" font-weight="700" fill="#475569">6</text>
+
+  <text x="488" y="224" text-anchor="end" class="sans" font-size="10.5" font-weight="600" fill="#881337">Intent</text>
+  <rect x="494" y="214" width="96" height="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.1"/>
+  <text x="596" y="224" class="sans" font-size="10" font-weight="700" fill="#881337">16</text>
+
+  <!-- Class Names Input -->
+  <rect x="656" y="204" width="136" height="46" rx="3" fill="#FAFAFA" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="724" y="225" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#111111">Class Names</text>
+  <text x="724" y="241" text-anchor="middle" class="sans" font-size="10.5" fill="#525252">Seen &amp; Unseen</text>
+
+  <!-- LLM Class Annotation -->
+  <rect x="656" y="98" width="136" height="74" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.7"/>
+  <text x="724" y="131" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#1E3A8A">LLM Class</text>
+  <text x="724" y="149" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#1E3A8A">Annotation</text>
+
+  <!-- Initial Concept Graph -->
+  <rect x="826" y="98" width="142" height="74" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.5"/>
+  <text x="897" y="129" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#111111">Initial Graph</text>
+  <text x="897" y="148" text-anchor="middle" class="sans" font-size="10.8" fill="#525252">6–12 concepts / class</text>
+
+  <!-- Overlap Audit -->
+  <rect x="1004" y="98" width="152" height="74" rx="3" fill="#FFFBEB" stroke="#B45309" stroke-width="1.7"/>
+  <text x="1080" y="128" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#92400E">Overlap Audit</text>
+  <text x="1080" y="148" text-anchor="middle" class="sans" font-size="10.8" fill="#92400E">Jaccard ≥ 0.75 pairs</text>
+
+  <!-- Verified MSK-CB Output -->
+  <rect x="1194" y="76" width="212" height="174" rx="3" fill="#F2FAF6" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="1300" y="100" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#0F766E">Verified MSK-CB</text>
+  <line x1="1208" y1="110" x2="1392" y2="110" stroke="#A7F3D0" stroke-width="1.2"/>
+
+  <rect x="1210" y="122" width="180" height="32" rx="2" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="1300" y="142" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#111111">0 Duplicate Class Vectors</text>
+
+  <rect x="1210" y="163" width="180" height="32" rx="2" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="1300" y="183" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#111111">0 Orphan Concepts</text>
+
+  <rect x="1210" y="204" width="180" height="32" rx="2" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="1300" y="224" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#0F766E">Fixed Binary Matrix <tspan class="math">W</tspan><tspan dy="2" font-size="8.5">req</tspan></text>
+
+  <!-- Revision Loop Label -->
+  <text x="988" y="232" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#B45309">Concept refinement pass</text>
+
+  <!-- Bottom Minimal Legend Bar -->
+  <line x1="30" y1="274" x2="1410" y2="274" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="42" y1="297" x2="74" y2="297" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#arr-k)"/>
+  <text x="82" y="301" class="sans" font-size="11.5" fill="#404040">Synthesis flow</text>
+
+  <line x1="204" y1="297" x2="236" y2="297" stroke="#B45309" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-o)"/>
+  <text x="244" y="301" class="sans" font-size="11.5" fill="#404040">Audit &amp; revision loop</text>
+
+  <line x1="406" y1="297" x2="438" y2="297" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-t)"/>
+  <text x="446" y="301" class="sans" font-size="11.5" fill="#404040">Final verified MSK-CB output</text>
+
+  <!-- ==================== ARROWS ==================== -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 206 109 L 224 109 L 224 130 L 240 130" stroke="#1A1A1A" stroke-width="1.7" marker-end="url(#arr-k)"/>
+    <path d="M 206 183 L 224 183 L 224 162 L 240 162" stroke="#1A1A1A" stroke-width="1.7" marker-end="url(#arr-k)"/>
+    <path d="M 374 146 L 406 146" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#arr-k)"/>
+    <path d="M 620 135 L 654 135" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#arr-k)"/>
+    <path d="M 724 204 L 724 174" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#arr-k)"/>
+    <path d="M 792 135 L 824 135" stroke="#1A1A1A" stroke-width="1.8" marker-end="url(#arr-k)"/>
+    <path d="M 968 135 L 1002 135" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-o)"/>
+    <path d="M 1080 172 L 1080 216 L 897 216 L 897 174" stroke="#B45309" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-o)"/>
+    <path d="M 1156 135 L 1192 135" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-t)"/>
+  </g>
+</svg>
