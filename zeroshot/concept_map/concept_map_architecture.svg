@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" role="img" aria-label="CMV-Concept + GF-CA Architecture Improved from Flora">
+  <defs>
+    <!-- Soft subtle elevation shadow for key cards -->
+    <filter id="card-shadow" x="-6%" y="-6%" width="114%" height="118%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+
+    <!-- Gradients for subtle polish -->
+    <linearGradient id="bg-panel-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#FFFBF0"/>
+    </linearGradient>
+    <linearGradient id="bg-panel-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F9FCF8"/>
+      <stop offset="100%" stop-color="#F3F8F3"/>
+    </linearGradient>
+    <linearGradient id="bg-flora" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6FDF9"/>
+      <stop offset="100%" stop-color="#EEF9F2"/>
+    </linearGradient>
+    <linearGradient id="bg-concept" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FBFF"/>
+    </linearGradient>
+    <linearGradient id="bg-arb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFFBF5"/>
+    </linearGradient>
+
+    <!-- Crisp Arrowhead Markers -->
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0369A1"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#BE123C"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+
+    <!-- Pure Vector Frozen Snowflake Icon (16x16 centered at 0,0) -->
+    <g id="icon-frozen">
+      <circle cx="0" cy="0" r="8.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
+      <g stroke="#0284C7" stroke-width="1.3" stroke-linecap="round">
+        <line x1="0" y1="-5.5" x2="0" y2="5.5"/>
+        <line x1="-4.8" y1="-2.75" x2="4.8" y2="2.75"/>
+        <line x1="-4.8" y1="2.75" x2="4.8" y2="-2.75"/>
+        <path d="M -1.5 -3.8 L 0 -2.6 L 1.5 -3.8" fill="none"/>
+        <path d="M -1.5 3.8 L 0 2.6 L 1.5 3.8" fill="none"/>
+        <path d="M -3.9 -0.6 L -2.3 -1.3 L -2.5 -3.0" fill="none"/>
+        <path d="M 3.9 0.6 L 2.3 1.3 L 2.5 3.0" fill="none"/>
+        <path d="M 3.9 -0.6 L 2.3 -1.3 L 2.5 -3.0" fill="none"/>
+        <path d="M -3.9 0.6 L -2.3 1.3 L -2.5 3.0" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Pure Vector Trainable Flame Icon (16x16 centered at 0,0) -->
+    <g id="icon-train">
+      <circle cx="0" cy="0" r="8.5" fill="#FFEDD5" stroke="#EA580C" stroke-width="1"/>
+      <path d="M 0.5 -5.8 C 2.8 -3.4 4.6 -1.4 4.2 1.4 C 3.9 3.8 2.1 5.4 0 5.4 C -2.4 5.4 -4.3 3.7 -4.2 1.2 C -4.1 -0.6 -3.0 -2.2 -1.7 -3.4 C -1.9 -1.9 -1.2 -1.0 -0.5 -1.1 C -0.9 -2.8 -0.4 -4.5 0.5 -5.8 Z" fill="#F97316"/>
+      <path d="M 0.2 -1.2 C 1.4 0.1 2.0 1.2 1.8 2.5 C 1.6 3.7 0.8 4.4 0 4.4 C -1.0 4.4 -1.8 3.6 -1.8 2.4 C -1.8 1.3 -0.9 0.3 0.2 -1.2 Z" fill="#FDE047"/>
+    </g>
+
+    <!-- Pure Vector Stick-Figure Skeleton Icon -->
+    <g id="icon-skeleton">
+      <circle cx="0" cy="-16" r="4.5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+      <line x1="0" y1="-11.5" x2="0" y2="3" stroke="#15803D" stroke-width="2" stroke-linecap="round"/>
+      <!-- Arms (dynamic pose) -->
+      <polyline points="-12,-3 -6,-8 0,-8 7,-10 12,-17" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Legs -->
+      <polyline points="-9,18 -4,10 0,3 5,10 9,18" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Key joints -->
+      <g fill="#15803D">
+        <circle cx="0" cy="-8" r="1.8"/>
+        <circle cx="-6" cy="-8" r="1.6"/>
+        <circle cx="-12" cy="-3" r="1.6"/>
+        <circle cx="7" cy="-10" r="1.6"/>
+        <circle cx="12" cy="-17" r="1.6"/>
+        <circle cx="0" cy="3" r="1.8"/>
+        <circle cx="-4" cy="10" r="1.6"/>
+        <circle cx="5" cy="10" r="1.6"/>
+      </g>
+    </g>
+
+    <!-- Pure Vector Document / Semantic Text Icon -->
+    <g id="icon-text">
+      <rect x="-11" y="-14" width="22" height="28" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.6"/>
+      <line x1="-6.5" y1="-7" x2="6.5" y2="-7" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="-6.5" y1="-1.5" x2="6.5" y2="-1.5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="-6.5" y1="3.5" x2="4" y2="3.5" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="-6.5" y1="8.5" x2="5.5" y2="8.5" stroke="#93C5FD" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <style>
+      .font-sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .font-math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; }
+      .panel-title { font-size: 19px; font-weight: 700; fill: #0F172A; }
+      .panel-sub { font-size: 12.5px; font-weight: 600; fill: #475569; }
+      .box-title { font-size: 13.5px; font-weight: 700; }
+      .node-title { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+      .node-sub { font-size: 10.5px; font-weight: 500; fill: #475569; }
+      .chip-text { font-size: 9.5px; font-weight: 700; }
+      .pill-text { font-size: 12.5px; font-weight: 700; }
+      .edge-label { font-size: 10.5px; font-weight: 600; fill: #334155; }
+      .legend-text { font-size: 11.5px; font-weight: 600; fill: #334155; }
+      .badge-text { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+      .math-it { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-style: italic; }
+      .math-rm { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-style: normal; }
+    </style>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="1600" height="1040" fill="#FFFFFF"/>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL (a): CMV-CONCEPT + GF-CA ARCHITECTURE (IMPROVED FROM FLORA)     -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="20" width="1552" height="556" rx="14" fill="url(#bg-panel-a)" stroke="#C9A227" stroke-width="2"/>
+
+  <!-- Panel (a) Header & Legend -->
+  <text x="44" y="49" class="font-sans panel-title">(a) CMV-Concept + GF-CA Architecture</text>
+  <rect x="394" y="31" width="184" height="24" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2"/>
+  <text x="486" y="47" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#0369A1">Improved upon Flora (CVPR 2026)</text>
+
+  <!-- Top-Right Compact Legend Pill -->
+  <rect x="852" y="29" width="704" height="28" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <use href="#icon-frozen" x="872" y="43"/>
+  <text x="886" y="47" class="font-sans legend-text">Frozen</text>
+
+  <use href="#icon-train" x="954" y="43"/>
+  <text x="968" y="47" class="font-sans legend-text">Trainable</text>
+
+  <rect x="1042" y="36" width="16" height="14" rx="3" fill="#EEF9F2" stroke="#15803D" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="1064" y="47" class="font-sans legend-text">Flora Backbone</text>
+
+  <rect x="1174" y="36" width="16" height="14" rx="3" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.4"/>
+  <text x="1196" y="47" class="font-sans legend-text">New Modules (CMV + GF-CA)</text>
+
+  <line x1="1378" y1="43" x2="1402" y2="43" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="1408" y="47" class="font-sans legend-text">Flow</text>
+
+  <line x1="1454" y1="43" x2="1478" y2="43" stroke="#0369A1" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+  <text x="1484" y="47" class="font-sans legend-text">Train / Prior</text>
+
+  <!-- ==================== SUB-CONTAINERS IN PANEL (a) ==================== -->
+  <!-- 1. Dual-Modal Group-Factorized Concept Head (Top-Middle, NEW) -->
+  <rect x="226" y="74" width="828" height="216" rx="10" fill="url(#bg-concept)" stroke="#0284C7" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="242" y="96" class="font-sans box-title" fill="#0369A1">Dual-Modal Group-Factorized Concept Head</text>
+  <rect x="546" y="82" width="136" height="18" rx="9" fill="#0284C7"/>
+  <text x="614" y="94.5" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">NEW · PH.1 &amp; STAGE 0</text>
+
+  <!-- 2. Concept-Grounded Cross-Modal VAE & Flora DiT (Bottom-Middle, FLORA + CMV) -->
+  <rect x="226" y="314" width="828" height="242" rx="10" fill="url(#bg-flora)" stroke="#15803D" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="242" y="336" class="font-sans box-title" fill="#166534">Concept-Grounded Cross-Modal VAE &amp; Flora DiT</text>
+  <rect x="576" y="322" width="160" height="18" rx="9" fill="#15803D"/>
+  <text x="656" y="334.5" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">FLORA BACKBONE + CMV</text>
+
+  <!-- 3. Uncertainty-Gated Differential Top-K Arbitration (Right, NEW) -->
+  <rect x="1094" y="74" width="462" height="482" rx="10" fill="url(#bg-arb)" stroke="#D97706" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <text x="1110" y="96" class="font-sans box-title" fill="#B45309">Uncertainty-Gated Differential Top-<tspan class="math-it">K</tspan> Arbitration</text>
+  <rect x="1450" y="82" width="90" height="18" rx="9" fill="#D97706"/>
+  <text x="1495" y="94.5" text-anchor="middle" class="font-sans badge-text" fill="#FFFFFF">NEW · GF-CA</text>
+
+  <!-- ========================= INPUT CARDS (LEFT) ======================== -->
+  <!-- Skeleton Input -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="342" width="150" height="82" rx="8" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  </g>
+  <use href="#icon-skeleton" x="66" y="382"/>
+  <text x="136" y="368" text-anchor="middle" class="font-sans node-title" fill="#14532D">Skeleton <tspan class="math-it">x</tspan><tspan dy="3" font-size="9">ske</tspan></text>
+  <text x="136" y="388" text-anchor="middle" class="font-sans node-sub">Shift-GCN</text>
+  <text x="136" y="406" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it" font-weight="700" fill="#14532D">f</tspan> ∈ ℝ<tspan dy="-3" font-size="8.5">256</tspan></text>
+  <use href="#icon-frozen" x="184" y="350"/>
+
+  <!-- Class Text Input -->
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="454" width="150" height="82" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  </g>
+  <use href="#icon-text" x="66" y="495"/>
+  <text x="136" y="478" text-anchor="middle" class="font-sans node-title" fill="#1E3A8A">Class Text <tspan class="math-it">T</tspan><tspan dy="3" font-size="9">c</tspan></text>
+  <text x="136" y="498" text-anchor="middle" class="font-sans node-sub">CLIP + Attune</text>
+  <text x="136" y="516" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it" font-weight="700" fill="#1E3A8A">A</tspan><tspan dy="3" font-size="8.5">c</tspan><tspan dy="-3"> ∈ ℝ</tspan><tspan dy="-3" font-size="8">(L+1)×1536</tspan></text>
+  <use href="#icon-frozen" x="184" y="462"/>
+
+  <!-- ============ MODULES: CONCEPT-GROUNDED CROSS-MODAL VAE & DiT ============ -->
+  <!-- Motion Encoder -->
+  <g filter="url(#card-shadow)">
+    <rect x="244" y="354" width="118" height="58" rx="7" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+  </g>
+  <text x="303" y="379" text-anchor="middle" class="font-sans node-title" fill="#14532D">Motion Encoder</text>
+  <text x="303" y="397" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it">E</tspan><tspan dy="2" font-size="8.5">m</tspan><tspan dy="-2"> (Ph.1)</tspan></text>
+  <use href="#icon-train" x="356" y="360"/>
+
+  <!-- Semantic Encoder -->
+  <g filter="url(#card-shadow)">
+    <rect x="244" y="466" width="118" height="58" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  </g>
+  <text x="303" y="491" text-anchor="middle" class="font-sans node-title" fill="#1E3A8A">Semantic Encoder</text>
+  <text x="303" y="509" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it">E</tspan><tspan dy="2" font-size="8.5">s</tspan><tspan dy="-2"> (Ph.1)</tspan></text>
+  <use href="#icon-train" x="356" y="472"/>
+
+  <!-- Latent Bars: mu_ske / z_1 -->
+  <g filter="url(#card-shadow)">
+    <rect x="408" y="363" width="10" height="40" rx="1.5" fill="#86EFAC" stroke="#15803D" stroke-width="1.2"/>
+    <rect x="418" y="363" width="10" height="40" rx="1.5" fill="#7DD3FC" stroke="#15803D" stroke-width="1.2"/>
+    <rect x="428" y="363" width="10" height="40" rx="1.5" fill="#86EFAC" stroke="#15803D" stroke-width="1.2"/>
+    <rect x="438" y="363" width="10" height="40" rx="1.5" fill="#7DD3FC" stroke="#15803D" stroke-width="1.2"/>
+  </g>
+  <text x="428" y="420" text-anchor="middle" class="font-sans node-title" font-size="12"><tspan class="math-it">μ</tspan><tspan dy="3" font-size="9">ske</tspan><tspan dy="-3">, </tspan><tspan class="math-it">z</tspan><tspan dy="3" font-size="9">1</tspan></text>
+
+  <!-- Latent Bars: mu_text / z_0 -->
+  <g filter="url(#card-shadow)">
+    <rect x="408" y="475" width="10" height="40" rx="1.5" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.2"/>
+    <rect x="418" y="475" width="10" height="40" rx="1.5" fill="#7DD3FC" stroke="#1D4ED8" stroke-width="1.2"/>
+    <rect x="428" y="475" width="10" height="40" rx="1.5" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.2"/>
+    <rect x="438" y="475" width="10" height="40" rx="1.5" fill="#7DD3FC" stroke="#1D4ED8" stroke-width="1.2"/>
+  </g>
+  <text x="428" y="532" text-anchor="middle" class="font-sans node-title" font-size="12"><tspan class="math-it">μ</tspan><tspan dy="3" font-size="9">text</tspan><tspan dy="-3">, </tspan><tspan class="math-it">z</tspan><tspan dy="3" font-size="9">0</tspan></text>
+
+  <!-- Cross-Modal Decoders -->
+  <g filter="url(#card-shadow)">
+    <rect x="504" y="410" width="142" height="58" rx="7" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  </g>
+  <text x="575" y="434" text-anchor="middle" class="font-sans node-title" fill="#78350F">Cross-Modal Decoders</text>
+  <text x="575" y="453" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it">L</tspan><tspan dy="2" font-size="8.5">rec</tspan><tspan dy="-2"> + </tspan><tspan class="math-it">λ</tspan><tspan dy="2" font-size="8.5">align</tspan><tspan dy="-2"> </tspan><tspan class="math-it">L</tspan><tspan dy="2" font-size="8.5">dist</tspan></text>
+  <use href="#icon-train" x="640" y="416"/>
+
+  <!-- DiT Flow Matching -->
+  <g filter="url(#card-shadow)">
+    <rect x="700" y="406" width="150" height="66" rx="7" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+  </g>
+  <text x="775" y="429" text-anchor="middle" class="font-sans node-title" fill="#064E3B">DiT Flow Matching</text>
+  <text x="775" y="447" text-anchor="middle" class="font-sans node-sub">Velocity <tspan class="math-it">v</tspan><tspan dy="2" font-size="8.5">θ</tspan><tspan dy="-2">(</tspan><tspan class="math-it">z</tspan><tspan dy="2" font-size="8.5">t</tspan><tspan dy="-2">, </tspan><tspan class="math-it">t</tspan><tspan>)</tspan></text>
+  <text x="775" y="463" text-anchor="middle" class="font-sans node-sub" fill="#047857">Phase 2 (<tspan class="math-it">L</tspan><tspan dy="2" font-size="8">fm</tspan><tspan dy="-2">)</tspan></text>
+  <use href="#icon-train" x="844" y="412"/>
+
+  <!-- Flow MSE -->
+  <g filter="url(#card-shadow)">
+    <rect x="900" y="410" width="134" height="58" rx="7" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+  </g>
+  <text x="967" y="434" text-anchor="middle" class="font-sans node-title">Flow MSE <tspan class="math-it">e</tspan><tspan dy="3" font-size="9">c</tspan></text>
+  <text x="967" y="453" text-anchor="middle" class="font-sans node-sub">MSE(<tspan class="math-it">v</tspan><tspan dy="2" font-size="8">θ</tspan><tspan dy="-2">, </tspan><tspan class="math-it">u</tspan><tspan dy="-3" font-size="8">c</tspan><tspan dy="3">)</tspan></text>
+
+  <!-- ============ MODULES: DUAL-MODAL GROUP-FACTORIZED CONCEPT HEAD ============ -->
+  <!-- Skeleton Skip -->
+  <g filter="url(#card-shadow)">
+    <rect x="244" y="118" width="110" height="46" rx="7" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.8"/>
+  </g>
+  <text x="299" y="138" text-anchor="middle" class="font-sans node-title" fill="#312E81">Skeleton Skip</text>
+  <text x="299" y="155" text-anchor="middle" class="font-sans node-sub">0.5 · MLP(<tspan class="math-it">f</tspan>)</text>
+  <use href="#icon-train" x="348" y="124"/>
+
+  <!-- VAE Latent Adapter -->
+  <g filter="url(#card-shadow)">
+    <rect x="244" y="194" width="110" height="54" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+  </g>
+  <text x="299" y="216" text-anchor="middle" class="font-sans node-title" fill="#0C4A6E">VAE Latent</text>
+  <text x="299" y="232" text-anchor="middle" class="font-sans node-title" fill="#0C4A6E">Adapter</text>
+  <text x="299" y="244" text-anchor="middle" class="font-sans" font-size="9.5" fill="#0369A1">768 → 256</text>
+  <use href="#icon-train" x="348" y="200"/>
+
+  <!-- Add Node: z_c -->
+  <circle cx="386" cy="180" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="386" y="185" text-anchor="middle" class="font-sans" font-size="16" font-weight="700" fill="#92400E">+</text>
+  <text x="386" y="211" text-anchor="middle" class="font-sans node-title" font-size="11.5"><tspan class="math-it">z</tspan><tspan dy="2" font-size="8.5">c</tspan></text>
+
+  <!-- Global Projection -->
+  <g filter="url(#card-shadow)">
+    <rect x="424" y="114" width="130" height="40" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+  </g>
+  <text x="489" y="132" text-anchor="middle" class="font-sans node-title" fill="#0C4A6E">Global Proj <tspan class="math-it">W</tspan><tspan dy="2" font-size="8">glob</tspan></text>
+  <text x="489" y="147" text-anchor="middle" class="font-sans" font-size="9.5" fill="#0369A1">Shared 256 → 768</text>
+  <use href="#icon-train" x="548" y="120"/>
+
+  <!-- 6 Low-Rank Axis Adapters -->
+  <g filter="url(#card-shadow)">
+    <rect x="424" y="166" width="130" height="110" rx="7" fill="#F8FAFC" stroke="#475569" stroke-width="1.6" stroke-dasharray="4 3"/>
+  </g>
+  <text x="489" y="183" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#1E293B">6 Axis Adapters (<tspan class="math-it">r</tspan>=64)</text>
+  <!-- 6 Color-Coded Axis Chips -->
+  <rect x="431" y="192" width="55" height="22" rx="4" fill="#DCFCE7" stroke="#15803D" stroke-width="1.2"/>
+  <text x="458.5" y="206.5" text-anchor="middle" class="font-sans chip-text" fill="#14532D">Topo (10)</text>
+
+  <rect x="492" y="192" width="55" height="22" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+  <text x="519.5" y="206.5" text-anchor="middle" class="font-sans chip-text" fill="#134E4A">Zone (12)</text>
+
+  <rect x="431" y="219" width="55" height="22" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.2"/>
+  <text x="458.5" y="233.5" text-anchor="middle" class="font-sans chip-text" fill="#1E3A8A">Dyn (15)</text>
+
+  <rect x="492" y="219" width="55" height="22" rx="4" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2"/>
+  <text x="519.5" y="233.5" text-anchor="middle" class="font-sans chip-text" fill="#7C2D12">Inter (13)</text>
+
+  <rect x="431" y="246" width="55" height="22" rx="4" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="458.5" y="260.5" text-anchor="middle" class="font-sans chip-text" fill="#475569">Temp (6)</text>
+
+  <rect x="492" y="246" width="55" height="22" rx="4" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.2"/>
+  <text x="519.5" y="260.5" text-anchor="middle" class="font-sans chip-text" fill="#881337">Intent (16)</text>
+  <use href="#icon-train" x="548" y="172"/>
+
+  <!-- Add Node: q_g -->
+  <circle cx="584" cy="180" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="584" y="185" text-anchor="middle" class="font-sans" font-size="16" font-weight="700" fill="#92400E">+</text>
+  <text x="584" y="211" text-anchor="middle" class="font-sans node-title" font-size="11.5"><tspan class="math-it">q</tspan><tspan dy="2" font-size="8.5">g</tspan></text>
+
+  <!-- Masked BCE Loss Pill -->
+  <rect x="614" y="106" width="128" height="28" rx="6" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="678" y="124" text-anchor="middle" class="font-sans" font-size="11" font-weight="700" fill="#881337">Ph.1 + St.0 Masked BCE</text>
+
+  <!-- Cosine Similarity -->
+  <g filter="url(#card-shadow)">
+    <rect x="622" y="154" width="112" height="52" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+  </g>
+  <text x="678" y="176" text-anchor="middle" class="font-sans node-title" fill="#0C4A6E">Cosine Sim</text>
+  <text x="678" y="195" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it">s</tspan><tspan dy="2" font-size="8">p</tspan><tspan dy="-2"> = ⟨</tspan><tspan class="math-it">q</tspan><tspan dy="2" font-size="8">g(p)</tspan><tspan dy="-2">, </tspan><tspan class="math-it">Ẽ</tspan><tspan dy="2" font-size="8">p</tspan><tspan dy="-2">⟩</tspan></text>
+
+  <!-- Centered CLIP E_p -->
+  <g filter="url(#card-shadow)">
+    <rect x="610" y="234" width="136" height="42" rx="7" fill="#FEF9C3" stroke="#A16207" stroke-width="1.6"/>
+  </g>
+  <text x="678" y="253" text-anchor="middle" class="font-sans node-title" font-size="11.5" fill="#713F12">Centered CLIP <tspan class="math-it">Ẽ</tspan><tspan dy="2" font-size="8.5">p</tspan></text>
+  <text x="678" y="269" text-anchor="middle" class="font-sans" font-size="9.5" fill="#854D0E">Norm(<tspan class="math-it">e</tspan><tspan dy="2" font-size="7.5">p</tspan><tspan dy="-2"> − ē) ∈ ℝ</tspan><tspan dy="-2" font-size="7.5">72×768</tspan></text>
+  <use href="#icon-frozen" x="740" y="240"/>
+
+  <!-- Calibrate & Tanh -->
+  <g filter="url(#card-shadow)">
+    <rect x="768" y="154" width="124" height="52" rx="7" fill="#FFEDD5" stroke="#C2410C" stroke-width="2"/>
+  </g>
+  <text x="830" y="176" text-anchor="middle" class="font-sans node-title" fill="#7C2D12">Calibrate &amp; Tanh</text>
+  <text x="830" y="195" text-anchor="middle" class="font-sans node-sub">4 tanh((<tspan class="math-it">s</tspan>−<tspan class="math-it">μ</tspan>)/4<tspan class="math-it">σ</tspan>)</text>
+
+  <!-- Train Stats -->
+  <g filter="url(#card-shadow)">
+    <rect x="776" y="234" width="108" height="42" rx="7" fill="#FEF9C3" stroke="#A16207" stroke-width="1.6"/>
+  </g>
+  <text x="830" y="253" text-anchor="middle" class="font-sans node-title" font-size="11.5" fill="#713F12">Train Stats</text>
+  <text x="830" y="269" text-anchor="middle" class="font-sans node-sub">per-concept <tspan class="math-it">μ</tspan><tspan dy="2" font-size="8">p</tspan><tspan dy="-2">, </tspan><tspan class="math-it">σ</tspan><tspan dy="2" font-size="8">p</tspan></text>
+
+  <!-- Output Vector z_sim (6-axis color-coded bars!) -->
+  <g filter="url(#card-shadow)">
+    <rect x="926" y="154" width="12" height="52" rx="1.5" fill="#86EFAC" stroke="#15803D" stroke-width="1.1"/>
+    <rect x="938" y="154" width="12" height="52" rx="1.5" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.1"/>
+    <rect x="950" y="154" width="12" height="52" rx="1.5" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.1"/>
+    <rect x="962" y="154" width="12" height="52" rx="1.5" fill="#FDBA74" stroke="#C2410C" stroke-width="1.1"/>
+    <rect x="974" y="154" width="12" height="52" rx="1.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.1"/>
+    <rect x="986" y="154" width="12" height="52" rx="1.5" fill="#FDA4AF" stroke="#BE123C" stroke-width="1.1"/>
+  </g>
+  <text x="962" y="226" text-anchor="middle" class="font-sans node-title" font-size="13"><tspan class="math-it">z</tspan><tspan dy="3" font-size="9.5">sim</tspan><tspan dy="-3"> ∈ ℝ</tspan><tspan dy="-3" font-size="8.5">72</tspan></text>
+  <text x="962" y="244" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#0369A1">Sub-Action Concepts</text>
+
+  <!-- ============ MODULES: DIFFERENTIAL TOP-K ARBITRATION (RIGHT) ============ -->
+  <!-- Concept Delta -->
+  <g filter="url(#card-shadow)">
+    <rect x="1246" y="148" width="126" height="60" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+  </g>
+  <text x="1309" y="173" text-anchor="middle" class="font-sans node-title" fill="#1E3A8A">Concept Delta</text>
+  <text x="1309" y="194" text-anchor="middle" class="font-sans node-sub">Δ<tspan class="math-it">s</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2"> = ⟨</tspan><tspan class="math-it">D</tspan><tspan>, </tspan><tspan class="math-it">z</tspan><tspan dy="2" font-size="8.5">sim</tspan><tspan dy="-2">⟩</tspan></text>
+
+  <!-- Diff Tensor D[c_k, c_1] -->
+  <g filter="url(#card-shadow)">
+    <rect x="1112" y="244" width="108" height="58" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/>
+  </g>
+  <text x="1166" y="269" text-anchor="middle" class="font-sans node-title" fill="#0C4A6E">Diff Tensor</text>
+  <text x="1166" y="289" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it" font-weight="700" fill="#0369A1">D</tspan>[<tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2">, </tspan><tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2">]</tspan></text>
+
+  <!-- Uncertainty Gate -->
+  <g filter="url(#card-shadow)">
+    <rect x="1246" y="312" width="126" height="60" rx="7" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  </g>
+  <text x="1309" y="337" text-anchor="middle" class="font-sans node-title" fill="#78350F">Uncertainty Gate</text>
+  <text x="1309" y="357" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it">g</tspan>(<tspan class="math-it">x</tspan>) = exp(−<tspan class="math-it">m</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">/</tspan><tspan class="math-it">τ</tspan>)</text>
+
+  <!-- Top-K Select -->
+  <g filter="url(#card-shadow)">
+    <rect x="1112" y="410" width="108" height="58" rx="7" fill="#FFEDD5" stroke="#C2410C" stroke-width="2"/>
+  </g>
+  <text x="1166" y="435" text-anchor="middle" class="font-sans node-title" fill="#7C2D12">Top-<tspan class="math-it">K</tspan> Select</text>
+  <text x="1166" y="454" text-anchor="middle" class="font-sans node-sub">{<tspan class="math-it">c</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">, …, </tspan><tspan class="math-it">c</tspan><tspan dy="2" font-size="8">K</tspan><tspan dy="-2">}</tspan></text>
+
+  <!-- Rel-Gap & Margin -->
+  <g filter="url(#card-shadow)">
+    <rect x="1246" y="410" width="126" height="58" rx="7" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/>
+  </g>
+  <text x="1309" y="434" text-anchor="middle" class="font-sans node-title" fill="#78350F">Rel-Gap &amp; Margin</text>
+  <text x="1309" y="454" text-anchor="middle" class="font-sans node-sub"><tspan class="math-it">r</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2">=(</tspan><tspan class="math-it">e</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2">−</tspan><tspan class="math-it">e</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">)/</tspan><tspan class="math-it">e</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">, </tspan><tspan class="math-it">m</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">=</tspan><tspan class="math-it">r</tspan><tspan dy="2" font-size="8">2</tspan></text>
+
+  <!-- Arbitrated Utility U_k -->
+  <g filter="url(#card-shadow)">
+    <rect x="1414" y="250" width="126" height="76" rx="8" fill="#FFEDD5" stroke="#C2410C" stroke-width="2.2"/>
+  </g>
+  <text x="1477" y="278" text-anchor="middle" class="font-sans node-title" fill="#7C2D12">Utility <tspan class="math-it">U</tspan><tspan dy="3" font-size="9">k</tspan></text>
+  <text x="1477" y="302" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#9A3412">−<tspan class="math-it">r</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2"> + </tspan><tspan class="math-it">α·g</tspan>(<tspan class="math-it">x</tspan>)·Δ<tspan class="math-it">s</tspan><tspan dy="2" font-size="8.5">k</tspan></text>
+
+  <!-- Prediction Output Circle y_hat -->
+  <g filter="url(#card-shadow)">
+    <circle cx="1477" cy="439" r="31" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+    <circle cx="1477" cy="439" r="25.5" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <text x="1477" y="446" text-anchor="middle" class="font-sans" font-size="22" font-weight="700" fill="#0F172A">ŷ</text>
+
+  <!-- GZSL Extension Callout Bar -->
+  <rect x="1112" y="498" width="428" height="40" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="1326" y="515" text-anchor="middle" class="font-sans" font-size="11" font-weight="700" fill="#92400E">GZSL Zero-Centered Concept Domain Gate</text>
+  <text x="1326" y="531" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="600" fill="#78350F">log(min <tspan class="math-it">e</tspan><tspan dy="2" font-size="8">s</tspan><tspan dy="-2"> / min </tspan><tspan class="math-it">e</tspan><tspan dy="2" font-size="8">u</tspan><tspan dy="-2">) − log </tspan><tspan class="math-it">τ</tspan><tspan dy="2" font-size="8">cal</tspan><tspan dy="-2"> + </tspan><tspan class="math-it">γ</tspan> · <tspan class="math-it">c</tspan><tspan dy="2" font-size="8">margin</tspan><tspan dy="-2"> &gt; 0</tspan></text>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL (b): MSK-CB (6-AXIS CONCEPT BANK) & DIFFERENTIAL CANCELLATION   -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="598" width="1552" height="420" rx="14" fill="url(#bg-panel-b)" stroke="#64748B" stroke-width="2"/>
+
+  <!-- Panel (b) Header -->
+  <text x="44" y="627" class="font-sans panel-title">(b) Multi-Axis Concept Bank (MSK-CB) &amp; Differential Cancellation</text>
+  <rect x="1124" y="609" width="432" height="24" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="1340" y="625" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#334155">P = 72 Concepts · 6 Orthogonal Axes · Zero-Sum IDF Cancellation</text>
+
+  <!-- Left Sub-Box: 6-Axis Concept Graph -->
+  <rect x="44" y="646" width="668" height="354" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="62" y="670" class="font-sans box-title" fill="#0F172A">6-Axis Concept Graph</text>
+  <text x="694" y="670" text-anchor="end" class="font-sans" font-size="11" font-weight="600" fill="#64748B">Reusable Sub-Action Primitives</text>
+
+  <!-- Candidate c_1 (left) -->
+  <g filter="url(#card-shadow)">
+    <ellipse cx="116" cy="824" rx="44" ry="29" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  </g>
+  <text x="116" y="830" text-anchor="middle" class="font-sans" font-size="17" font-weight="700" fill="#0F172A"><tspan class="math-it">c</tspan><tspan dy="3" font-size="12">1</tspan></text>
+  <text x="116" y="871" text-anchor="middle" class="font-sans node-sub" font-weight="700">DiT Top-1</text>
+
+  <!-- Candidate c_k (right) -->
+  <g filter="url(#card-shadow)">
+    <ellipse cx="640" cy="824" rx="44" ry="29" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  </g>
+  <text x="640" y="830" text-anchor="middle" class="font-sans" font-size="17" font-weight="700" fill="#0F172A"><tspan class="math-it">c</tspan><tspan dy="3" font-size="12">k</tspan></text>
+  <text x="640" y="871" text-anchor="middle" class="font-sans node-sub" font-weight="700">Top-<tspan class="math-it">K</tspan> Alt.</text>
+
+  <!-- 6 Axis Pills (Left Graph) -->
+  <g filter="url(#card-shadow)">
+    <rect x="294" y="688" width="168" height="34" rx="17" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+    <rect x="294" y="736" width="168" height="34" rx="17" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"/>
+    <rect x="294" y="784" width="168" height="34" rx="17" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+    <rect x="294" y="832" width="168" height="34" rx="17" fill="#FFEDD5" stroke="#C2410C" stroke-width="2"/>
+    <rect x="294" y="880" width="168" height="34" rx="17" fill="#F1F5F9" stroke="#64748B" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="294" y="928" width="168" height="34" rx="17" fill="#FFE4E6" stroke="#BE123C" stroke-width="2"/>
+  </g>
+  <text x="378" y="710" text-anchor="middle" class="font-sans pill-text" fill="#14532D">Topology (<tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">1</tspan><tspan dy="-2">)</tspan></text>
+  <text x="378" y="758" text-anchor="middle" class="font-sans pill-text" fill="#134E4A">Zone (<tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">2</tspan><tspan dy="-2">)</tspan></text>
+  <text x="378" y="806" text-anchor="middle" class="font-sans pill-text" fill="#1E3A8A">Dynamics (<tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">3</tspan><tspan dy="-2">)</tspan></text>
+  <text x="378" y="854" text-anchor="middle" class="font-sans pill-text" fill="#7C2D12">Interaction (<tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">4</tspan><tspan dy="-2">)</tspan></text>
+  <text x="378" y="902" text-anchor="middle" class="font-sans pill-text" fill="#475569">Temporal (<tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">5</tspan><tspan dy="-2">)</tspan></text>
+  <text x="378" y="950" text-anchor="middle" class="font-sans pill-text" fill="#881337">Intent (<tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">6</tspan><tspan dy="-2">)</tspan></text>
+
+  <text x="378" y="987" text-anchor="middle" class="font-sans" font-size="11" font-weight="600" fill="#64748B">Each action class activates 7–12 concepts across all 6 axes (0 duplicate class vectors)</text>
+
+  <!-- Middle Operator: Pairwise Diff -->
+  <g filter="url(#card-shadow)">
+    <rect x="748" y="786" width="104" height="76" rx="9" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.2"/>
+  </g>
+  <text x="800" y="814" text-anchor="middle" class="font-sans" font-size="15.5" font-weight="700" fill="#0C4A6E">Diff</text>
+  <text x="800" y="834" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#0369A1">IDF × Rel</text>
+  <text x="800" y="850" text-anchor="middle" class="font-sans" font-size="10" font-weight="600" fill="#0369A1">Zero-Sum</text>
+
+  <!-- Right Sub-Box: Differential Cancellation -->
+  <rect x="888" y="646" width="668" height="354" rx="10" fill="#FAFFFD" stroke="#334155" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="906" y="670" class="font-sans box-title" fill="#0F172A">Differential Cancellation</text>
+  <text x="1538" y="670" text-anchor="end" class="font-sans" font-size="11" font-weight="600" fill="#0369A1">Shared Concepts Cancel Out Identically</text>
+
+  <!-- Candidate c_1 (Right Box) -->
+  <g filter="url(#card-shadow)">
+    <ellipse cx="944" cy="824" rx="36" ry="26" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  </g>
+  <text x="944" y="830" text-anchor="middle" class="font-sans" font-size="16" font-weight="700" fill="#0F172A"><tspan class="math-it">c</tspan><tspan dy="3" font-size="11.5">1</tspan></text>
+
+  <!-- Candidate c_k (Right Box) -->
+  <g filter="url(#card-shadow)">
+    <ellipse cx="1332" cy="824" rx="36" ry="26" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+  </g>
+  <text x="1332" y="830" text-anchor="middle" class="font-sans" font-size="16" font-weight="700" fill="#0F172A"><tspan class="math-it">c</tspan><tspan dy="3" font-size="11.5">k</tspan></text>
+
+  <!-- 6 Result Pills (Right Box, centered at x=1138) -->
+  <g filter="url(#card-shadow)">
+    <rect x="1072" y="688" width="132" height="34" rx="17" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <rect x="1072" y="736" width="132" height="34" rx="17" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <rect x="1072" y="784" width="132" height="34" rx="17" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>
+    <rect x="1072" y="832" width="132" height="34" rx="17" fill="#FFEDD5" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <rect x="1072" y="880" width="132" height="34" rx="17" fill="#FFE4E6" stroke="#BE123C" stroke-width="2"/>
+    <rect x="1072" y="928" width="132" height="34" rx="17" fill="#FFE4E6" stroke="#BE123C" stroke-width="2"/>
+  </g>
+  <text x="1138" y="710" text-anchor="middle" class="font-sans pill-text" fill="#64748B"><tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">1</tspan><tspan dy="-2">  (= 0)</tspan></text>
+  <text x="1138" y="758" text-anchor="middle" class="font-sans pill-text" fill="#64748B"><tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">2</tspan><tspan dy="-2">  (= 0)</tspan></text>
+  <text x="1138" y="806" text-anchor="middle" class="font-sans pill-text" fill="#14532D">+ <tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">4</tspan><tspan dy="-2">  (seen)</tspan></text>
+  <text x="1138" y="854" text-anchor="middle" class="font-sans pill-text" fill="#9A3412">+ <tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">5</tspan><tspan dy="-2">  (0.15×)</tspan></text>
+  <text x="1138" y="902" text-anchor="middle" class="font-sans pill-text" fill="#881337">− <tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">3</tspan></text>
+  <text x="1138" y="950" text-anchor="middle" class="font-sans pill-text" fill="#881337">− <tspan class="math-it">p</tspan><tspan dy="2" font-size="9.5">6</tspan></text>
+
+  <!-- Dedicated Legend Card (Unobstructed Right Column inside Right Sub-Box) -->
+  <g filter="url(#card-shadow)">
+    <rect x="1386" y="748" width="158" height="152" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+  </g>
+  <text x="1465" y="769" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#0F172A">Polarity &amp; Weights</text>
+  <line x1="1398" y1="777" x2="1532" y2="777" stroke="#E2E8F0" stroke-width="1"/>
+
+  <line x1="1398" y1="798" x2="1426" y2="798" stroke="#15803D" stroke-width="2.4"/>
+  <text x="1434" y="802" class="font-sans legend-text" fill="#14532D">+<tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2"> (seen, 1.0)</tspan></text>
+
+  <line x1="1398" y1="826" x2="1426" y2="826" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="1434" y="830" class="font-sans legend-text" fill="#9A3412">+<tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2"> (unseen, .15)</tspan></text>
+
+  <line x1="1398" y1="854" x2="1426" y2="854" stroke="#BE123C" stroke-width="2.4"/>
+  <text x="1434" y="858" class="font-sans legend-text" fill="#881337">−<tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2"> (excl. Top-1)</tspan></text>
+
+  <line x1="1398" y1="882" x2="1426" y2="882" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="1434" y="886" class="font-sans legend-text" fill="#64748B">shared (= 0)</text>
+
+  <!-- Zero-Sum Equation Footer inside Right Sub-Box -->
+  <text x="1222" y="987" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="600" fill="#334155">
+    <tspan class="math-it" font-weight="700" fill="#0369A1">D</tspan>[<tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2">, </tspan><tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2">] = ŵ(</tspan><tspan class="math-it">R</tspan><tspan dy="2" font-size="8.5">ck</tspan><tspan dy="-2"> \ </tspan><tspan class="math-it">R</tspan><tspan dy="2" font-size="8.5">c1</tspan><tspan dy="-2">) − ŵ(</tspan><tspan class="math-it">R</tspan><tspan dy="2" font-size="8.5">c1</tspan><tspan dy="-2"> \ </tspan><tspan class="math-it">R</tspan><tspan dy="2" font-size="8.5">ck</tspan><tspan dy="-2">),    ∑ </tspan><tspan class="math-it">D</tspan>[<tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">k</tspan><tspan dy="-2">, </tspan><tspan class="math-it">c</tspan><tspan dy="2" font-size="8.5">1</tspan><tspan dy="-2">, </tspan><tspan class="math-it">p</tspan>] = 0   (zero cardinality bias)
+  </text>
+
+  <!-- ===================================================================== -->
+  <!-- ALL ARROWS & CONNECTORS (CLEAN ORTHOGONAL & BEZIER, ZERO OVERLAPS)    -->
+  <!-- ===================================================================== -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+
+    <!-- Inputs -> Encoders & Skeleton Skip -->
+    <path d="M 192 383 L 242 383" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 192 495 L 242 495" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 208 383 L 208 141 L 242 141" stroke="#4338CA" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+    <circle cx="208" cy="383" r="3" fill="#4338CA"/>
+
+    <!-- Encoders -> Latent Means -->
+    <path d="M 362 383 L 406 383" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 362 495 L 406 495" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+    <!-- Dual-Modal Links from Cross-Modal VAE to VAE Latent Adapter -->
+    <!-- mu_ske -> VAE Latent Adapter (solid teal) -->
+    <path d="M 428 363 L 428 299 L 284 299 L 284 250" stroke="#0369A1" stroke-width="2.1" marker-end="url(#arr-teal)"/>
+    <!-- mu_text -> VAE Latent Adapter (dashed blue, clean white halo at y=383 crossing) -->
+    <path d="M 384 373 L 384 393" stroke="#F4FBF7" stroke-width="6"/>
+    <path d="M 418 475 L 418 446 L 384 446 L 384 307 L 314 307 L 314 250" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+    <!-- Clean pill label for Dual-Modal Grounding in the corridor -->
+    <rect x="442" y="293" width="182" height="17" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="0.9"/>
+    <text x="533" y="305" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#0369A1">Dual-Modal Grounding (μ_ske, μ_text)</text>
+
+    <!-- Latents -> Decoders & DiT Flow Matching -->
+    <path d="M 448 383 L 775 383 L 775 404" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 476 383 L 476 427 L 502 427" stroke="#1E293B" stroke-width="1.9" marker-end="url(#arr-dark)"/>
+    <circle cx="476" cy="383" r="3" fill="#15803D"/>
+
+    <path d="M 448 495 L 775 495 L 775 474" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M 476 495 L 476 451 L 502 451" stroke="#1E293B" stroke-width="1.9" marker-end="url(#arr-dark)"/>
+    <circle cx="476" cy="495" r="3" fill="#2563EB"/>
+
+    <!-- DiT -> Flow MSE -->
+    <path d="M 850 439 L 898 439" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+    <!-- Concept Head Internal Pipeline -->
+    <path d="M 354 141 L 386 141 L 386 164" stroke="#4338CA" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+    <path d="M 354 221 L 386 221 L 386 196" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+    <path d="M 400 180 L 412 180 L 412 134 L 422 134" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 412 180 L 412 221 L 422 221" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <circle cx="412" cy="180" r="2.8" fill="#1E293B"/>
+
+    <path d="M 554 134 L 584 134 L 584 164" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 554 221 L 584 221 L 584 196" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+    <path d="M 598 180 L 620 180" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 678 234 L 678 208" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <path d="M 678 154 L 678 136" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+
+    <path d="M 734 180 L 766 180" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 830 234 L 830 208" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <path d="M 892 180 L 924 180" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+    <!-- Links into Arbitration Box -->
+    <!-- z_sim -> Concept Delta (clean straight horizontal line!) -->
+    <path d="M 998 172 L 1244 172" stroke="#2563EB" stroke-width="2.1" marker-end="url(#arr-blue)"/>
+    <!-- Flow MSE -> Top-K Select -->
+    <path d="M 1034 439 L 1110 439" stroke="#1E293B" stroke-width="2.1" marker-end="url(#arr-dark)"/>
+
+    <!-- Cross-Panel Link: Panel (b) Diff -> Panel (a) Diff Tensor (clean corridor + white bridge halo at y=439) -->
+    <path d="M 1074 429 L 1074 449" stroke="#FFFDF7" stroke-width="6.5"/>
+    <path d="M 800 786 L 800 587 L 1074 587 L 1074 273 L 1110 273" stroke="#0369A1" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-teal)"/>
+    <!-- Crisp Pill Label on the Cross-Panel Corridor -->
+    <rect x="896" y="578" width="92" height="18" rx="9" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.1"/>
+    <text x="942" y="590.5" text-anchor="middle" class="font-sans" font-size="10.5" font-weight="700" fill="#0369A1">Pairwise <tspan class="math-it">D</tspan>[<tspan class="math-it">c</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2">, </tspan><tspan class="math-it">c</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">]</tspan></text>
+
+    <!-- Arbitration Internal Edges -->
+    <path d="M 1220 439 L 1244 439" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 1166 410 L 1166 304" stroke="#0369A1" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+    <text x="1174" y="362" class="font-sans edge-label" fill="#0369A1">(<tspan class="math-it">c</tspan><tspan dy="2" font-size="8">k</tspan><tspan dy="-2">, </tspan><tspan class="math-it">c</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">)</tspan></text>
+
+    <path d="M 1166 244 L 1166 194 L 1244 194" stroke="#0369A1" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <path d="M 1309 410 L 1309 374" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <text x="1317" y="396" class="font-sans edge-label"><tspan class="math-it">m</tspan><tspan dy="2" font-size="8">1</tspan></text>
+
+    <!-- Three inputs into Utility U_k (zero crossings!) -->
+    <path d="M 1372 178 L 1477 178 L 1477 248" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <text x="1426" y="170" text-anchor="middle" class="font-sans edge-label">Δ<tspan class="math-it">s</tspan><tspan dy="2" font-size="8">k</tspan></text>
+
+    <path d="M 1372 342 L 1388 342 L 1388 280 L 1412 280" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+    <path d="M 1372 439 L 1400 439 L 1400 308 L 1412 308" stroke="#D97706" stroke-width="1.9" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+    <text x="1394" y="454" text-anchor="middle" class="font-sans edge-label" fill="#B45309"><tspan class="math-it">r</tspan><tspan dy="2" font-size="8">k</tspan></text>
+
+    <!-- Utility -> Final Prediction -->
+    <path d="M 1477 326 L 1477 406" stroke="#0F172A" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+    <text x="1486" y="372" class="font-sans edge-label" font-weight="700">argmax<tspan dy="2" font-size="8">k</tspan></text>
+
+    <!-- ==================== PANEL (b) GRAPH EDGES ==================== -->
+    <!-- Left Box: c_1 -> p_1, p_2, p_3, p_6 -->
+    <path d="M 154 808 C 210 770, 232 705, 292 705" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 158 816 C 212 794, 238 753, 292 753" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <path d="M 160 824 C 215 816, 240 801, 292 801" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M 152 842 C 208 886, 232 945, 292 945" stroke="#BE123C" stroke-width="2" marker-end="url(#arr-red)"/>
+
+    <!-- Left Box: c_k -> p_1, p_2, p_4, p_5 -->
+    <path d="M 602 808 C 546 770, 524 705, 464 705" stroke="#15803D" stroke-width="2" marker-end="url(#arr-green)"/>
+    <path d="M 598 816 C 544 794, 518 753, 464 753" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <path d="M 596 829 C 542 838, 518 849, 464 849" stroke="#C2410C" stroke-width="2" marker-end="url(#arr-amber)"/>
+    <path d="M 602 840 C 546 866, 524 897, 464 897" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-gray)"/>
+
+    <!-- Middle Operator Connectors -->
+    <path d="M 712 824 L 746 824" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+    <path d="M 852 824 L 886 824" stroke="#1E293B" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+    <!-- Right Box: Differential Cancellation Edges -->
+    <!-- Shared canceled (= 0): c_1 & c_k -> p_1, p_2 -->
+    <path d="M 974 808 C 1012 768, 1028 705, 1070 705" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+    <path d="M 978 816 C 1016 792, 1032 753, 1070 753" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+    <path d="M 1302 808 C 1264 768, 1248 705, 1206 705" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+    <path d="M 1298 816 C 1260 792, 1244 753, 1206 753" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+
+    <!-- Positive c_k exclusive: c_k -> +p_4 (seen), +p_5 (unseen) -->
+    <path d="M 1296 820 C 1258 812, 1242 801, 1206 801" stroke="#15803D" stroke-width="2.2" marker-end="url(#arr-green)"/>
+    <path d="M 1298 832 C 1260 840, 1242 849, 1206 849" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-amber)"/>
+
+    <!-- Negative c_1 exclusive: c_1 -> -p_3, -p_6 -->
+    <path d="M 978 836 C 1014 862, 1030 897, 1070 897" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arr-red)"/>
+    <path d="M 972 844 C 1010 886, 1026 945, 1070 945" stroke="#BE123C" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  </g>
+</svg>
