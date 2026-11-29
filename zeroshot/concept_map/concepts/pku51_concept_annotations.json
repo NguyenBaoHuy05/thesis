@@ -1,0 +1,790 @@
+[
+ {
+  "class_id": 1,
+  "class_name": "bow",
+  "ntu_id": 35,
+  "concepts": [
+   "topo.head_neck_primary",
+   "topo.torso_bend_lean",
+   "zone.chest_front_torso",
+   "dyn.lower_descend_drop",
+   "dyn.head_tilt_look",
+   "temp.reach_and_retract",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 2,
+  "class_name": "brushing hair",
+  "ntu_id": 4,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.head_hair_ear",
+   "zone.overhead_high",
+   "dyn.rhythmic_oscillation",
+   "dyn.lower_descend_drop",
+   "inter.single_object_hold",
+   "inter.self_contact_touch",
+   "temp.cyclic_repetitive",
+   "intent.personal_grooming"
+  ]
+ },
+ {
+  "class_id": 3,
+  "class_name": "brushing teeth",
+  "ntu_id": 3,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.mouth_nose_face",
+   "dyn.rhythmic_oscillation",
+   "dyn.fine_wrist_finger",
+   "inter.single_object_hold",
+   "inter.self_contact_touch",
+   "temp.cyclic_repetitive",
+   "intent.personal_grooming"
+  ]
+ },
+ {
+  "class_id": 4,
+  "class_name": "check time (from watch)",
+  "ntu_id": 33,
+  "concepts": [
+   "topo.unilateral_hand",
+   "topo.head_neck_primary",
+   "zone.front_workspace",
+   "dyn.lift_raise_up",
+   "dyn.circular_twisting",
+   "dyn.head_tilt_look",
+   "temp.reach_and_retract",
+   "intent.object_container"
+  ]
+ },
+ {
+  "class_id": 5,
+  "class_name": "cheer up",
+  "ntu_id": 22,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.overhead_high",
+   "zone.side_lateral_space",
+   "dyn.lift_raise_up",
+   "dyn.rhythmic_oscillation",
+   "inter.symbolic_hand_sign",
+   "temp.cyclic_repetitive",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 6,
+  "class_name": "clapping",
+  "ntu_id": 10,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.front_workspace",
+   "dyn.rhythmic_oscillation",
+   "dyn.together_closing",
+   "dyn.apart_opening",
+   "inter.hand_to_hand_contact",
+   "temp.cyclic_repetitive",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 7,
+  "class_name": "cross hands in front (say stop)",
+  "ntu_id": 40,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.front_workspace",
+   "zone.chest_front_torso",
+   "dyn.together_closing",
+   "dyn.static_posture_hold",
+   "inter.symbolic_hand_sign",
+   "temp.sustained_stationary",
+   "intent.expressive_gesture"
+  ]
+ },
+ {
+  "class_id": 8,
+  "class_name": "drink water",
+  "ntu_id": 1,
+  "concepts": [
+   "topo.unilateral_hand",
+   "topo.head_neck_primary",
+   "zone.mouth_nose_face",
+   "dyn.lift_raise_up",
+   "dyn.pull_retract_in",
+   "dyn.head_tilt_look",
+   "inter.single_object_hold",
+   "temp.reach_and_retract",
+   "intent.eating_drinking"
+  ]
+ },
+ {
+  "class_id": 9,
+  "class_name": "drop",
+  "ntu_id": 5,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.front_workspace",
+   "zone.floor_foot_low",
+   "dyn.lower_descend_drop",
+   "inter.object_release_launch",
+   "temp.single_impulsive",
+   "intent.object_container"
+  ]
+ },
+ {
+  "class_id": 10,
+  "class_name": "eat meal/snack",
+  "ntu_id": 2,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.mouth_nose_face",
+   "zone.front_workspace",
+   "dyn.lift_raise_up",
+   "dyn.rhythmic_oscillation",
+   "dyn.pull_retract_in",
+   "inter.single_object_hold",
+   "temp.cyclic_repetitive",
+   "intent.eating_drinking"
+  ]
+ },
+ {
+  "class_id": 11,
+  "class_name": "falling",
+  "ntu_id": 43,
+  "concepts": [
+   "topo.whole_body_coord",
+   "topo.torso_bend_lean",
+   "zone.floor_foot_low",
+   "dyn.instability_sway",
+   "dyn.lower_descend_drop",
+   "dyn.ballistic_strike",
+   "temp.state_transition",
+   "intent.health_pain_reflex"
+  ]
+ },
+ {
+  "class_id": 12,
+  "class_name": "giving something to other person",
+  "ntu_id": 56,
+  "concepts": [
+   "topo.two_person_directed",
+   "topo.unilateral_hand",
+   "zone.interpersonal_gap",
+   "zone.arm_reach_forward",
+   "dyn.push_extend_out",
+   "inter.interpersonal_exchange",
+   "inter.object_release_launch",
+   "temp.reach_and_retract",
+   "intent.object_container"
+  ]
+ },
+ {
+  "class_id": 13,
+  "class_name": "hand waving",
+  "ntu_id": 23,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.head_hair_ear",
+   "zone.overhead_high",
+   "zone.side_lateral_space",
+   "dyn.rhythmic_oscillation",
+   "dyn.lift_raise_up",
+   "inter.symbolic_hand_sign",
+   "temp.cyclic_repetitive",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 14,
+  "class_name": "handshaking",
+  "ntu_id": 58,
+  "concepts": [
+   "topo.two_person_mutual",
+   "topo.unilateral_hand",
+   "zone.interpersonal_gap",
+   "zone.front_workspace",
+   "dyn.push_extend_out",
+   "dyn.rhythmic_oscillation",
+   "inter.interpersonal_friendly",
+   "inter.hand_to_hand_contact",
+   "temp.cyclic_repetitive",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 15,
+  "class_name": "hopping (one foot jumping)",
+  "ntu_id": 26,
+  "concepts": [
+   "topo.lower_body_legs",
+   "topo.whole_body_coord",
+   "zone.floor_foot_low",
+   "dyn.airborne_jump",
+   "dyn.rhythmic_oscillation",
+   "temp.cyclic_repetitive",
+   "intent.fitness_exercise"
+  ]
+ },
+ {
+  "class_id": 16,
+  "class_name": "hugging other person",
+  "ntu_id": 55,
+  "concepts": [
+   "topo.two_person_mutual",
+   "topo.bilateral_symmetric",
+   "zone.interpersonal_gap",
+   "zone.chest_front_torso",
+   "dyn.apart_opening",
+   "dyn.together_closing",
+   "dyn.pull_retract_in",
+   "inter.interpersonal_friendly",
+   "temp.sustained_stationary",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 17,
+  "class_name": "jump up",
+  "ntu_id": 27,
+  "concepts": [
+   "topo.lower_body_legs",
+   "topo.whole_body_coord",
+   "zone.floor_foot_low",
+   "zone.overhead_high",
+   "dyn.airborne_jump",
+   "dyn.lift_raise_up",
+   "temp.single_impulsive",
+   "intent.fitness_exercise"
+  ]
+ },
+ {
+  "class_id": 18,
+  "class_name": "kicking other person",
+  "ntu_id": 51,
+  "concepts": [
+   "topo.two_person_directed",
+   "topo.lower_body_legs",
+   "zone.interpersonal_gap",
+   "zone.floor_foot_low",
+   "dyn.ballistic_strike",
+   "dyn.push_extend_out",
+   "inter.interpersonal_aggressive",
+   "temp.single_impulsive",
+   "intent.conflict_aggression"
+  ]
+ },
+ {
+  "class_id": 19,
+  "class_name": "kicking something",
+  "ntu_id": 24,
+  "concepts": [
+   "topo.lower_body_legs",
+   "zone.floor_foot_low",
+   "zone.arm_reach_forward",
+   "dyn.ballistic_strike",
+   "dyn.push_extend_out",
+   "temp.single_impulsive",
+   "intent.fitness_exercise"
+  ]
+ },
+ {
+  "class_id": 20,
+  "class_name": "make a phone call/answer phone",
+  "ntu_id": 28,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.head_hair_ear",
+   "dyn.lift_raise_up",
+   "dyn.static_posture_hold",
+   "inter.device_screen_key",
+   "inter.single_object_hold",
+   "temp.sustained_stationary",
+   "intent.digital_tech_use"
+  ]
+ },
+ {
+  "class_id": 21,
+  "class_name": "pat on back of other person",
+  "ntu_id": 53,
+  "concepts": [
+   "topo.two_person_directed",
+   "topo.unilateral_hand",
+   "zone.interpersonal_gap",
+   "zone.back_shoulder_rear",
+   "dyn.rhythmic_oscillation",
+   "dyn.push_extend_out",
+   "inter.interpersonal_friendly",
+   "temp.cyclic_repetitive",
+   "intent.social_play_support"
+  ]
+ },
+ {
+  "class_id": 22,
+  "class_name": "pickup",
+  "ntu_id": 6,
+  "concepts": [
+   "topo.unilateral_hand",
+   "topo.torso_bend_lean",
+   "topo.lower_body_legs",
+   "zone.floor_foot_low",
+   "dyn.lower_descend_drop",
+   "dyn.lift_raise_up",
+   "inter.single_object_hold",
+   "temp.reach_and_retract",
+   "intent.object_container"
+  ]
+ },
+ {
+  "class_id": 23,
+  "class_name": "playing with phone/tablet",
+  "ntu_id": 29,
+  "concepts": [
+   "topo.bilateral_asymmetric",
+   "topo.head_neck_primary",
+   "zone.front_workspace",
+   "dyn.fine_wrist_finger",
+   "dyn.head_tilt_look",
+   "inter.device_screen_key",
+   "inter.bimanual_object_work",
+   "temp.sustained_stationary",
+   "intent.digital_tech_use"
+  ]
+ },
+ {
+  "class_id": 24,
+  "class_name": "point finger at the other person",
+  "ntu_id": 54,
+  "concepts": [
+   "topo.two_person_directed",
+   "topo.unilateral_hand",
+   "zone.interpersonal_gap",
+   "zone.arm_reach_forward",
+   "dyn.push_extend_out",
+   "dyn.static_posture_hold",
+   "inter.symbolic_hand_sign",
+   "temp.reach_and_retract",
+   "intent.expressive_gesture"
+  ]
+ },
+ {
+  "class_id": 25,
+  "class_name": "pointing to something with finger",
+  "ntu_id": 31,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.arm_reach_forward",
+   "dyn.push_extend_out",
+   "dyn.static_posture_hold",
+   "inter.symbolic_hand_sign",
+   "temp.reach_and_retract",
+   "intent.expressive_gesture"
+  ]
+ },
+ {
+  "class_id": 26,
+  "class_name": "punching/slapping other person",
+  "ntu_id": 50,
+  "concepts": [
+   "topo.two_person_directed",
+   "topo.unilateral_hand",
+   "topo.torso_twist",
+   "zone.interpersonal_gap",
+   "zone.arm_reach_forward",
+   "dyn.ballistic_strike",
+   "dyn.push_extend_out",
+   "inter.interpersonal_aggressive",
+   "temp.single_impulsive",
+   "intent.conflict_aggression"
+  ]
+ },
+ {
+  "class_id": 27,
+  "class_name": "pushing other person",
+  "ntu_id": 52,
+  "concepts": [
+   "topo.two_person_directed",
+   "topo.bilateral_symmetric",
+   "zone.interpersonal_gap",
+   "zone.arm_reach_forward",
+   "dyn.push_extend_out",
+   "dyn.ballistic_strike",
+   "inter.interpersonal_aggressive",
+   "temp.single_impulsive",
+   "intent.conflict_aggression"
+  ]
+ },
+ {
+  "class_id": 28,
+  "class_name": "put on a hat/cap",
+  "ntu_id": 20,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.head_hair_ear",
+   "zone.overhead_high",
+   "dyn.lift_raise_up",
+   "dyn.lower_descend_drop",
+   "dyn.pull_retract_in",
+   "inter.garment_wear_put",
+   "temp.state_transition",
+   "intent.dressing_accessories"
+  ]
+ },
+ {
+  "class_id": 29,
+  "class_name": "put something inside pocket",
+  "ntu_id": 25,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.waist_hip_pocket",
+   "dyn.lower_descend_drop",
+   "dyn.pull_retract_in",
+   "inter.self_contact_touch",
+   "temp.reach_and_retract",
+   "intent.object_container",
+   "zone.front_workspace",
+   "inter.single_object_hold",
+   "inter.object_release_launch"
+  ]
+ },
+ {
+  "class_id": 30,
+  "class_name": "reading",
+  "ntu_id": 11,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "topo.head_neck_primary",
+   "zone.front_workspace",
+   "dyn.static_posture_hold",
+   "dyn.head_tilt_look",
+   "inter.bimanual_object_work",
+   "temp.sustained_stationary",
+   "intent.paper_craft_office"
+  ]
+ },
+ {
+  "class_id": 31,
+  "class_name": "rub two hands together",
+  "ntu_id": 34,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.front_workspace",
+   "dyn.rhythmic_oscillation",
+   "dyn.fine_wrist_finger",
+   "inter.hand_to_hand_contact",
+   "temp.cyclic_repetitive",
+   "intent.micro_fidget_play"
+  ]
+ },
+ {
+  "class_id": 32,
+  "class_name": "salute",
+  "ntu_id": 38,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.head_hair_ear",
+   "zone.side_lateral_space",
+   "dyn.lift_raise_up",
+   "dyn.static_posture_hold",
+   "inter.symbolic_hand_sign",
+   "temp.sustained_stationary",
+   "intent.greeting_polite"
+  ]
+ },
+ {
+  "class_id": 33,
+  "class_name": "sitting down",
+  "ntu_id": 8,
+  "concepts": [
+   "topo.lower_body_legs",
+   "topo.torso_bend_lean",
+   "topo.whole_body_coord",
+   "zone.floor_foot_low",
+   "dyn.lower_descend_drop",
+   "temp.state_transition",
+   "intent.posture_change"
+  ]
+ },
+ {
+  "class_id": 34,
+  "class_name": "standing up",
+  "ntu_id": 9,
+  "concepts": [
+   "topo.lower_body_legs",
+   "topo.whole_body_coord",
+   "zone.floor_foot_low",
+   "dyn.lift_raise_up",
+   "temp.state_transition",
+   "intent.posture_change"
+  ]
+ },
+ {
+  "class_id": 35,
+  "class_name": "take off a hat/cap",
+  "ntu_id": 21,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.head_hair_ear",
+   "zone.overhead_high",
+   "dyn.lift_raise_up",
+   "dyn.push_extend_out",
+   "dyn.lower_descend_drop",
+   "inter.garment_remove_off",
+   "temp.state_transition",
+   "intent.dressing_accessories"
+  ]
+ },
+ {
+  "class_id": 36,
+  "class_name": "take off glasses",
+  "ntu_id": 19,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.mouth_nose_face",
+   "zone.head_hair_ear",
+   "dyn.push_extend_out",
+   "dyn.lower_descend_drop",
+   "inter.garment_remove_off",
+   "inter.bimanual_object_work",
+   "temp.state_transition",
+   "intent.dressing_accessories"
+  ]
+ },
+ {
+  "class_id": 37,
+  "class_name": "take off jacket",
+  "ntu_id": 15,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "topo.torso_twist",
+   "zone.back_shoulder_rear",
+   "zone.side_lateral_space",
+   "dyn.apart_opening",
+   "dyn.lower_descend_drop",
+   "inter.garment_remove_off",
+   "inter.bimanual_object_work",
+   "temp.state_transition",
+   "intent.dressing_accessories"
+  ]
+ },
+ {
+  "class_id": 38,
+  "class_name": "take out something from pocket",
+  "ntu_id": 25,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.waist_hip_pocket",
+   "dyn.lower_descend_drop",
+   "dyn.pull_retract_in",
+   "inter.self_contact_touch",
+   "temp.reach_and_retract",
+   "intent.object_container",
+   "zone.front_workspace",
+   "inter.single_object_hold",
+   "dyn.lift_raise_up"
+  ]
+ },
+ {
+  "class_id": 39,
+  "class_name": "taking a selfie",
+  "ntu_id": 32,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.arm_reach_forward",
+   "zone.overhead_high",
+   "dyn.lift_raise_up",
+   "dyn.push_extend_out",
+   "dyn.static_posture_hold",
+   "inter.device_screen_key",
+   "inter.single_object_hold",
+   "temp.sustained_stationary",
+   "intent.digital_tech_use"
+  ]
+ },
+ {
+  "class_id": 40,
+  "class_name": "tear up paper",
+  "ntu_id": 13,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.front_workspace",
+   "dyn.apart_opening",
+   "dyn.fine_wrist_finger",
+   "dyn.ballistic_strike",
+   "inter.bimanual_object_work",
+   "temp.single_impulsive",
+   "intent.paper_craft_office"
+  ]
+ },
+ {
+  "class_id": 41,
+  "class_name": "throw",
+  "ntu_id": 7,
+  "concepts": [
+   "topo.unilateral_hand",
+   "topo.torso_twist",
+   "zone.overhead_high",
+   "zone.arm_reach_forward",
+   "dyn.ballistic_strike",
+   "dyn.push_extend_out",
+   "inter.single_object_hold",
+   "inter.object_release_launch",
+   "temp.single_impulsive",
+   "intent.sport_ball_play"
+  ]
+ },
+ {
+  "class_id": 42,
+  "class_name": "touch back (backache)",
+  "ntu_id": 46,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "topo.torso_bend_lean",
+   "zone.back_shoulder_rear",
+   "dyn.pull_retract_in",
+   "dyn.static_posture_hold",
+   "inter.self_contact_touch",
+   "temp.sustained_stationary",
+   "intent.health_pain_reflex"
+  ]
+ },
+ {
+  "class_id": 43,
+  "class_name": "touch chest (stomachache/heart pain)",
+  "ntu_id": 45,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "topo.torso_bend_lean",
+   "zone.chest_front_torso",
+   "dyn.pull_retract_in",
+   "dyn.static_posture_hold",
+   "inter.self_contact_touch",
+   "temp.sustained_stationary",
+   "intent.health_pain_reflex"
+  ]
+ },
+ {
+  "class_id": 44,
+  "class_name": "touch head (headache)",
+  "ntu_id": 44,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "topo.head_neck_primary",
+   "zone.head_hair_ear",
+   "dyn.lift_raise_up",
+   "dyn.static_posture_hold",
+   "inter.self_contact_touch",
+   "temp.sustained_stationary",
+   "intent.health_pain_reflex"
+  ]
+ },
+ {
+  "class_id": 45,
+  "class_name": "touch neck (neckache)",
+  "ntu_id": 47,
+  "concepts": [
+   "topo.unilateral_hand",
+   "topo.head_neck_primary",
+   "zone.neck_throat",
+   "dyn.pull_retract_in",
+   "dyn.rhythmic_oscillation",
+   "inter.self_contact_touch",
+   "temp.sustained_stationary",
+   "intent.health_pain_reflex"
+  ]
+ },
+ {
+  "class_id": 46,
+  "class_name": "typing on a keyboard",
+  "ntu_id": 30,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.front_workspace",
+   "zone.waist_hip_pocket",
+   "dyn.fine_wrist_finger",
+   "dyn.rhythmic_oscillation",
+   "inter.device_screen_key",
+   "temp.cyclic_repetitive",
+   "intent.digital_tech_use"
+  ]
+ },
+ {
+  "class_id": 47,
+  "class_name": "use a fan (with hand or paper)/feeling warm",
+  "ntu_id": 49,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.mouth_nose_face",
+   "zone.chest_front_torso",
+   "dyn.rhythmic_oscillation",
+   "dyn.fine_wrist_finger",
+   "inter.single_object_hold",
+   "temp.cyclic_repetitive",
+   "intent.micro_fidget_play"
+  ]
+ },
+ {
+  "class_id": 48,
+  "class_name": "wear jacket",
+  "ntu_id": 14,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "topo.torso_twist",
+   "zone.back_shoulder_rear",
+   "zone.chest_front_torso",
+   "dyn.pull_retract_in",
+   "dyn.push_extend_out",
+   "inter.garment_wear_put",
+   "inter.bimanual_object_work",
+   "temp.state_transition",
+   "intent.dressing_accessories"
+  ]
+ },
+ {
+  "class_id": 49,
+  "class_name": "wear on glasses",
+  "ntu_id": 18,
+  "concepts": [
+   "topo.bilateral_symmetric",
+   "zone.mouth_nose_face",
+   "zone.head_hair_ear",
+   "dyn.lift_raise_up",
+   "dyn.pull_retract_in",
+   "inter.garment_wear_put",
+   "inter.bimanual_object_work",
+   "temp.state_transition",
+   "intent.dressing_accessories"
+  ]
+ },
+ {
+  "class_id": 50,
+  "class_name": "wipe face",
+  "ntu_id": 37,
+  "concepts": [
+   "topo.unilateral_hand",
+   "zone.mouth_nose_face",
+   "dyn.rhythmic_oscillation",
+   "dyn.circular_twisting",
+   "inter.self_contact_touch",
+   "temp.cyclic_repetitive",
+   "intent.personal_grooming"
+  ]
+ },
+ {
+  "class_id": 51,
+  "class_name": "writing",
+  "ntu_id": 12,
+  "concepts": [
+   "topo.bilateral_asymmetric",
+   "topo.head_neck_primary",
+   "zone.front_workspace",
+   "dyn.fine_wrist_finger",
+   "dyn.head_tilt_look",
+   "inter.single_object_hold",
+   "temp.continuous_flow",
+   "intent.paper_craft_office"
+  ]
+ }
+]

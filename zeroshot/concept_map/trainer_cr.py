@@ -128,14 +128,28 @@ class ConceptArbitratedTrainer(Trainer):
         c_dir = os.path.dirname(os.path.abspath(bank_path))
         c_stem = os.path.splitext(os.path.basename(bank_path))[0]
         cache = os.path.join(c_dir, f'{c_stem}_clip_L{self.args.max_length}.pt')
-        prim_tok = embed_texts(
-            self.mapping_model.tokenizer,
-            self.mapping_model.text_encoder,
-            self.concept_bank.concept_texts,
-            self.args.max_length,
-            'cuda',
-            cache,
-        )
+        prim_tok = None
+        if os.path.exists(cache):
+            try:
+                prim_tok = torch.load(cache, map_location='cuda')
+            except Exception:   # another process may still be writing it
+                prim_tok = None
+        if prim_tok is None:
+            prim_tok = embed_texts(
+                self.mapping_model.tokenizer,
+                self.mapping_model.text_encoder,
+                self.concept_bank.concept_texts,
+                self.args.max_length,
+                'cuda',
+                None,
+            )
+            # atomic write: parallel runs never read a half-written cache
+            tmp = f'{cache}.{os.getpid()}.tmp'
+            torch.save(prim_tok.cpu(), tmp)
+            try:
+                os.replace(tmp, cache)
+            except OSError:
+                os.remove(tmp)
         prim_pooled = prim_tok[:, -1, :].detach()
 
         self.class_concepts_np = W_req
