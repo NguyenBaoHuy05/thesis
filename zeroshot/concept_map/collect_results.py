@@ -46,8 +46,7 @@ RANDOM_REF = {  # 3-split mean (ZSL, H): (Flora paper, PRIZM seed 1)
     'sadave': {'55': ((88.6, 80.2), (88.6, 81.4)), '110': ((71.2, 63.0), (72.9, 64.8)), '46': ((71.6, 59.5), (69.0, 58.3))},
     'starsmie': {'55': ((85.1, 71.7), (81.9, 71.6)), '46': ((76.5, 68.4), (69.5, 61.5))},
 }
-ABLATION = [('flora', 'Flora (rerun, no concepts)'),
-            ('gf_uncentered', 'Uncentered CLIP, no axis heads'),
+ABLATION = [('gf_uncentered', 'Uncentered CLIP, no axis heads'),
             ('gf_no_group', '− axis group heads'),
             ('gf_novae', '− Concept-Grounded VAE'),
             ('gf_nogate', '− uncertainty gate'),
@@ -99,22 +98,21 @@ class Runs:
 def sec_zsl_xsub(r, feat, title):
     C.set_feat(feat)
     L = [f'### {title}', '',
-         '| Split | Flora paper | Flora (rerun) | PRIZM (s1) | **CODA** | a = 0 | Δ vs paper | Δ vs PRIZM | Δ vs rerun |',
-         '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
-    cols = {k: [] for k in ('paper', 'flora', 'prizm', 'coda', 'a0')}
+         '| Split | Flora paper | PRIZM (s1) | **CODA** | a = 0 | Δ vs paper | Δ vs PRIZM |',
+         '|---|---:|---:|---:|---:|---:|---:|']
+    cols = {k: [] for k in ('paper', 'prizm', 'coda', 'a0')}
     for t in XSUB:
         paper, prizm = C.SPLITS[t][2], PRIZM_ZSL[feat][t]
-        fl, co, a0 = r.zsl(feat, 'flora', t), r.zsl(feat, 'gf_arb', t), r.zsl(feat, 'gf_arb@a0', t)
-        for k, v in zip(cols, (paper, fl, prizm, co, a0)):
+        co, a0 = r.zsl(feat, 'gf_arb', t), r.zsl(feat, 'gf_arb@a0', t)
+        for k, v in zip(cols, (paper, prizm, co, a0)):
             cols[k].append(v)
         d = lambda ref: f'{co - ref:+.2f}' if co is not None and ref is not None else '—'
-        L.append(f'| {NAMES[t]} | {paper:.1f} | {f(fl, 2)} | {prizm:.1f} | **{f(co, 2)}** | {f(a0, 2)} | '
-                 f'{d(paper)} | {d(prizm)} | {d(fl)} |')
+        L.append(f'| {NAMES[t]} | {paper:.1f} | {prizm:.1f} | **{f(co, 2)}** | {f(a0, 2)} | {d(paper)} | {d(prizm)} |')
     full = lambda k: mean(cols[k]) if all(v is not None for v in cols[k]) else None
     m = {k: full(k) for k in cols}
     d = lambda ref: f'{m["coda"] - m[ref]:+.2f}' if m['coda'] is not None and m[ref] is not None else '—'
-    L.append(f'| mean | {f(m["paper"], 2)} | {f(m["flora"], 2)} | {f(m["prizm"], 2)} | **{f(m["coda"], 2)}** | '
-             f'{f(m["a0"], 2)} | {d("paper")} | {d("prizm")} | {d("flora")} |')
+    L.append(f'| mean | {f(m["paper"], 2)} | {f(m["prizm"], 2)} | **{f(m["coda"], 2)}** | '
+             f'{f(m["a0"], 2)} | {d("paper")} | {d("prizm")} |')
     if len(r.seeds) > 1:
         L += ['', 'Per-seed CODA best (' + ' / '.join(f's{s}' for s in r.seeds) + '), mean ± std:', '']
         for t in XSUB:
@@ -163,23 +161,23 @@ def coda_sus(res):
 
 def sec_gzsl(r, feats, splits, title):
     L = [f'### {title}', '', 'S / U / H (%) at the checkpoint with the highest H.', '',
-         '| Feat | Split | Flora paper | PRIZM (s1) | Flora (rerun) | **CODA** | CODA H last-10 | CODA H (γ = 0) | Δ H vs paper | Δ H vs PRIZM |',
-         '|---|---|---|---|---|---|---:|---:|---:|---:|']
+         '| Feat | Split | Flora paper | PRIZM (s1) | **CODA** | CODA H last-10 | CODA H (γ = 0) | Δ H vs paper | Δ H vs PRIZM |',
+         '|---|---|---|---|---|---:|---:|---:|---:|']
     for feat in feats:
         hs = {'paper': [], 'prizm': [], 'coda': []}
         for t in splits:
             fp, pp = FLORA_GZSL.get(feat, {}).get(t), PRIZM_GZSL.get(feat, {}).get(t)
-            fl, co = coda_sus(r.gzsl(feat, 'flora', t)), r.gzsl(feat, 'gf_arb', t)
+            co = r.gzsl(feat, 'gf_arb', t)
             c = coda_sus(co)
             g0 = co['gamma'].get('0.00', (None,) * 3)[2] if co else None
             dH = lambda ref: f'{c[2] - ref[2]:+.1f}' if c and ref else '—'
-            L.append(f'| {feat} | {NAMES[t]} | {sus(fp)} | {sus(pp)} | {sus(fl)} | **{sus(c)}** | '
+            L.append(f'| {feat} | {NAMES[t]} | {sus(fp)} | {sus(pp)} | **{sus(c)}** | '
                      f'{f(co["last10_H"] if co else None)} | {f(g0)} | {dH(fp)} | {dH(pp)} |')
             hs['paper'].append(fp[2] if fp else None)
             hs['prizm'].append(pp[2] if pp else None)
             hs['coda'].append(c[2] if c else None)
         m = {k: (mean(v) if all(x is not None for x in v) else None) for k, v in hs.items()}
-        L.append(f'| {feat} | mean H | {f(m["paper"])} | {f(m["prizm"])} | | **{f(m["coda"])}** | | | | |')
+        L.append(f'| {feat} | mean H | {f(m["paper"])} | {f(m["prizm"])} | **{f(m["coda"])}** | | | | |')
     return L + ['', '`γ = 0` is the same run with Flora\'s domain rule (no concept margin); the calibration/γ sweep in the '
                 'log is tuned on test and is not reported as a result.', '']
 
@@ -189,7 +187,6 @@ def sec_lowshot(r):
          '| Fraction | Method | ' + ' | '.join(NAMES[t] for t in XSUB) + ' | Mean |', '|---|---|' + '---:|' * 5]
     for p, (fl_ref, pr_ref) in LOWSHOT.items():
         rows = [('Flora (PRIZM report)', list(fl_ref)), ('PRIZM', list(pr_ref)),
-                ('Flora (rerun)', [r.zsl('synse', 'flora', t, low=p) for t in XSUB]),
                 ('**CODA**', [r.zsl('synse', 'gf_arb', t, low=p) for t in XSUB])]
         for name, vals in rows:
             m = mean(vals) if all(v is not None for v in vals) else None
@@ -199,13 +196,13 @@ def sec_lowshot(r):
 
 def sec_zsl_simple(r, feat, splits, title):
     C.set_feat(feat)
-    L = [f'### {title}', '', '| Split | Flora paper | PRIZM (s1) | Flora (rerun) | **CODA** | Δ vs paper | Δ vs PRIZM |',
-         '|---|---:|---:|---:|---:|---:|---:|']
+    L = [f'### {title}', '', '| Split | Flora paper | PRIZM (s1) | **CODA** | Δ vs paper | Δ vs PRIZM |',
+         '|---|---:|---:|---:|---:|---:|']
     for t in splits:
         paper, prizm = C.SPLITS[t][2], PRIZM_ZSL.get(feat, {}).get(t)
-        fl, co = r.zsl(feat, 'flora', t), r.zsl(feat, 'gf_arb', t)
+        co = r.zsl(feat, 'gf_arb', t)
         d = lambda ref: f'{co - ref:+.2f}' if co is not None and ref is not None else '—'
-        L.append(f'| {NAMES[t]} | {paper:.1f} | {f(prizm, 2)} | {f(fl, 2)} | **{f(co, 2)}** | {d(paper)} | {d(prizm)} |')
+        L.append(f'| {NAMES[t]} | {paper:.1f} | {f(prizm, 2)} | **{f(co, 2)}** | {d(paper)} | {d(prizm)} |')
     return L + ['']
 
 
@@ -236,7 +233,7 @@ def main():
 
     L = ['# CODA experiment results (PRIZM protocol)', '',
          f'Generated by `collect_results.py` from `{opts.out_root}`. Seeds: {opts.seeds}. ZSL `best` = best checkpoint '
-         'on unseen; GZSL = checkpoint with the highest H. "Flora (rerun)" = `--variants flora` in the same session.', '',
+         'on unseen; GZSL = checkpoint with the highest H. Flora numbers are the published ones (not rerun).', '',
          '## 1. Standard Xsub benchmarks', '']
     L += sec_zsl_xsub(r, 'star', 'ZSL, STAR features')
     L += sec_zsl_xsub(r, 'synse', 'ZSL, SynSE features (Flora†)')

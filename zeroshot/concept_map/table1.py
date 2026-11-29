@@ -46,11 +46,8 @@ def main():
     opts = ap.parse_args()
 
     rows = list(PUBLISHED)
-    for name, variant in (('Flora (rerun)', 'flora'), ('CODA', 'gf_arb')):
-        for feat in ('star', 'synse'):
-            cells = measured(opts.out_root, feat, variant, opts.seed)
-            if variant == 'gf_arb' or any(v is not None for c in cells for v in c):
-                rows.append((name, feat, cells))
+    for feat in ('star', 'synse'):   # Flora / PRIZM rows are the published numbers
+        rows.append(('CODA', feat, measured(opts.out_root, feat, 'gf_arb', opts.seed)))
 
     fmt = lambda v: '—' if v is None else f'{v:.1f}'
     label = lambda name, feat: name + ('†' if feat == 'synse' else '')

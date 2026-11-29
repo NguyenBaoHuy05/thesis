@@ -86,6 +86,8 @@ def concept_ann_for(task, ann):
 
 
 def parse_gf_log(run_dir):
+    if not C.run_done(run_dir, 'ZSL'):   # a run still in progress has partial accuracies only
+        return None
     acc_list, tags = C.read_log(run_dir)
     if not acc_list:
         return None
@@ -106,6 +108,8 @@ def parse_gf_log(run_dir):
 
 def parse_gzsl(run_dir):
     """S / U / H at the best-H checkpoint, last-10 H, plus CODA's gamma sweep at the fixed calibration."""
+    if not C.run_done(run_dir, 'GZSL'):
+        return None
     rows = C.read_gzsl_log(run_dir)
     if not rows:
         return None
