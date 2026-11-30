@@ -158,7 +158,6 @@ class ConceptArbitratedMappingNet(MappingNet):
         self.lambda_soft = float(getattr(args, 'lambda_soft', 0.0))
         self.arb_topk = int(getattr(args, 'arb_topk', 5))
         self.arb_alpha = float(getattr(args, 'arb_alpha', 0.05))
-        self.arb_gate_tau = float(getattr(args, 'arb_gate_tau', 0.15))
         self.arb_forbid_boost = float(getattr(args, 'arb_forbid_boost', 1.5))
 
         with _preserve_rng_state():
@@ -413,19 +412,15 @@ class ConceptArbitratedMappingNet(MappingNet):
         return norm_k - norm_m  # (C, C, P)
 
     @torch.no_grad()
-    def differential_topk_arbitrate(self, mse_fm, z_sim, diff_mat, topk=5, alpha=0.08, gate_tau=None):
-        """Uncertainty-Gated Differential Top-K Arbitration.
+    def differential_topk_arbitrate(self, mse_fm, z_sim, diff_mat, topk=5, alpha=0.08):
+        """Zero-Sum Differential Top-K Arbitration.
 
         mse_fm  : (B, C) DiT velocity MSE (lower = better)
         z_sim   : (B, P) standardized concept activation per primitive
         diff_mat: (C, C, P) differential concept weight tensor D[k, m, p]
-        gate_tau: uncertainty gate temperature tau > 0 (g(x) = exp(-m1/tau)); <=0 disables gating
         """
         if alpha <= 0.0 or topk <= 1:
             return torch.argmin(mse_fm, dim=1)
-
-        if gate_tau is None:
-            gate_tau = self.arb_gate_tau
 
         B, C = mse_fm.shape
         # Adaptive Top-K: avoid arbitrating over 100% of classes when C is small (e.g., C=5 -> K=2)
@@ -435,20 +430,13 @@ class ConceptArbitratedMappingNet(MappingNet):
         e1 = top_mse[:, 0:1].clamp(min=1e-6)                              # (B, 1)
         rel_gap = (top_mse - e1) / e1                                     # (B, K) >= 0, col 0 == 0
 
-        # Uncertainty gate: attenuate concept override when DiT has a large Top-1 vs Top-2 margin
-        if gate_tau > 0.0 and K >= 2:
-            m1 = rel_gap[:, 1:2]                                          # (B, 1) >= 0
-            gate = torch.exp(-m1 / float(gate_tau))                       # (B, 1) in (0, 1]
-        else:
-            gate = 1.0
-
         # Gather D[c_k, c_1, :] for each sample b and candidate k in 0..K-1 -> (B, K, P)
         c1_rep = c1_idx.unsqueeze(1).expand(B, K)
         d_k1 = diff_mat[top_idx, c1_rep]  # (B, K, P)
 
         # Differential concept score: (B, K)
         delta_s = (d_k1 * z_sim.unsqueeze(1)).sum(dim=-1)
-        utility = -rel_gap + (alpha * gate) * delta_s  # (B, K), utility[:, 0] == 0
+        utility = -rel_gap + alpha * delta_s  # (B, K), utility[:, 0] == 0
         best_in_k = torch.argmax(utility, dim=1)
         return top_idx[torch.arange(B, device=mse_fm.device), best_in_k]
 
@@ -460,8 +448,7 @@ class ConceptArbitratedMappingNet(MappingNet):
         _, _, z_sim = self.infer_concepts(skeleton_data, mu_ske_p=mu_ske_p)
         diff_mat = self.build_pairwise_diff_matrix(unseen_classes)
         preds = self.differential_topk_arbitrate(
-            mse_fm, z_sim, diff_mat,
-            topk=self.arb_topk, alpha=self.arb_alpha, gate_tau=self.arb_gate_tau,
+            mse_fm, z_sim, diff_mat, topk=self.arb_topk, alpha=self.arb_alpha,
         )
         return {'predictions_idx': preds, 'mse_fm': mse_fm, 'z_sim': z_sim}
 
@@ -487,21 +474,9 @@ class ConceptArbitratedMappingNet(MappingNet):
     @torch.no_grad()
     def predict_gzsl(self, skeleton_data, seen_classes, unseen_classes, attuned_semantics):
         mse_all, z_sim = self.gzsl_scores(skeleton_data, seen_classes, unseen_classes, attuned_semantics)
-        gamma0 = float(getattr(self.args, 'gzsl_gamma', 0.25))
         preds = self.gzsl_decide(mse_all, z_sim, seen_classes, unseen_classes,
-                                 float(self.args.calibration_factor), gamma=gamma0)
+                                 float(self.args.calibration_factor))
         return {'predictions_idx': preds}
-
-    @torch.no_grad()
-    def concept_class_scores(self, z_sim, classes):
-        """(B, len(classes)) IDF-weighted concept match of each sample to each class (requires minus 0.3*forbids)."""
-        idx = torch.as_tensor(classes, device=z_sim.device, dtype=torch.long)
-        idf = self.idf_weight.view(1, -1)
-        req = self.class_concepts[idx] * idf
-        req = req / req.sum(dim=1, keepdim=True).clamp(min=1e-6)
-        forb = self.class_forbids[idx] * idf
-        forb = forb / forb.sum(dim=1, keepdim=True).clamp(min=1e-6)
-        return z_sim @ req.t() - 0.3 * (z_sim @ forb.t())
 
     @torch.no_grad()
     def gzsl_candidates(self, mse_all, z_sim, seen_classes, unseen_classes, alpha=None):
@@ -515,34 +490,26 @@ class ConceptArbitratedMappingNet(MappingNet):
 
         pred_seen = seen_t[self.differential_topk_arbitrate(
             mse_seen, z_sim, self._cached_diff_matrix(seen_classes),
-            topk=self.arb_topk, alpha=alpha, gate_tau=self.arb_gate_tau)]
+            topk=self.arb_topk, alpha=alpha)]
         pred_unseen = unseen_t[self.differential_topk_arbitrate(
             mse_unseen, z_sim, self._cached_diff_matrix(unseen_classes),
-            topk=self.arb_topk, alpha=alpha, gate_tau=self.arb_gate_tau)]
+            topk=self.arb_topk, alpha=alpha)]
         log_ratio = torch.log(mse_seen.min(dim=1).values.clamp(min=1e-12)
                               / mse_unseen.min(dim=1).values.clamp(min=1e-12))
-        # Zero-centered concept evidence for the unseen domain:
-        # subtracting the mean removes the extreme-value bias of |S| >> |U| so calibration_factor stays fixed.
-        raw_margin = (self.concept_class_scores(z_sim, unseen_classes).max(dim=1).values
-                      - self.concept_class_scores(z_sim, seen_classes).max(dim=1).values)
-        c_margin = raw_margin - raw_margin.mean()
         return {'pred_seen': pred_seen, 'pred_unseen': pred_unseen,
-                'log_ratio': log_ratio, 'c_margin': c_margin}
+                'log_ratio': log_ratio}
 
     @torch.no_grad()
     def gzsl_decide(self, mse_all, z_sim, seen_classes, unseen_classes, calibration_factor,
-                    alpha=None, gamma=None, cands=None):
-        """Zero-centered concept-aided domain decision followed by concept arbitration inside the chosen domain.
+                    alpha=None, cands=None):
+        """Flora's inductive domain decision rule followed by intra-domain differential Top-K arbitration.
 
-        go_unseen  <=>  log(min_seen_mse / min_unseen_mse) - log(calibration_factor) + gamma * c_margin > 0
-        gamma = 0 is Flora's domain rule (ratio > calibration_factor); alpha <= 0 disables arbitration.
+        go_unseen  <=>  min_seen_mse / min_unseen_mse > calibration_factor; alpha <= 0 disables arbitration.
         """
         import math
-        if gamma is None:
-            gamma = float(getattr(self.args, 'gzsl_gamma', 0.25))
         c = cands if cands is not None else self.gzsl_candidates(
             mse_all, z_sim, seen_classes, unseen_classes, alpha)
-        go_unseen = (c['log_ratio'] - math.log(calibration_factor) + gamma * c['c_margin']) > 0
+        go_unseen = c['log_ratio'] > math.log(calibration_factor)
         return torch.where(go_unseen, c['pred_unseen'], c['pred_seen'])
 
 

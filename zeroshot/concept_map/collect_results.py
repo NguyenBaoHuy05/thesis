@@ -49,7 +49,6 @@ RANDOM_REF = {  # 3-split mean (ZSL, H): (Flora paper, PRIZM seed 1)
 ABLATION = [('gf_uncentered', 'Uncentered CLIP, no axis heads'),
             ('gf_no_group', '− axis group heads'),
             ('gf_novae', '− Concept-Grounded VAE'),
-            ('gf_nogate', '− uncertainty gate'),
             ('gf_arb@a0', 'CODA without arbitration (a = 0)'),
             ('gf_arb', '**CODA (full)**'),
             ('gf_soft', 'CODA + soft LLM distillation')]
@@ -161,24 +160,23 @@ def coda_sus(res):
 
 def sec_gzsl(r, feats, splits, title):
     L = [f'### {title}', '', 'S / U / H (%) at the checkpoint with the highest H.', '',
-         '| Feat | Split | Flora paper | PRIZM (s1) | **CODA** | CODA H last-10 | CODA H (γ = 0) | Δ H vs paper | Δ H vs PRIZM |',
-         '|---|---|---|---|---|---:|---:|---:|---:|']
+         '| Feat | Split | Flora paper | PRIZM (s1) | **CODA** | CODA H last-10 | Δ H vs paper | Δ H vs PRIZM |',
+         '|---|---|---|---|---|---:|---:|---:|']
     for feat in feats:
         hs = {'paper': [], 'prizm': [], 'coda': []}
         for t in splits:
             fp, pp = FLORA_GZSL.get(feat, {}).get(t), PRIZM_GZSL.get(feat, {}).get(t)
             co = r.gzsl(feat, 'gf_arb', t)
             c = coda_sus(co)
-            g0 = co['gamma'].get('0.00', (None,) * 3)[2] if co else None
             dH = lambda ref: f'{c[2] - ref[2]:+.1f}' if c and ref else '—'
             L.append(f'| {feat} | {NAMES[t]} | {sus(fp)} | {sus(pp)} | **{sus(c)}** | '
-                     f'{f(co["last10_H"] if co else None)} | {f(g0)} | {dH(fp)} | {dH(pp)} |')
+                     f'{f(co["last10_H"] if co else None)} | {dH(fp)} | {dH(pp)} |')
             hs['paper'].append(fp[2] if fp else None)
             hs['prizm'].append(pp[2] if pp else None)
             hs['coda'].append(c[2] if c else None)
         m = {k: (mean(v) if all(x is not None for x in v) else None) for k, v in hs.items()}
-        L.append(f'| {feat} | mean H | {f(m["paper"])} | {f(m["prizm"])} | **{f(m["coda"])}** | | | | |')
-    return L + ['', '`γ = 0` is the same run with Flora\'s domain rule (no concept margin); the calibration/γ sweep in the '
+        L.append(f'| {feat} | mean H | {f(m["paper"])} | {f(m["prizm"])} | **{f(m["coda"])}** | | | |')
+    return L + ['', 'Uses Flora\'s inductive domain rule (`calibration_factor`); the calibration sweep in the '
                 'log is tuned on test and is not reported as a result.', '']
 
 

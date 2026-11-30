@@ -3,7 +3,6 @@
 Ablates each new component cleanly on 48/12 and 110/10:
   - gf_arb       : Full model (Centered CLIP + 6-axis Group Heads + Concept-Grounded VAE + Top-K Diff Arbitration)
   - gf_novae     : Without Concept-Grounded VAE (use_vae_latent=0, lambda_vae_c=0)
-  - gf_nogate    : Without the uncertainty gate of the arbitration (arb_gate_tau=0)
   - gf_soft      : Full model + Soft LLM Text Distillation (lambda_soft=0.2)
   - gf_no_group  : Single shared CLIP projection without the axis group heads (use_groups=0)
   - gf_uncentered: Uncentered CLIP primitive space (center_clip=0, use_groups=0)
@@ -47,12 +46,11 @@ DEFAULT_ANN = os.path.join(CMAP_DIR, 'concepts', 'ntu120_concept_annotations.jso
 PKU_ANN = os.path.join(CMAP_DIR, 'concepts', 'pku51_concept_annotations.json')
 
 VARIANTS = {
-    'gf_arb':        dict(center_clip=1, use_groups=1, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05, arb_gate_tau=0.15, gzsl_gamma=0.25),
-    'gf_novae':      dict(center_clip=1, use_groups=1, use_vae_latent=0, lambda_vae_c=0.0,  lambda_soft=0.0, arb_topk=5, arb_alpha=0.05, arb_gate_tau=0.15, gzsl_gamma=0.25),
-    'gf_nogate':     dict(center_clip=1, use_groups=1, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05, arb_gate_tau=0.0,  gzsl_gamma=0.25),
-    'gf_soft':       dict(center_clip=1, use_groups=1, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.2, arb_topk=5, arb_alpha=0.05, arb_gate_tau=0.15, gzsl_gamma=0.25),
-    'gf_no_group':   dict(center_clip=1, use_groups=0, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05, arb_gate_tau=0.15, gzsl_gamma=0.25),
-    'gf_uncentered': dict(center_clip=0, use_groups=0, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05, arb_gate_tau=0.15, gzsl_gamma=0.25),
+    'gf_arb':        dict(center_clip=1, use_groups=1, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05),
+    'gf_novae':      dict(center_clip=1, use_groups=1, use_vae_latent=0, lambda_vae_c=0.0,  lambda_soft=0.0, arb_topk=5, arb_alpha=0.05),
+    'gf_soft':       dict(center_clip=1, use_groups=1, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.2, arb_topk=5, arb_alpha=0.05),
+    'gf_no_group':   dict(center_clip=1, use_groups=0, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05),
+    'gf_uncentered': dict(center_clip=0, use_groups=0, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05),
     'flora':         None,   # plain Flora Trainer
 }
 
@@ -61,9 +59,10 @@ GF_EVAL_RE = re.compile(
     r'Seen-cov AUC=([\d.nan]+) \(\d+\), Unseen-only AUC=([\d.nan]+) \(\d+\) \| '
     r'IDF Concept-only ZSL=([\d.nan]+)%'
 )
-GAMMA_RE = re.compile(r'Iter (\d+): \[gamma=([\d.]+) @cal=([\d.]+)\] S=([\d.]+)% U=([\d.]+)% H=([\d.]+)%')
-SWEEP_BEST_RE = re.compile(r'Best GZSL \(calibration/gamma sweep, tuned on test\): S=([\d.]+)% U=([\d.]+)% '
-                           r'H=([\d.]+)% at calibration_factor=([\d.]+), gamma=([\d.]+)')
+SWEEP_BEST_RE = re.compile(
+    r'Best GZSL \(calibration(?:/gamma)? sweep, tuned on test\): S=([\d.]+)% U=([\d.]+)% '
+    r'H=([\d.]+)% at calibration_factor=([\d.]+)'
+)
 
 FLORA_OVERRIDES = ('eval_class_chunk', 'test_batch_size', 'num_worker')
 
@@ -107,7 +106,7 @@ def parse_gf_log(run_dir):
 
 
 def parse_gzsl(run_dir):
-    """S / U / H at the best-H checkpoint, last-10 H, plus CODA's gamma sweep at the fixed calibration."""
+    """S / U / H at the best-H checkpoint, last-10 H, plus diagnostic calibration sweep."""
     if not C.run_done(run_dir, 'GZSL'):
         return None
     rows = C.read_gzsl_log(run_dir)
@@ -115,12 +114,6 @@ def parse_gzsl(run_dir):
         return None
     res = C.gzsl_stats(rows)
     text = open(os.path.join(run_dir, 'run.log'), encoding='utf-8').read()
-    per_gamma = {}
-    for m in GAMMA_RE.finditer(text):
-        g, s, u, h = m.group(2), float(m.group(4)), float(m.group(5)), float(m.group(6))
-        if g not in per_gamma or h > per_gamma[g][2]:
-            per_gamma[g] = (s, u, h)
-    res['gamma'] = per_gamma
     m = SWEEP_BEST_RE.search(text)
     res['sweep'] = tuple(float(x) for x in m.groups()) if m else None
     return res
@@ -161,8 +154,6 @@ def run_single(opts):
         vcfg['arb_alpha'] = opts.arb_alpha
     if opts.arb_topk is not None:
         vcfg['arb_topk'] = opts.arb_topk
-    if opts.arb_gate_tau is not None:
-        vcfg['arb_gate_tau'] = opts.arb_gate_tau
     vcfg['concept_bank'] = os.path.abspath(opts.concept_bank)
     vcfg['concept_ann'] = os.path.abspath(concept_ann_for(task, opts.concept_ann))
     vcfg['concept_iters'] = opts.concept_iters
@@ -183,7 +174,7 @@ def summarize(opts):
                f'{"C-Only":>7} {"HeadAUC":>8} {"UnseenC":>8}')
     else:
         hdr = (f'{"Variant":<14} {"Split":<6} {"Seed":>4} {"S":>7} {"U":>7} {"H":>7} {"H-last10":>8} '
-               f'{"H(g=0)":>7}  sweep(tuned on test)')
+               f'sweep(tuned on test)')
     print(hdr)
     print('-' * len(hdr))
     for variant in opts.variants:
@@ -208,14 +199,13 @@ def summarize(opts):
                     if not res:
                         print(f'{variant:<14} {t:<6} {s:>4}   (incomplete)')
                         continue
-                    g0 = res['gamma'].get('0.00', (math.nan,) * 3)[2]
                     sw = res['sweep']
                     row.update(S=res['best_seen'], U=res['best_unseen'], H=res['best_H'],
-                               H_last10=res['last10_H'], H_gamma0=g0,
-                               sweep_H=sw[2] if sw else '', sweep_cal=sw[3] if sw else '', sweep_gamma=sw[4] if sw else '')
-                    sw_s = f'H={sw[2]:.2f} (cal={sw[3]:.2f}, g={sw[4]:.2f})' if sw else '-'
+                               H_last10=res['last10_H'],
+                               sweep_H=sw[2] if sw else '', sweep_cal=sw[3] if sw else '')
+                    sw_s = f'H={sw[2]:.2f} (cal={sw[3]:.2f})' if sw else '-'
                     print(f'{variant:<14} {t:<6} {s:>4} {res["best_seen"]:7.2f} {res["best_unseen"]:7.2f} '
-                          f'{res["best_H"]:7.2f} {res["last10_H"]:8.2f} {g0:7.2f}  {sw_s}')
+                          f'{res["best_H"]:7.2f} {res["last10_H"]:8.2f}  {sw_s}')
                 rows.append(row)
     if rows:
         tag = f'_lowshot{opts.percentage:g}' if opts.low_shot else ''
@@ -251,7 +241,6 @@ def main():
     ap.add_argument('--concept-lr', type=float, default=5e-4)
     ap.add_argument('--arb-alpha', '--arb_alpha', dest='arb_alpha', type=float, default=None)
     ap.add_argument('--arb-topk', '--arb_topk', '--arb_top_k', dest='arb_topk', type=int, default=None)
-    ap.add_argument('--arb-gate-tau', '--arb_gate_tau', dest='arb_gate_tau', type=float, default=None)
     ap.add_argument('--low-shot', action='store_true',
                     help='Flora low-shot training: keep --percentage of each seen class; runs go to <feat>/lowshot<p>/')
     ap.add_argument('--percentage', type=float, default=0.1)
@@ -305,7 +294,7 @@ def main():
                         '--percentage', str(opts.percentage),
                     ]
                     for flag, key in (('--arb-alpha', 'arb_alpha'), ('--arb-topk', 'arb_topk'),
-                                      ('--arb-gate-tau', 'arb_gate_tau'), ('--eval-class-chunk', 'eval_class_chunk'),
+                                      ('--eval-class-chunk', 'eval_class_chunk'),
                                       ('--test-batch-size', 'test_batch_size'), ('--num-worker', 'num_worker')):
                         if getattr(opts, key) is not None:
                             cmd += [flag, str(getattr(opts, key))]

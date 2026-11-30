@@ -170,7 +170,7 @@ class ConceptArbitratedTrainer(Trainer):
         self.logger.info(
             f'[GF-CA] Multi-Axis Concepts attached: P={W_req.shape[1]}, seen-cov={int(seen_mask.sum())}/{W_req.shape[1]}, '
             f'axes={num_groups} (use_groups={m.use_groups}), center_clip={m.center_clip}, '
-            f'lambda_soft={m.lambda_soft}, topk={m.arb_topk}, alpha={m.arb_alpha}, gate_tau={m.arb_gate_tau}'
+            f'lambda_soft={m.lambda_soft}, topk={m.arb_topk}, alpha={m.arb_alpha}'
         )
 
     def train_concept_stage(self):
@@ -312,7 +312,7 @@ class ConceptArbitratedTrainer(Trainer):
         diff_mat = m.build_pairwise_diff_matrix(self.unseen_classes)
 
         preds = m.differential_topk_arbitrate(
-            mse_fm, z_sim, diff_mat, topk=m.arb_topk, alpha=m.arb_alpha, gate_tau=m.arb_gate_tau
+            mse_fm, z_sim, diff_mat, topk=m.arb_topk, alpha=m.arb_alpha
         )
         acc = 100.0 * (preds == labels).float().mean().item()
         self.best_accuracy[0] = max(self.best_accuracy[0], acc)
@@ -321,14 +321,13 @@ class ConceptArbitratedTrainer(Trainer):
         # Diagnostic sweep over alpha (with a=0.00 = pure Concept-Grounded VAE + DiT)
         for a in (0.0, 0.04, 0.05, 0.06, 0.08, 0.10, 0.15, 0.20, 0.30):
             p_a = m.differential_topk_arbitrate(
-                mse_fm, z_sim, diff_mat, topk=m.arb_topk, alpha=a, gate_tau=m.arb_gate_tau
+                mse_fm, z_sim, diff_mat, topk=m.arb_topk, alpha=a
             )
             acc_a = 100.0 * (p_a == labels).float().mean().item()
             self.logger.info(f'Iter {nb_iter}: [a={a:.2f}] ZSL Accuracy: {acc_a:.2f}%')
         m.train()
 
     GZSL_CAL_SWEEP = (0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.1, 1.2)
-    GZSL_GAMMA_SWEEP = (0.0, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50)
 
     @staticmethod
     def _gzsl_shu(preds, labels, seen_mask):
@@ -339,8 +338,8 @@ class ConceptArbitratedTrainer(Trainer):
         return s, u, h
 
     def test_gzsl(self, nb_iter):
-        """GZSL with zero-centered concept domain decision (fixed calibration_factor & fixed gamma0)
-        plus diagnostic sweeps over gamma (at fixed default cal) and (cal, gamma)."""
+        """GZSL with Flora's inductive domain decision (fixed calibration_factor)
+        plus diagnostic sweep over calibration_factor."""
         m = self.mapping_model
         m.eval()
         mse_l, z_l, y_l = [], [], []
@@ -358,34 +357,23 @@ class ConceptArbitratedTrainer(Trainer):
             seen_mask = torch.isin(labels, seen_t)
 
             cal0 = float(self.args.calibration_factor)
-            gamma0 = float(getattr(self.args, 'gzsl_gamma', 0.25))
             cands = m.gzsl_candidates(mse_all, z_sim, self.seen_classes, self.unseen_classes)
-            preds = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal0,
-                                  gamma=gamma0, cands=cands)
+            preds = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal0, cands=cands)
             s, u, h = self._gzsl_shu(preds, labels, seen_mask)
             self.logger.info(
                 f"Iter {nb_iter}: Seen Accuracy: {s:.2f}% \t Unseen Accuracy: {u:.2f}% \t Harmonic Mean: {h:.2f}%")
             if h > self.best_accuracy[3]:
                 self.best_accuracy[1], self.best_accuracy[2], self.best_accuracy[3] = s, u, h
 
-            # Diagnostic sweep over gamma at the FIXED default calibration_factor (cal0), plus best cal in grid
-            best_here = None
-            for gamma in self.GZSL_GAMMA_SWEEP:
-                p_fixed = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal0,
-                                        gamma=gamma, cands=cands)
-                s_f, u_f, h_f = self._gzsl_shu(p_fixed, labels, seen_mask)
-                best_g = (h_f, s_f, u_f, cal0, gamma)
-                for cal in self.GZSL_CAL_SWEEP:
-                    p = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal,
-                                      gamma=gamma, cands=cands)
-                    s_c, u_c, h_c = self._gzsl_shu(p, labels, seen_mask)
-                    if h_c > best_g[0]:
-                        best_g = (h_c, s_c, u_c, cal, gamma)
-                self.logger.info(
-                    f"Iter {nb_iter}: [gamma={gamma:.2f} @cal={cal0:.2f}] S={s_f:.2f}% U={u_f:.2f}% H={h_f:.2f}% "
-                    f"| [best cal={best_g[3]:.2f}] S={best_g[1]:.2f}% U={best_g[2]:.2f}% H={best_g[0]:.2f}%")
-                if best_here is None or best_g[0] > best_here[0]:
-                    best_here = best_g
+            best_here = (h, s, u, cal0)
+            for cal in self.GZSL_CAL_SWEEP:
+                p = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal, cands=cands)
+                s_c, u_c, h_c = self._gzsl_shu(p, labels, seen_mask)
+                if h_c > best_here[0]:
+                    best_here = (h_c, s_c, u_c, cal)
+            self.logger.info(
+                f"Iter {nb_iter}: [@cal={cal0:.2f}] S={s:.2f}% U={u:.2f}% H={h:.2f}% "
+                f"| [best cal={best_here[3]:.2f}] S={best_here[1]:.2f}% U={best_here[2]:.2f}% H={best_here[0]:.2f}%")
             prev = getattr(self, 'best_sweep', None)
             if prev is None or best_here[0] > prev[0]:
                 self.best_sweep = best_here
@@ -396,8 +384,8 @@ class ConceptArbitratedTrainer(Trainer):
         bs = getattr(self, 'best_sweep', None)
         if bs is not None:
             self.logger.info(
-                f'Best GZSL (calibration/gamma sweep, tuned on test): S={bs[1]:.2f}% U={bs[2]:.2f}% '
-                f'H={bs[0]:.2f}% at calibration_factor={bs[3]:.2f}, gamma={bs[4]:.2f}')
+                f'Best GZSL (calibration sweep, tuned on test): S={bs[1]:.2f}% U={bs[2]:.2f}% '
+                f'H={bs[0]:.2f}% at calibration_factor={bs[3]:.2f}')
 
     def train(self):
         # 1) Train Flora Phase 1 first so Flora RNG stream matches vanilla Flora!
