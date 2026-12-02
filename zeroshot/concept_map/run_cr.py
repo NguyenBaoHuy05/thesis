@@ -140,6 +140,10 @@ def run_single(opts):
             flora_ov[key] = getattr(opts, key)
     if opts.low_shot:
         flora_ov.update(low_shot=True, percentage=opts.percentage)
+    for kv in opts.flora_set:   # config sensitivity checks: KEY=VALUE, VALUE parsed as YAML
+        import yaml
+        key, value = kv.split('=', 1)
+        flora_ov[key] = yaml.safe_load(value)
 
     if opts.variant == 'flora':
         from trainer import Trainer
@@ -249,12 +253,16 @@ def main():
     ap.add_argument('--test-batch-size', type=int, default=None)
     ap.add_argument('--num-worker', type=int, default=None)
     ap.add_argument('--summary-only', action='store_true', help='only print/save the summary of finished runs')
+    ap.add_argument('--flora-set', nargs='+', default=[], metavar='KEY=VALUE',
+                    help='override Flora config keys (e.g. max_length=60 "mixed_weights=[1, 0.4]"); '
+                         'use a separate --out-root so the default runs are not replaced')
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--single', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--task', default=None, help=argparse.SUPPRESS)
     ap.add_argument('--seed', type=int, default=1, help=argparse.SUPPRESS)
     ap.add_argument('--variant', default=None, help=argparse.SUPPRESS)
     opts = ap.parse_args()
+    opts.out_root = os.path.abspath(opts.out_root)   # main() chdirs to Flora/ before launching runs
 
     if opts.single:
         run_single(opts)
@@ -300,6 +308,8 @@ def main():
                             cmd += [flag, str(getattr(opts, key))]
                     if opts.low_shot:
                         cmd.append('--low-shot')
+                    if opts.flora_set:
+                        cmd += ['--flora-set'] + opts.flora_set
                     if opts.force:
                         cmd.append('--force')
                     print(f'\n[run] {variant} | feat={opts.feat} | split={t} | seed={s} | {opts.setting}'

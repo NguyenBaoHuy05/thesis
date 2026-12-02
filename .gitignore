@@ -68,7 +68,6 @@ conda-env/
 *.joblib
 *.parquet
 *.feather
-*.zip
 *.tar
 *.tar.gz
 *.tgz
