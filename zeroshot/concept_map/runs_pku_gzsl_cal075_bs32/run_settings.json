@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "threshold": 0.75,
+  "feature": "pku",
+  "variant": "gf_arb",
+  "setting": "GZSL",
+  "seed": 1,
+  "parallel_jobs": 2,
+  "test_batch_size": 32,
+  "num_worker": 2,
+  "tasks": [
+    "46v",
+    "39v",
+    "46",
+    "39"
+  ],
+  "alignment_iterations": 1000,
+  "total_iterations": 1200,
+  "expected_evaluations": 20
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-05",
+  "selection": "User chose dataset-level fixed GZSL calibration: NTU 0.75, PKU 0.50",
+  "thresholds": {
+    "NTU": 0.75,
+    "PKU": 0.5
+  },
+  "pku_source": "20 threshold-specific evaluations in the completed batch-32 runs",
+  "pku_results": [
+    {
+      "split": "46",
+      "threshold": 0.5,
+      "best_seen": 79.63340282440186,
+      "best_unseen": 68.27309131622314,
+      "best_H": 73.51696914244764
+    },
+    {
+      "split": "39",
+      "threshold": 0.5,
+      "best_seen": 74.88285303115845,
+      "best_unseen": 50.35088062286377,
+      "best_H": 60.214089026327045
+    },
+    {
+      "split": "46v",
+      "threshold": 0.5,
+      "best_seen": 84.09612774848938,
+      "best_unseen": 71.25382423400879,
+      "best_H": 77.14415909219841
+    },
+    {
+      "split": "39v",
+      "threshold": 0.5,
+      "best_seen": 78.37693691253662,
+      "best_unseen": 58.290815353393555,
+      "best_H": 66.857842933474
+    }
+  ]
+}

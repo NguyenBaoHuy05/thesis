@@ -32,8 +32,12 @@ def main():
     ap.add_argument('--since', default='2026-12-02 08:30', help='ignore runs whose run.log is older')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--dry-run', action='store_true', help='print the tables, do not write main.tex')
-    ap.add_argument('--cal', choices=['select', 'flora'], default='select',
-                    help='GZSL calibration factor: re-selected per split (default) or Flora\'s config value')
+    ap.add_argument('--cal', choices=['fixed', 'select', 'flora'], default='fixed',
+                    help='GZSL: common fixed threshold (default), diagnostic test-tuned sweep, or original config')
+    ap.add_argument('--fixed-cal', type=float, default=R.FIXED_GZSL_CALIBRATION,
+                    help='fixed NTU GZSL calibration factor (default: 0.75)')
+    ap.add_argument('--pku-cal', type=float, default=0.5,
+                    help='fixed PKU GZSL calibration factor (default: 0.50)')
     opts = ap.parse_args()
     since = datetime.datetime.strptime(opts.since, '%Y-%m-%d %H:%M').timestamp()
 
@@ -51,10 +55,12 @@ def main():
     def gzsl(feat, split):
         C.set_feat(feat)
         d = R.run_dir_of(opts.out_root, feat, 'gf_arb', C.SPLITS[split][0], 'GZSL', opts.seed)
-        r = R.parse_gzsl(d) if fresh(d) else None
+        calibration = opts.pku_cal if feat == 'pku' or (feat == 'sadave' and split.startswith('46')) else opts.fixed_cal
+        r = ((R.parse_gzsl_fixed(d, calibration) if opts.cal == 'fixed' else R.parse_gzsl(d))
+             if fresh(d) else None)
         if r is None:
             return [None] * 3
-        if opts.cal == 'select' and r['sweep']:   # calibration factor re-selected per split, as Flora does
+        if opts.cal == 'select' and r['sweep']:   # diagnostic threshold selection on test
             return list(r['sweep'][:3])
         return [r['best_seen'], r['best_unseen'], r['best_H']]
 

@@ -27,12 +27,14 @@ import argparse
 import csv
 import math
 import os
+from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 
 CMAP_DIR = os.path.dirname(os.path.abspath(__file__))
+LAUNCH_DIR = os.getcwd()  # nesy_common changes cwd during import
 FLORA_DIR = os.path.normpath(os.path.join(CMAP_DIR, '..', 'Flora'))
 if FLORA_DIR not in sys.path:
     sys.path.insert(0, FLORA_DIR)
@@ -44,6 +46,7 @@ import nesy_common as C
 DRIVE_OUT_CR = '/content/drive/MyDrive/BaoHuy/zeroshot/concept_map_step1'
 DEFAULT_ANN = os.path.join(CMAP_DIR, 'concepts', 'ntu120_concept_annotations.json')
 PKU_ANN = os.path.join(CMAP_DIR, 'concepts', 'pku51_concept_annotations.json')
+FIXED_GZSL_CALIBRATION = 0.75
 
 VARIANTS = {
     'gf_arb':        dict(center_clip=1, use_groups=1, use_vae_latent=1, lambda_vae_c=0.15, lambda_soft=0.0, arb_topk=5, arb_alpha=0.05),
@@ -119,6 +122,21 @@ def parse_gzsl(run_dir):
     return res
 
 
+def parse_gzsl_fixed(run_dir, calibration_factor=FIXED_GZSL_CALIBRATION):
+    """Best H at one fixed threshold; require all 20 evaluations at that value."""
+    if not C.run_done(run_dir, 'GZSL'):
+        return None
+    from select_gzsl_threshold import observations, ITERATIONS
+    observed, _ = observations(Path(run_dir))
+    rows = [(it, *values) for (cal, it), values in observed.items()
+            if math.isclose(cal, calibration_factor, abs_tol=1e-8) and it in ITERATIONS]
+    if {row[0] for row in rows} != ITERATIONS:
+        return None
+    res = C.gzsl_stats(sorted(rows))
+    res.update(sweep=None, calibration_factor=calibration_factor)
+    return res
+
+
 def run_single(opts):
     os.chdir(FLORA_DIR)
     C.set_feat(opts.feat)
@@ -135,6 +153,8 @@ def run_single(opts):
     os.makedirs(out_dir, exist_ok=True)
 
     flora_ov = dict(kg_mode='none', setting=opts.setting)
+    if opts.setting == 'GZSL':
+        flora_ov['calibration_factor'] = opts.calibration_factor
     for key in FLORA_OVERRIDES:
         if getattr(opts, key) is not None:
             flora_ov[key] = getattr(opts, key)
@@ -199,12 +219,13 @@ def summarize(opts):
                     print(f'{variant:<14} {t:<6} {s:>4} {paper:6.1f} {res["best"]:7.2f} {res["last10"]:7.2f} '
                           f'{a0:7.2f} {res["c_only_zsl"]:7.2f} {res["head_auc"]:8.4f} {res["unseen_auc"]:8.4f}')
                 else:
-                    res = parse_gzsl(d)
+                    res = parse_gzsl_fixed(d, opts.calibration_factor)
                     if not res:
                         print(f'{variant:<14} {t:<6} {s:>4}   (incomplete)')
                         continue
                     sw = res['sweep']
                     row.update(S=res['best_seen'], U=res['best_unseen'], H=res['best_H'],
+                               calibration_factor=res['calibration_factor'],
                                H_last10=res['last10_H'],
                                sweep_H=sw[2] if sw else '', sweep_cal=sw[3] if sw else '')
                     sw_s = f'H={sw[2]:.2f} (cal={sw[3]:.2f})' if sw else '-'
@@ -232,6 +253,8 @@ def main():
     ap = argparse.ArgumentParser(description='Group-Factorized CLIPConceptHead + Differential Top-K Arbitration')
     ap.add_argument('--feat', choices=list(C.FEAT_SPLITS), default='star')
     ap.add_argument('--setting', choices=['ZSL', 'GZSL'], default='ZSL')
+    ap.add_argument('--calibration-factor', type=float, default=FIXED_GZSL_CALIBRATION,
+                    help='fixed GZSL threshold; use a separate --out-root for threshold experiments')
     ap.add_argument('--tasks', '--splits', dest='tasks', nargs='+', default=['48', '110'])
     ap.add_argument('--seeds', nargs='+', type=int, default=[1])
     ap.add_argument('--variants', nargs='+', default=['gf_arb'])
@@ -262,7 +285,9 @@ def main():
     ap.add_argument('--seed', type=int, default=1, help=argparse.SUPPRESS)
     ap.add_argument('--variant', default=None, help=argparse.SUPPRESS)
     opts = ap.parse_args()
-    opts.out_root = os.path.abspath(opts.out_root)   # main() chdirs to Flora/ before launching runs
+    if opts.calibration_factor <= 0:
+        ap.error('--calibration-factor must be positive')
+    opts.out_root = os.path.abspath(os.path.join(LAUNCH_DIR, opts.out_root))
 
     if opts.single:
         run_single(opts)
@@ -293,6 +318,7 @@ def main():
                     cmd = [
                         sys.executable, os.path.abspath(__file__),
                         '--single', '--feat', opts.feat, '--setting', opts.setting,
+                        '--calibration-factor', str(opts.calibration_factor),
                         '--task', t, '--seed', str(s), '--variant', variant,
                         '--out-root', opts.out_root,
                         '--concept-bank', opts.concept_bank,

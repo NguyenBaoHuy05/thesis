@@ -66,7 +66,7 @@ def main():
         if setting == 'ZSL':
             r = R.parse_gf_log(d)
             return f'ZSL best {r["best"]:.2f}' if r else 'no result'
-        r = R.parse_gzsl(d)
+        r = R.parse_gzsl_fixed(d)
         return f'S {r["best_seen"]:.2f} U {r["best_unseen"]:.2f} H {r["best_H"]:.2f}' if r else 'no result'
 
     jobs = [(feat, setting, split, variant) for setting in opts.settings for feat in opts.feats

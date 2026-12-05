@@ -32,7 +32,7 @@ def measured(out_root, feat, variant, seed):
     for t in SPLITS:
         task = C.SPLITS[t][0]
         z = R.parse_gf_log(R.run_dir_of(out_root, feat, variant, task, 'ZSL', seed))
-        g = R.parse_gzsl(R.run_dir_of(out_root, feat, variant, task, 'GZSL', seed))
+        g = R.parse_gzsl_fixed(R.run_dir_of(out_root, feat, variant, task, 'GZSL', seed))
         cells.append((z['best'] if z else None,
                       g['best_seen'] if g else None, g['best_unseen'] if g else None, g['best_H'] if g else None))
     return cells

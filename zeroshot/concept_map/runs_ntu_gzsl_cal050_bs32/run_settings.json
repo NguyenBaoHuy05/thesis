@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-05",
+  "feature": "star",
+  "task": "55",
+  "split": "NTU-60 Xsub 55/5",
+  "variant": "gf_arb",
+  "setting": "GZSL",
+  "seed": 1,
+  "calibration_factor": 0.5,
+  "test_batch_size": 32,
+  "num_worker": 2,
+  "parallel_jobs": 1,
+  "scope": "Only NTU 55/5 STAR; separate exploratory run; do not update manuscript automatically",
+  "baseline_sha256": {
+    "manuscript/main.tex": "2202cf930bfe8dae5c6c6680074c1b20e93de04192ebebf45ccf228cd58babd3",
+    "runs/star/gf_arb/ntu60_xsub_seen55_unseen5_GZSL_seed1/run.log": "3b86495b3effa140668b3ea4b62c3450274617eabeff3925479aa1e4337f8afd"
+  },
+  "status": "stopped_by_user",
+  "completed_evaluations": 9,
+  "mean_evaluation_interval_seconds": 27.546499999999998,
+  "partial_run": true
+}

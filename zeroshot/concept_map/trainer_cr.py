@@ -1,4 +1,5 @@
 """Trainer for Group-Factorized Centered CLIPConceptHead + Differential Top-K Arbitration."""
+import csv
 import json
 import os
 import numpy as np
@@ -379,11 +380,22 @@ class ConceptArbitratedTrainer(Trainer):
                 self.best_accuracy[1], self.best_accuracy[2], self.best_accuracy[3] = s, u, h
 
             best_here = (h, s, u, cal0)
+            sweep_rows = {cal0: (s, u, h)}
             for cal in self.GZSL_CAL_SWEEP:
                 p = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal, cands=cands)
                 s_c, u_c, h_c = self._gzsl_shu(p, labels, seen_mask)
+                sweep_rows[cal] = (s_c, u_c, h_c)
                 if h_c > best_here[0]:
                     best_here = (h_c, s_c, u_c, cal)
+            if os.environ.get('CODA_GZSL_SWEEP_CSV') == '1':
+                path = os.path.join(self.args.out_dir, 'gzsl_calibration_sweep.csv')
+                write_header = not os.path.exists(path)
+                with open(path, 'a', newline='', encoding='utf-8') as f:
+                    writer = csv.writer(f)
+                    if write_header:
+                        writer.writerow(('iteration', 'calibration_factor', 'S', 'U', 'H'))
+                    for cal, (s_c, u_c, h_c) in sorted(sweep_rows.items()):
+                        writer.writerow((nb_iter, cal, s_c, u_c, h_c))
             self.logger.info(
                 f"Iter {nb_iter}: [@cal={cal0:.2f}] S={s:.2f}% U={u:.2f}% H={h:.2f}% "
                 f"| [best cal={best_here[3]:.2f}] S={best_here[1]:.2f}% U={best_here[2]:.2f}% H={best_here[0]:.2f}%")

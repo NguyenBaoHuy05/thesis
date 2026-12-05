@@ -1,0 +1,26 @@
+{
+  "split": "48/12",
+  "feature": "STAR",
+  "seed": 1,
+  "representation": "Joint skeleton/text VAE means, L2 normalization, PCA-50 then t-SNE",
+  "alignment": "CODA rigidly aligned to Flora on paired skeleton samples; reflection allowed; no scaling",
+  "perplexity": 30,
+  "tsne_iterations": 1500,
+  "selection": "same random subset per class for both models",
+  "samples": 3000,
+  "max_per_class": 250,
+  "models": {
+    "flora": {
+      "cosine_silhouette_original_latent": 0.37631210684776306,
+      "tsne_kl_divergence": 0.8818008899688721,
+      "phase1_iterations": 1000,
+      "source_run": "D:\\KLTN_Huy\\thesis\\zeroshot\\concept_map\\runs_tsne\\flora_48_8sdktaxt"
+    },
+    "coda": {
+      "cosine_silhouette_original_latent": 0.36448389291763306,
+      "tsne_kl_divergence": 0.8861101865768433,
+      "phase1_iterations": 1000,
+      "source_run": "D:\\KLTN_Huy\\thesis\\zeroshot\\concept_map\\runs_tsne\\coda_48_do91_kem"
+    }
+  }
+}

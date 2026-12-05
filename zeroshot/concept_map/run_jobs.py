@@ -15,6 +15,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 CMAP_DIR = os.path.dirname(os.path.abspath(__file__))
+LAUNCH_DIR = os.getcwd()  # importing nesy_common changes cwd to Flora/
 sys.path.insert(0, CMAP_DIR)
 import run_cr as R  # noqa: E402
 import nesy_common as C  # noqa: E402
@@ -27,10 +28,13 @@ def main():
     ap.add_argument('--variant', default='gf_arb')
     ap.add_argument('--jobs', type=int, default=2)
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--test-batch-size', type=int, default=None)
+    ap.add_argument('--eval-class-chunk', type=int, default=None)
+    ap.add_argument('--num-worker', type=int, default=None)
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--out-root', default=os.path.join(CMAP_DIR, 'runs'))
     opts = ap.parse_args()
-    opts.out_root = os.path.abspath(opts.out_root)
+    opts.out_root = os.path.abspath(os.path.join(LAUNCH_DIR, opts.out_root))
     jobs = [tuple(j.split(':', 1)) for j in opts.jobs_list]
     for feat, split in jobs:
         assert split in C.FEAT_SPLITS[feat], f'{feat}:{split} unknown'
@@ -55,7 +59,7 @@ def main():
         if opts.setting == 'ZSL':
             r = R.parse_gf_log(d)
             return f'ZSL best {r["best"]:.2f}' if r else 'no result'
-        r = R.parse_gzsl(d)
+        r = R.parse_gzsl_fixed(d)
         return f'S {r["best_seen"]:.2f} U {r["best_unseen"]:.2f} H {r["best_H"]:.2f}' if r else 'no result'
 
     def run(job):
@@ -66,6 +70,11 @@ def main():
                 '--out-root', opts.out_root]
         if opts.force:
             argv.append('--force')
+        for flag, value in (('--test-batch-size', opts.test_batch_size),
+                            ('--eval-class-chunk', opts.eval_class_chunk),
+                            ('--num-worker', opts.num_worker)):
+            if value is not None:
+                argv += [flag, str(value)]
         say(f'start {name}')
         t0 = time.time()
         with open(os.path.join(job_dir, f'{name}.log'), 'w', encoding='utf-8') as out:
@@ -77,7 +86,8 @@ def main():
         say(f'[{k}/{len(jobs)}] {name}  {(time.time() - t0) / 60:.1f} min  {status}')
         return code
 
-    say(f'start queue: {len(jobs)} {opts.setting} jobs, {opts.jobs} parallel, out={opts.out_root}')
+    say(f'start queue: {len(jobs)} {opts.setting} jobs, {opts.jobs} parallel, '
+        f'test_batch_size={opts.test_batch_size}, out={opts.out_root}')
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=opts.jobs) as pool:   # jobs start in list order
         codes = list(pool.map(run, jobs))

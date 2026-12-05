@@ -1,0 +1,177 @@
+feature,split,calibration_factor,observed_evaluations,complete,best_observed_iteration,S,U,H,source
+star,55/5,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.5,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.5,20,True,1200,78.66,69.88,74.01,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.5,20,True,1100,71.79,50.88,59.55,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.5,20,True,1180,85.89,71.71,78.16,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.5,20,True,1150,80.21,57.33,66.87,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.6,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.6,3,False,1030,80.24,66.67,72.83,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.6,9,False,1060,79.76,50.53,61.86,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.6,2,False,1020,82.17,69.42,75.26,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.6,4,False,1070,85.19,54.46,66.45,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.7,14,False,1060,77.47,74.71,76.06,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.7,15,False,1100,66.59,51.75,58.24,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.7,18,False,1030,75.28,78.17,76.7,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.7,17,False,1130,65.47,53.15,58.67,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.7,19,False,1060,83.15,79.84,81.46,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.7,8,False,1180,70.0,54.61,61.35,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.7,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.7,3,False,1020,79.57,48.07,59.93,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.7,1,False,1010,84.28,62.54,71.8,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.7,2,False,1020,84.39,54.4,66.16,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.75,20,True,1030,79.16,75.51,77.29,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.75,20,True,1200,70.81,49.77,58.46,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.75,20,True,1070,58.94,73.71,65.5,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.75,20,True,1080,50.83,61.22,55.55,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.75,20,True,1020,77.09,75.81,76.45,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.75,20,True,1190,71.28,48.69,57.86,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.75,20,True,1090,63.53,71.57,67.31,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.75,20,True,1080,52.43,55.68,54.01,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.75,20,True,1060,86.15,74.19,79.73,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.75,20,True,1170,74.29,53.31,62.08,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.75,20,True,1110,63.69,72.16,67.66,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.75,20,True,1120,55.56,60.03,57.71,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.75,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.75,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.75,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.75,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.8,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.8,1,False,1020,69.29,45.37,54.83,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.8,5,False,1070,64.36,68.18,66.22,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.8,17,False,1050,56.92,57.19,57.06,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.8,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.8,1,False,1010,56.87,49.6,52.99,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.8,2,False,1040,65.28,70.89,67.97,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.8,4,False,1070,58.38,50.32,54.05,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.8,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.8,2,False,1030,75.25,48.35,58.87,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.8,3,False,1040,66.3,66.16,66.23,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.8,16,False,1060,61.69,55.75,58.57,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.8,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.8,1,False,1010,82.19,45.26,58.38,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.8,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.8,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.85,1,False,1010,69.19,44.61,54.24,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.85,3,False,1030,64.28,64.86,64.57,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.85,2,False,1030,57.19,55.93,56.56,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.85,2,False,1020,64.04,67.99,65.96,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.85,2,False,1030,53.64,50.81,52.19,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.85,1,False,1010,71.73,47.58,57.21,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.85,2,False,1010,62.48,68.31,65.26,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.85,2,False,1020,58.62,56.68,57.63,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.85,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.9,1,False,1010,58.13,54.62,56.32,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.9,1,False,1010,49.25,52.9,51.01,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.9,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,0.95,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,1.0,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,1.1,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1
+star,55/5,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+star,48/12,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+star,110/10,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+star,96/24,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\star\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+synse,55/5,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen55_unseen5_GZSL_seed1
+synse,48/12,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu60_xsub_seen48_unseen12_GZSL_seed1
+synse,110/10,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen110_unseen10_GZSL_seed1
+synse,96/24,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\synse\gf_arb\ntu120_xsub_seen96_unseen24_GZSL_seed1
+xview,55/5,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen55_unseen5_GZSL_seed1
+xview,48/12,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu60_xview_seen48_unseen12_GZSL_seed1
+xview,110/10,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen110_unseen10_GZSL_seed1
+xview,96/24,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\xview\gf_arb\ntu120_xset_seen96_unseen24_GZSL_seed1
+pku,xsub 46/5,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen46_unseen5_GZSL_seed1
+pku,xsub 39/12,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xsub_seen39_unseen12_GZSL_seed1
+pku,xview 46/5,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen46_unseen5_GZSL_seed1
+pku,xview 39/12,1.2,0,False,,,,,D:\KLTN_Huy\thesis\zeroshot\concept_map\runs\pku\gf_arb\pku51_xview_seen39_unseen12_GZSL_seed1

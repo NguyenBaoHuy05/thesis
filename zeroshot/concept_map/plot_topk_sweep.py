@@ -87,25 +87,18 @@ def style(ax):
 
 def plot(accuracies, out_dir):
     plt.rcParams['font.family'] = 'serif'
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.7), gridspec_kw={'wspace': 0.32})
-    mean = accuracies.mean(axis=0)
-    axes[0].plot(CAPS, mean, color=COLORS[0], marker='o', markersize=4, linewidth=1.6)
-    axes[0].set_ylabel('Mean ZSL accuracy (%)', fontsize=9, color=INK)
-    axes[0].set_title('(a) Mean over the four Xsub splits', fontsize=9, color=INK)
-    axes[0].annotate(f'{mean[4]:.2f}%', (5, mean[4]), xytext=(8, 10),
-                     textcoords='offset points', fontsize=8, color=INK)
-    axes[0].margins(y=0.25)
+    fig, ax = plt.subplots(figsize=(5.2, 3.6))
     for i, (split, _) in enumerate(SPLITS):
         delta = accuracies[i] - accuracies[i, 0]
-        axes[1].plot(CAPS, delta, color=COLORS[i], marker=MARKERS[i],
-                     markersize=4, linewidth=1.6, label=split)
-    axes[1].axhline(0, color=MUTED, linewidth=0.8)
-    axes[1].set_ylabel(r'$\Delta$ accuracy vs. $K_{\max}=1$ (pp)', fontsize=9, color=INK)
-    axes[1].set_title(r'(b) Per split, STAR, $\alpha=0.05$', fontsize=9, color=INK)
-    axes[1].legend(fontsize=7, frameon=False, loc='upper right', ncol=2)
-    axes[1].margins(y=0.22)
-    for ax in axes:
-        style(ax)
+        ax.plot(CAPS, delta, color=COLORS[i], marker=MARKERS[i],
+                markersize=4, linewidth=1.6, label=split)
+    ax.axhline(0, color=MUTED, linewidth=0.8)
+    ax.set_ylabel(r'$\Delta$ accuracy vs. $K_{\max}=1$ (pp)', fontsize=9, color=INK)
+    ax.set_title(r'NTU Xsub, STAR, $\alpha=0.05$', fontsize=9, color=INK)
+    ax.legend(fontsize=7, frameon=False, loc='upper right', ncol=2)
+    deltas = accuracies - accuracies[:, :1]
+    ax.set_ylim(min(-0.3, float(deltas.min()) - 0.2), float(deltas.max()) + 0.95)
+    style(ax)
     for ext in ('pdf', 'png'):
         fig.savefig(out_dir / f'fig_topk_sensitivity.{ext}', bbox_inches='tight', dpi=300)
     plt.close(fig)
@@ -126,7 +119,6 @@ def main():
     print('Cap:', ' '.join(str(k) for k in CAPS))
     for (split, _), values in zip(SPLITS, accuracies):
         print(split, ' '.join(f'{v:.4f}' for v in values))
-    print('Mean', ' '.join(f'{v:.4f}' for v in accuracies.mean(axis=0)))
     print(f'Written to {args.out_dir}')
 
 

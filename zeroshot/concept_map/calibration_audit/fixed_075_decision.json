@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-05",
+  "threshold": 0.75,
+  "selection": "User chose fixed 0.75 following Flora; no global optimum claimed",
+  "runs": [
+    {
+      "feature": "star",
+      "split": "55",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 79.16,
+        "best_unseen": 75.51,
+        "best_H": 77.29,
+        "last10_seen": 80.239,
+        "last10_unseen": 70.18199999999999,
+        "last10_H": 74.86600000000001,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "star",
+      "split": "48",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 70.81,
+        "best_unseen": 49.77,
+        "best_H": 58.46,
+        "last10_seen": 71.949,
+        "last10_unseen": 47.730000000000004,
+        "last10_H": 57.376999999999995,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "star",
+      "split": "110",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 58.94,
+        "best_unseen": 73.71,
+        "best_H": 65.5,
+        "last10_seen": 59.638999999999996,
+        "last10_unseen": 67.524,
+        "last10_H": 63.32899999999999,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "star",
+      "split": "96",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 50.83,
+        "best_unseen": 61.22,
+        "best_H": 55.55,
+        "last10_seen": 50.977,
+        "last10_unseen": 57.669,
+        "last10_H": 54.105,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "synse",
+      "split": "55",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 77.09,
+        "best_unseen": 75.81,
+        "best_H": 76.45,
+        "last10_seen": 79.58,
+        "last10_unseen": 68.291,
+        "last10_H": 73.48799999999999,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "synse",
+      "split": "48",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 71.28,
+        "best_unseen": 48.69,
+        "best_H": 57.86,
+        "last10_seen": 71.826,
+        "last10_unseen": 47.015,
+        "last10_H": 56.82099999999999,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "synse",
+      "split": "110",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 63.53,
+        "best_unseen": 71.57,
+        "best_H": 67.31,
+        "last10_seen": 62.778000000000006,
+        "last10_unseen": 68.32399999999998,
+        "last10_H": 65.413,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "synse",
+      "split": "96",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 52.43,
+        "best_unseen": 55.68,
+        "best_H": 54.01,
+        "last10_seen": 52.056000000000004,
+        "last10_unseen": 53.05400000000001,
+        "last10_H": 52.53099999999999,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "xview",
+      "split": "55",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 86.15,
+        "best_unseen": 74.19,
+        "best_H": 79.73,
+        "last10_seen": 86.67999999999999,
+        "last10_unseen": 67.559,
+        "last10_H": 75.912,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "xview",
+      "split": "48",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 74.29,
+        "best_unseen": 53.31,
+        "best_H": 62.08,
+        "last10_seen": 75.564,
+        "last10_unseen": 50.379000000000005,
+        "last10_H": 60.44,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "xview",
+      "split": "110",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 63.69,
+        "best_unseen": 72.16,
+        "best_H": 67.66,
+        "last10_seen": 63.275999999999996,
+        "last10_unseen": 67.0,
+        "last10_H": 65.05699999999999,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "xview",
+      "split": "96",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 55.56,
+        "best_unseen": 60.03,
+        "best_H": 57.71,
+        "last10_seen": 55.693,
+        "last10_unseen": 57.602,
+        "last10_H": 56.62699999999999,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete"
+    },
+    {
+      "feature": "pku",
+      "split": "46",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 88.5947048664093,
+        "best_unseen": 56.62650465965271,
+        "best_H": 69.0919526742813,
+        "last10_seen": 91.73115968704224,
+        "last10_unseen": 38.674697279930115,
+        "last10_H": 54.32287080284643,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete",
+      "test_batch_size": 32
+    },
+    {
+      "feature": "pku",
+      "split": "39",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 83.78632068634033,
+        "best_unseen": 46.14035189151764,
+        "best_H": 59.50941778866299,
+        "last10_seen": 90.11715233325958,
+        "last10_unseen": 36.89473807811737,
+        "last10_H": 52.335533101056875,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete",
+      "test_batch_size": 32
+    },
+    {
+      "feature": "pku",
+      "split": "46v",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 87.47895359992981,
+        "best_unseen": 57.33945369720459,
+        "best_H": 69.27289842556276,
+        "last10_seen": 94.93953764438629,
+        "last10_unseen": 36.223242580890656,
+        "last10_H": 52.221449213050356,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete",
+      "test_batch_size": 32
+    },
+    {
+      "feature": "pku",
+      "split": "39v",
+      "threshold": 0.75,
+      "results": {
+        "best_seen": 87.41769194602966,
+        "best_unseen": 51.72193646430969,
+        "best_H": 64.9910073836759,
+        "last10_seen": 93.21231544017792,
+        "last10_unseen": 41.026784777641296,
+        "last10_H": 56.942730579418615,
+        "sweep": null,
+        "calibration_factor": 0.75
+      },
+      "status": "complete",
+      "test_batch_size": 32
+    }
+  ]
+}
