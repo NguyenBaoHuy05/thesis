@@ -145,7 +145,7 @@ def fig_concept_heatmap(split='48/12'):
     im = ax.imshow(M, cmap=cmap, vmin=-lim, vmax=lim, aspect='auto')
     rr, cc = np.nonzero(G)
     ax.scatter(cc, rr, s=7, facecolors='none', edgecolors=INK, linewidths=0.7, label='annotated concept')
-    ax.set_yticks(range(len(classes)), [short(CLASS_NAMES[c], 26) for c in classes], fontsize=7, color=INK)
+    ax.set_yticks(range(len(classes)), [CLASS_NAMES[c] for c in classes], fontsize=7, color=INK)
     xl = [concept_label(ids[p]) + (' *' if seen_mask[p] == 0 else '') for p in used]
     ax.set_xticks(range(len(used)), xl, rotation=90, fontsize=5.5, color=INK)
     ax.tick_params(length=0)
@@ -237,7 +237,7 @@ def fig_arb_cases(rows, n_cases=3, n_concepts=6):
         if len(cases) == n_cases:
             break
 
-    fig, axes = plt.subplots(1, len(cases), figsize=(7.2, 2.6), gridspec_kw={'wspace': 1.3})
+    fig, axes = plt.subplots(1, len(cases), figsize=(7.8, 2.6), gridspec_kw={'wspace': 1.6})
     info = []
     for ax, (ri, t, w, n, nb) in zip(np.atleast_1d(axes), cases):
         r = rows[ri]
