@@ -266,6 +266,12 @@ class ConceptArbitratedTrainer(Trainer):
         unseen_lookup = {int(c): i for i, c in enumerate(self.unseen_classes)}
         y_local = np.array([unseen_lookup[int(c)] for c in y_te_cls])
         c_only_acc = 100.0 * float((np.argmax(scores_u, axis=1) == y_local).mean())
+        if os.environ.get('CODA_DUMP') == '1':
+            np.savez_compressed(
+                os.path.join(self.args.out_dir, 'dump_concepts.npz'),
+                probs=probs_te, z_sim=zsim_te, labels=y_te_cls, class_concepts=self.class_concepts_np,
+                seen_mask=self.seen_mask_np, idf=self.idf_w_np, unseen_classes=np.asarray(self.unseen_classes),
+                concept_ids=np.asarray(self.concept_bank.concept_ids))
 
         self.logger.info(
             f'[GF-EVAL] Unseen Concept Head AUC={head_auc:.4f} (AP={head_ap:.4f}, n_prims={n_eval}) | '
@@ -315,6 +321,13 @@ class ConceptArbitratedTrainer(Trainer):
             mse_fm, z_sim, diff_mat, topk=m.arb_topk, alpha=m.arb_alpha
         )
         acc = 100.0 * (preds == labels).float().mean().item()
+        if os.environ.get('CODA_DUMP') == '1' and acc > self.best_accuracy[0]:
+            # per-sample arrays of the best-ZSL checkpoint, for the analysis figures
+            np.savez_compressed(
+                os.path.join(self.args.out_dir, 'dump_zsl_best.npz'),
+                iteration=nb_iter, acc=acc, mse_fm=mse_fm.cpu().numpy(), z_sim=z_sim.cpu().numpy(),
+                labels=labels.cpu().numpy(), unseen_classes=np.asarray(self.unseen_classes),
+                diff_mat=diff_mat.cpu().numpy(), topk=m.arb_topk, alpha=m.arb_alpha)
         self.best_accuracy[0] = max(self.best_accuracy[0], acc)
         self.logger.info(f'Iter {nb_iter}: ZSL Accuracy: {acc:.2f}% ')
 

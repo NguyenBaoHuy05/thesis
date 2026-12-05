@@ -1,8 +1,9 @@
 """Write CODA's current results into the comparison tables of manuscript/main.tex.
 
-Baseline rows come from the table templates in TEMPLATE (copied from the PRIZA comparison tables); only the CODA
+Baseline rows are kept from the tables already in main.tex; only the CODA
 rows are filled from <out-root>, and the best / second-best marks of every column are recomputed. Each table sits
 between "% <auto-table LABEL>" and "% </auto-table LABEL>" in main.tex; text outside the markers is not touched.
+Tables removed from main.tex are skipped; restore their markers to include them again.
 
 Only runs whose run.log is newer than --since are used, so results of an older model version are never mixed in.
 Missing (pending) runs are written as $-$.
@@ -21,7 +22,7 @@ import run_cr as R  # noqa: E402
 import nesy_common as C  # noqa: E402
 
 MAIN = os.path.join(CMAP_DIR, 'manuscript', 'main.tex')
-TEMPLATE = os.path.join(CMAP_DIR, 'manuscript', 'main_before_nogate_2026-12-02.tex')
+TEMPLATE = MAIN   # baseline rows (incl. CRAFT) are kept from main.tex itself
 PENDING = ' Pending runs are marked with $-$.'
 
 
@@ -31,6 +32,8 @@ def main():
     ap.add_argument('--since', default='2026-12-02 08:30', help='ignore runs whose run.log is older')
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--dry-run', action='store_true', help='print the tables, do not write main.tex')
+    ap.add_argument('--cal', choices=['select', 'flora'], default='select',
+                    help='GZSL calibration factor: re-selected per split (default) or Flora\'s config value')
     opts = ap.parse_args()
     since = datetime.datetime.strptime(opts.since, '%Y-%m-%d %H:%M').timestamp()
 
@@ -49,7 +52,11 @@ def main():
         C.set_feat(feat)
         d = R.run_dir_of(opts.out_root, feat, 'gf_arb', C.SPLITS[split][0], 'GZSL', opts.seed)
         r = R.parse_gzsl(d) if fresh(d) else None
-        return [r['best_seen'], r['best_unseen'], r['best_H']] if r else [None] * 3
+        if r is None:
+            return [None] * 3
+        if opts.cal == 'select' and r['sweep']:   # calibration factor re-selected per split, as Flora does
+            return list(r['sweep'][:3])
+        return [r['best_seen'], r['best_unseen'], r['best_H']]
 
     def full(feat, splits):   # ZSL, S, U, H per split
         return [v for s in splits for v in [zsl(feat, s)] + gzsl(feat, s)]
@@ -79,14 +86,17 @@ def main():
     template = open(TEMPLATE, encoding='utf-8').read()
     main_tex = open(MAIN, encoding='utf-8').read()
     for label, coda in tables.items():
+        start, end = f'% <auto-table {label}>\n', f'% </auto-table {label}>'
+        i, j = main_tex.find(start), main_tex.find(end)
+        if i < 0 and j < 0:
+            print(f'{label}: skipped (table absent from manuscript)')
+            continue
+        if i < 0 or j < i:
+            sys.exit(f'invalid markers for {label} in {MAIN}')
         block = render(table_block(template, label), coda)
         if opts.dry_run:
             print(block + '\n')
             continue
-        start, end = f'% <auto-table {label}>\n', f'% </auto-table {label}>'
-        i, j = main_tex.find(start), main_tex.find(end)
-        if i < 0 or j < 0:
-            sys.exit(f'markers for {label} not found in {MAIN}')
         main_tex = main_tex[:i + len(start)] + block + '\n' + main_tex[j:]
         n_pending = sum(v is None for vals in coda.values() for v in vals)
         print(f'{label}: {sum(len(v) for v in coda.values()) - n_pending} values, {n_pending} pending')

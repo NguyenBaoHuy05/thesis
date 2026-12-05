@@ -1,0 +1,5 @@
+feat,setting,low_shot,variant,split,task,seed,paper,best,last10,a0,c_only,head_auc,unseen_auc
+star,ZSL,,gf_arb,55,ntu60_xsub_seen55_unseen5,1,85.8,85.96,83.332,85.96,78.87,0.8706,nan
+star,ZSL,,gf_arb,48,ntu60_xsub_seen48_unseen12,1,61.5,66.12,64.93599999999999,64.27,58.71,0.8061,0.7306
+star,ZSL,,gf_arb,110,ntu120_xsub_seen110_unseen10,1,80.7,80.3,75.49000000000001,79.34,60.08,0.8137,nan
+star,ZSL,,gf_arb,96,ntu120_xsub_seen96_unseen24,1,64.1,70.36,67.00500000000001,68.22,55.3,0.8597,nan
