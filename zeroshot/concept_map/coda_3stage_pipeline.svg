@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 790" width="1600" height="790" role="img" aria-label="CODA Parallel Three-Stage Training and Inference Pipeline">
+  <defs>
+    <!-- Subtle elevation shadow -->
+    <filter id="card-shadow" x="-3%" y="-5%" width="106%" height="114%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <!-- Crisp Arrowhead Markers -->
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0369A1"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-loss" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#BE123C"/>
+    </marker>
+
+    <!-- Pure Vector Frozen Snowflake Icon -->
+    <g id="icon-frozen">
+      <circle cx="0" cy="0" r="8.2" fill="#E0F2FE" stroke="#0284C7" stroke-width="1"/>
+      <g stroke="#0284C7" stroke-width="1.25" stroke-linecap="round">
+        <line x1="0" y1="-5.2" x2="0" y2="5.2"/>
+        <line x1="-4.5" y1="-2.6" x2="4.5" y2="2.6"/>
+        <line x1="-4.5" y1="2.6" x2="4.5" y2="-2.6"/>
+        <path d="M -1.4 -3.6 L 0 -2.5 L 1.4 -3.6" fill="none"/>
+        <path d="M -1.4 3.6 L 0 2.5 L 1.4 3.6" fill="none"/>
+        <path d="M -3.7 -0.6 L -2.2 -1.2 L -2.4 -2.8" fill="none"/>
+        <path d="M 3.7 0.6 L 2.2 1.2 L 2.4 2.8" fill="none"/>
+        <path d="M 3.7 -0.6 L 2.2 -1.2 L 2.4 -2.8" fill="none"/>
+        <path d="M -3.7 0.6 L -2.2 1.2 L -2.4 2.8" fill="none"/>
+      </g>
+    </g>
+
+    <!-- Pure Vector Trainable Flame Icon -->
+    <g id="icon-train">
+      <circle cx="0" cy="0" r="8.2" fill="#FFEDD5" stroke="#EA580C" stroke-width="1"/>
+      <path d="M 0.5 -5.5 C 2.7 -3.2 4.4 -1.3 4.0 1.3 C 3.7 3.6 2.0 5.2 0 5.2 C -2.3 5.2 -4.1 3.5 -4.0 1.1 C -3.9 -0.6 -2.9 -2.1 -1.6 -3.2 C -1.8 -1.8 -1.1 -0.9 -0.5 -1.0 C -0.8 -2.7 -0.4 -4.3 0.5 -5.5 Z" fill="#F97316"/>
+      <path d="M 0.2 -1.1 C 1.3 0.1 1.9 1.1 1.7 2.4 C 1.5 3.5 0.8 4.2 0 4.2 C -0.9 4.2 -1.7 3.4 -1.7 2.3 C -1.7 1.2 -0.8 0.3 0.2 -1.1 Z" fill="#FDE047"/>
+    </g>
+
+    <style>
+      .sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .math { font-family: 'Cambria Math', 'Times New Roman', Georgia, serif; font-style: italic; }
+      .badge { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="1600" height="790" fill="#FFFFFF"/>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER & LEGEND                                                       -->
+  <!-- ===================================================================== -->
+  <text x="18" y="38" class="sans" font-size="18.5" font-weight="700" fill="#0F172A">CODA: Three-Stage Training &amp; Inference</text>
+
+  <rect x="984" y="14" width="598" height="32" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <use href="#icon-frozen" x="1004" y="30"/>
+  <text x="1018" y="34" class="sans" font-size="11.5" font-weight="600" fill="#334155">Frozen</text>
+
+  <use href="#icon-train" x="1080" y="30"/>
+  <text x="1094" y="34" class="sans" font-size="11.5" font-weight="600" fill="#334155">Trainable</text>
+
+  <line x1="1166" y1="30" x2="1192" y2="30" stroke="#1E293B" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="1199" y="34" class="sans" font-size="11.5" font-weight="600" fill="#334155">Data Flow</text>
+
+  <line x1="1272" y1="30" x2="1298" y2="30" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+  <text x="1305" y="34" class="sans" font-size="11.5" font-weight="600" fill="#334155">Prior</text>
+
+  <line x1="1350" y1="30" x2="1376" y2="30" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-loss)"/>
+  <rect x="1382" y="20" width="38" height="20" rx="10" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.4"/>
+  <text x="1401" y="34" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#9F1239"><tspan class="math">L</tspan></text>
+  <text x="1428" y="34" class="sans" font-size="11.5" font-weight="600" fill="#334155">Loss Supervision</text>
+
+  <line x1="18" y1="54" x2="1582" y2="54" stroke="#CBD5E1" stroke-width="1.3"/>
+
+
+  <!-- ===================================================================== -->
+  <!-- ROW 1: STAGE 1 — CONCEPT-GROUNDED VAE (y = 64..242)                   -->
+  <!-- ===================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="18" y="64" width="1564" height="178" rx="10" fill="#F9FEFB" stroke="#15803D" stroke-width="1.8"/>
+  </g>
+  <path d="M 28 64 L 154 64 L 154 242 L 28 242 Q 18 242 18 232 L 18 74 Q 18 64 28 64 Z" fill="#DCFCE7"/>
+  <line x1="154" y1="64" x2="154" y2="242" stroke="#86EFAC" stroke-width="1.4"/>
+  <rect x="52" y="110" width="68" height="20" rx="10" fill="#15803D"/>
+  <text x="86" y="123.5" text-anchor="middle" class="badge" fill="#FFFFFF">STAGE 1</text>
+  <text x="86" y="152" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#14532D">Concept-Grounded</text>
+  <text x="86" y="170" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#14532D">VAE</text>
+
+  <!-- Col 1: Inputs -->
+  <rect x="168" y="90" width="76" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="206" y="112" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#14532D">Skeleton</text>
+
+  <rect x="168" y="178" width="76" height="36" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="206" y="200" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1E3A8A">Class Text</text>
+
+  <!-- Col 2: Frozen Feature Encoders -->
+  <rect x="266" y="90" width="108" height="36" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/>
+  <text x="320" y="112" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#14532D">Skeleton Encoder</text>
+  <use href="#icon-frozen" x="372" y="92"/>
+
+  <rect x="266" y="178" width="108" height="36" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="320" y="200" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#1E3A8A">CLIP Encoder</text>
+  <use href="#icon-frozen" x="372" y="180"/>
+
+  <!-- Col 3: VAE Encoders (Trainable) -->
+  <rect x="398" y="90" width="118" height="36" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="457" y="112" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#14532D">Motion Encoder</text>
+  <use href="#icon-train" x="514" y="92"/>
+
+  <rect x="398" y="178" width="118" height="36" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/>
+  <text x="457" y="200" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#1E3A8A">Semantic Encoder</text>
+  <use href="#icon-train" x="514" y="180"/>
+
+  <!-- Col 4: Latent Means + Direct L_align -->
+  <rect x="542" y="92" width="52" height="32" rx="5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+  <text x="568" y="112" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0F172A"><tspan class="math">μ</tspan><tspan dy="2.5" font-size="8.5">ske</tspan></text>
+
+  <rect x="542" y="180" width="52" height="32" rx="5" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="568" y="200" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#0F172A"><tspan class="math">μ</tspan><tspan dy="2.5" font-size="8.5">text</tspan></text>
+
+  <rect x="536" y="140" width="64" height="24" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="568" y="156" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#9F1239"><tspan class="math">L</tspan><tspan dy="2" font-size="8">align</tspan></text>
+
+  <!-- Col 5: Cross-Modal Decoders -> L_rec & VAE Latent Adapter -->
+  <rect x="636" y="76" width="144" height="38" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/>
+  <text x="708" y="99" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#78350F">Cross-Modal Decoders</text>
+  <use href="#icon-train" x="778" y="78"/>
+
+  <rect x="808" y="83" width="54" height="24" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="835" y="99" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#9F1239"><tspan class="math">L</tspan><tspan dy="2" font-size="8">rec</tspan></text>
+
+  <rect x="646" y="164" width="144" height="40" rx="6" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.7"/>
+  <text x="718" y="188" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0C4A6E">VAE Latent Adapter</text>
+  <use href="#icon-train" x="788" y="166"/>
+
+  <!-- Col 6: Concept Head (x = 894..1298) -->
+  <rect x="894" y="76" width="404" height="154" rx="8" fill="#F8FBFF" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="1286" y="91" text-anchor="end" class="sans" font-size="10.2" font-weight="700" fill="#0369A1">Concept Head</text>
+
+  <rect x="912" y="92" width="158" height="34" rx="5" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="991" y="113" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0C4A6E">Global Projector</text>
+  <use href="#icon-train" x="1068" y="94"/>
+
+  <rect x="912" y="134" width="158" height="86" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="991" y="148" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#1E293B">6 Axis Adapters</text>
+  <rect x="920" y="154" width="68" height="17" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+  <text x="954" y="165.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#14532D">Topology</text>
+  <rect x="994" y="154" width="68" height="17" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+  <text x="1028" y="165.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#134E4A">Zone</text>
+  <rect x="920" y="175" width="68" height="17" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="954" y="186.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#1E3A8A">Dynamics</text>
+  <rect x="994" y="175" width="68" height="17" rx="3" fill="#FFEDD5" stroke="#C2410C" stroke-width="1"/>
+  <text x="1028" y="186.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#7C2D12">Interaction</text>
+  <rect x="920" y="196" width="68" height="17" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+  <text x="954" y="207.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#475569">Temporal</text>
+  <rect x="994" y="196" width="68" height="17" rx="3" fill="#FFE4E6" stroke="#BE123C" stroke-width="1"/>
+  <text x="1028" y="207.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#881337">Intent</text>
+  <use href="#icon-train" x="1068" y="136"/>
+
+  <circle cx="1098" cy="146" r="11" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+  <text x="1098" y="150.5" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#92400E">+</text>
+
+  <rect x="1132" y="96" width="148" height="38" rx="6" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="1206" y="119" text-anchor="middle" class="sans" font-size="11.2" font-weight="700" fill="#0C4A6E">Concept Matching</text>
+
+  <rect x="1132" y="152" width="148" height="30" rx="5" fill="#FEF9C3" stroke="#A16207" stroke-width="1.5"/>
+  <text x="1206" y="171" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#713F12">Centered CLIP</text>
+  <use href="#icon-frozen" x="1278" y="154"/>
+
+  <rect x="1132" y="198" width="148" height="24" rx="5" fill="#FEF9C3" stroke="#A16207" stroke-width="1.5"/>
+  <text x="1206" y="213.5" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#713F12">Multi-Axis Concept Bank</text>
+
+  <!-- Col 7: Direct L_bce -->
+  <rect x="1338" y="103" width="68" height="24" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="1372" y="119" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#9F1239"><tspan class="math">L</tspan><tspan dy="2" font-size="8">bce</tspan></text>
+
+
+  <!-- ===================================================================== -->
+  <!-- ROW 2: STAGE 2 — CONCEPT REFINEMENT (y = 256..440)                    -->
+  <!-- ===================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="18" y="256" width="1564" height="184" rx="10" fill="#F8FBFF" stroke="#0284C7" stroke-width="1.8"/>
+  </g>
+  <path d="M 28 256 L 154 256 L 154 440 L 28 440 Q 18 440 18 430 L 18 266 Q 18 256 28 256 Z" fill="#E0F2FE"/>
+  <line x1="154" y1="256" x2="154" y2="440" stroke="#7DD3FC" stroke-width="1.4"/>
+  <rect x="52" y="304" width="68" height="20" rx="10" fill="#0284C7"/>
+  <text x="86" y="317.5" text-anchor="middle" class="badge" fill="#FFFFFF">STAGE 2</text>
+  <text x="86" y="346" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0C4A6E">Concept</text>
+  <text x="86" y="364" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0C4A6E">Refinement</text>
+
+  <!-- Col 1: Inputs (Identical alignment) -->
+  <rect x="168" y="310" width="76" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="206" y="332" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#14532D">Skeleton</text>
+
+  <rect x="168" y="382" width="76" height="36" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="206" y="404" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1E3A8A">Class Text</text>
+
+  <!-- Col 2: Frozen Feature Encoders -->
+  <rect x="266" y="310" width="108" height="36" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/>
+  <text x="320" y="332" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#14532D">Skeleton Encoder</text>
+  <use href="#icon-frozen" x="372" y="312"/>
+
+  <rect x="266" y="382" width="108" height="36" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="320" y="404" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#1E3A8A">CLIP Encoder</text>
+  <use href="#icon-frozen" x="372" y="384"/>
+
+  <!-- Col 3: VAE Encoders (Now Frozen — Exact Same Names!) -->
+  <rect x="398" y="310" width="118" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="457" y="332" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#334155">Motion Encoder</text>
+  <use href="#icon-frozen" x="514" y="312"/>
+
+  <rect x="398" y="382" width="118" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="457" y="404" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#334155">Semantic Encoder</text>
+  <use href="#icon-frozen" x="514" y="384"/>
+
+  <!-- Col 4-5: Dual Adapters + Fusion -->
+  <rect x="598" y="268" width="144" height="34" rx="6" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.7"/>
+  <text x="670" y="289" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#312E81">Skeleton Adapter</text>
+  <use href="#icon-train" x="740" y="270"/>
+
+  <rect x="598" y="344" width="144" height="40" rx="6" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.7"/>
+  <text x="670" y="368" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0C4A6E">VAE Latent Adapter</text>
+  <use href="#icon-train" x="740" y="346"/>
+
+  <circle cx="780" cy="324" r="11" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+  <text x="780" y="328.5" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#92400E">+</text>
+
+  <rect x="810" y="308" width="54" height="32" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <text x="837" y="328" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#0F172A"><tspan class="math">z</tspan><tspan dy="2.5" font-size="8.5">c</tspan></text>
+
+  <!-- Col 6: Concept Head (Aligned identically at x = 894..1298) -->
+  <rect x="894" y="268" width="404" height="158" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="1286" y="283" text-anchor="end" class="sans" font-size="10.2" font-weight="700" fill="#0369A1">Concept Head</text>
+
+  <rect x="912" y="284" width="158" height="34" rx="5" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="991" y="305" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0C4A6E">Global Projector</text>
+  <use href="#icon-train" x="1068" y="286"/>
+
+  <rect x="912" y="328" width="158" height="86" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="991" y="342" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#1E293B">6 Axis Adapters</text>
+  <rect x="920" y="348" width="68" height="17" rx="3" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/>
+  <text x="954" y="359.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#14532D">Topology</text>
+  <rect x="994" y="348" width="68" height="17" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/>
+  <text x="1028" y="359.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#134E4A">Zone</text>
+  <rect x="920" y="369" width="68" height="17" rx="3" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1"/>
+  <text x="954" y="380.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#1E3A8A">Dynamics</text>
+  <rect x="994" y="369" width="68" height="17" rx="3" fill="#FFEDD5" stroke="#C2410C" stroke-width="1"/>
+  <text x="1028" y="380.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#7C2D12">Interaction</text>
+  <rect x="920" y="390" width="68" height="17" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+  <text x="954" y="401.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#475569">Temporal</text>
+  <rect x="994" y="390" width="68" height="17" rx="3" fill="#FFE4E6" stroke="#BE123C" stroke-width="1"/>
+  <text x="1028" y="401.5" text-anchor="middle" class="sans" font-size="8.6" font-weight="700" fill="#881337">Intent</text>
+  <use href="#icon-train" x="1068" y="330"/>
+
+  <circle cx="1098" cy="340" r="11" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/>
+  <text x="1098" y="344.5" text-anchor="middle" class="sans" font-size="14" font-weight="700" fill="#92400E">+</text>
+
+  <rect x="1132" y="288" width="148" height="38" rx="6" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="1206" y="311" text-anchor="middle" class="sans" font-size="11.2" font-weight="700" fill="#0C4A6E">Concept Matching</text>
+
+  <rect x="1132" y="344" width="148" height="30" rx="5" fill="#FEF9C3" stroke="#A16207" stroke-width="1.5"/>
+  <text x="1206" y="363" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#713F12">Centered CLIP</text>
+  <use href="#icon-frozen" x="1278" y="346"/>
+
+  <rect x="1132" y="390" width="148" height="24" rx="5" fill="#FEF9C3" stroke="#A16207" stroke-width="1.5"/>
+  <text x="1206" y="405.5" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#713F12">Multi-Axis Concept Bank</text>
+
+  <!-- Col 7: Direct L_bce -->
+  <rect x="1338" y="295" width="68" height="24" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="1372" y="311" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#9F1239"><tspan class="math">L</tspan><tspan dy="2" font-size="8">bce</tspan></text>
+
+
+  <!-- ===================================================================== -->
+  <!-- ROW 3: STAGE 3 — DiT FLOW MATCHING (y = 454..574)                     -->
+  <!-- ===================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="18" y="454" width="1564" height="120" rx="10" fill="#F6FDF9" stroke="#047857" stroke-width="1.8"/>
+  </g>
+  <path d="M 28 454 L 154 454 L 154 574 L 28 574 Q 18 574 18 564 L 18 464 Q 18 454 28 454 Z" fill="#D1FAE5"/>
+  <line x1="154" y1="454" x2="154" y2="574" stroke="#6EE7B7" stroke-width="1.4"/>
+  <rect x="52" y="476" width="68" height="20" rx="10" fill="#047857"/>
+  <text x="86" y="489.5" text-anchor="middle" class="badge" fill="#FFFFFF">STAGE 3</text>
+  <text x="86" y="518" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#064E3B">DiT Flow</text>
+  <text x="86" y="536" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#064E3B">Matching</text>
+
+  <!-- Col 1: Inputs -->
+  <rect x="168" y="470" width="76" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="206" y="492" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#14532D">Skeleton</text>
+
+  <rect x="168" y="522" width="76" height="36" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="206" y="544" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1E3A8A">Class Text</text>
+
+  <!-- Col 2: Frozen Feature Encoders -->
+  <rect x="266" y="470" width="108" height="36" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/>
+  <text x="320" y="492" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#14532D">Skeleton Encoder</text>
+  <use href="#icon-frozen" x="372" y="472"/>
+
+  <rect x="266" y="522" width="108" height="36" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="320" y="544" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#1E3A8A">CLIP Encoder</text>
+  <use href="#icon-frozen" x="372" y="524"/>
+
+  <!-- Col 3: Frozen VAE Encoders -->
+  <rect x="398" y="470" width="118" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="457" y="492" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#334155">Motion Encoder</text>
+  <use href="#icon-frozen" x="514" y="472"/>
+
+  <rect x="398" y="522" width="118" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="457" y="544" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#334155">Semantic Encoder</text>
+  <use href="#icon-frozen" x="514" y="524"/>
+
+  <!-- Col 4-5: Trainable DiT Flow Matching + Direct L_fm -->
+  <rect x="598" y="484" width="186" height="60" rx="7" fill="#D1FAE5" stroke="#047857" stroke-width="2"/>
+  <text x="691" y="518" text-anchor="middle" class="sans" font-size="12.2" font-weight="700" fill="#064E3B">DiT Flow Matching</text>
+  <use href="#icon-train" x="782" y="486"/>
+
+  <rect x="818" y="502" width="54" height="24" rx="12" fill="#FFE4E6" stroke="#BE123C" stroke-width="1.6"/>
+  <text x="845" y="518" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#9F1239"><tspan class="math">L</tspan><tspan dy="2" font-size="8">fm</tspan></text>
+
+  <!-- Col 6: Frozen Concept Head aligned directly under Stage 1 & 2 -->
+  <rect x="894" y="494" width="404" height="40" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <use href="#icon-frozen" x="914" y="514"/>
+  <text x="932" y="518" class="sans" font-size="11.5" font-weight="700" fill="#475569">Concept Head</text>
+  <rect x="1226" y="505" width="58" height="18" rx="9" fill="#E2E8F0"/>
+  <text x="1255" y="517.5" text-anchor="middle" class="badge" fill="#475569">FROZEN</text>
+
+
+  <!-- ===================================================================== -->
+  <!-- ROW 4: INFERENCE — DIFFERENTIAL TOP-K ARBITRATION (y = 588..774)      -->
+  <!-- ===================================================================== -->
+  <g filter="url(#card-shadow)">
+    <rect x="18" y="588" width="1564" height="186" rx="10" fill="#FFFBF5" stroke="#D97706" stroke-width="1.8"/>
+  </g>
+  <path d="M 28 588 L 154 588 L 154 774 L 28 774 Q 18 774 18 764 L 18 598 Q 18 588 28 588 Z" fill="#FEF3C7"/>
+  <line x1="154" y1="588" x2="154" y2="774" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="46" y="618" width="80" height="20" rx="10" fill="#D97706"/>
+  <text x="86" y="631.5" text-anchor="middle" class="badge" fill="#FFFFFF">INFERENCE</text>
+  <text x="86" y="660" text-anchor="middle" class="sans" font-size="12.2" font-weight="700" fill="#92400E">Differential</text>
+  <text x="86" y="678" text-anchor="middle" class="sans" font-size="12.2" font-weight="700" fill="#92400E">Top-<tspan class="math">K</tspan></text>
+  <text x="86" y="696" text-anchor="middle" class="sans" font-size="12.2" font-weight="700" fill="#92400E">Arbitration</text>
+  <rect x="34" y="712" width="104" height="18" rx="9" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="86" y="724.5" text-anchor="middle" class="badge" fill="#B45309">TRAINING-FREE</text>
+
+  <!-- Col 1: Inputs (Identical alignment) -->
+  <rect x="168" y="634" width="76" height="36" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5"/>
+  <text x="206" y="656" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#14532D">Skeleton</text>
+
+  <rect x="168" y="708" width="76" height="36" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="206" y="730" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#1E3A8A">Class Text</text>
+
+  <!-- Col 2: Frozen Feature Encoders -->
+  <rect x="266" y="634" width="108" height="36" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/>
+  <text x="320" y="656" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#14532D">Skeleton Encoder</text>
+  <use href="#icon-frozen" x="372" y="636"/>
+
+  <rect x="266" y="708" width="108" height="36" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="320" y="730" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#1E3A8A">CLIP Encoder</text>
+  <use href="#icon-frozen" x="372" y="710"/>
+
+  <!-- Col 3: Frozen VAE Encoders -->
+  <rect x="398" y="634" width="118" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="457" y="656" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#334155">Motion Encoder</text>
+  <use href="#icon-frozen" x="514" y="636"/>
+
+  <rect x="398" y="708" width="118" height="36" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+  <text x="457" y="730" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#334155">Semantic Encoder</text>
+  <use href="#icon-frozen" x="514" y="710"/>
+
+  <!-- Frozen Concept Head & Frozen DiT Flow Matching -->
+  <rect x="580" y="600" width="142" height="40" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.7"/>
+  <text x="651" y="624" text-anchor="middle" class="sans" font-size="11.2" font-weight="700" fill="#0C4A6E">Concept Head</text>
+  <use href="#icon-frozen" x="720" y="602"/>
+
+  <rect x="580" y="668" width="142" height="44" rx="7" fill="#DCFCE7" stroke="#15803D" stroke-width="1.7"/>
+  <text x="651" y="694" text-anchor="middle" class="sans" font-size="11.2" font-weight="700" fill="#14532D">DiT Flow Matching</text>
+  <use href="#icon-frozen" x="720" y="670"/>
+
+  <!-- z_sim & Top-K Candidates -->
+  <rect x="754" y="600" width="116" height="40" rx="7" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.6"/>
+  <rect x="764" y="608" width="6" height="24" rx="1" fill="#86EFAC" stroke="#15803D" stroke-width="0.7"/>
+  <rect x="770" y="608" width="6" height="24" rx="1" fill="#5EEAD4" stroke="#0F766E" stroke-width="0.7"/>
+  <rect x="776" y="608" width="6" height="24" rx="1" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.7"/>
+  <rect x="782" y="608" width="6" height="24" rx="1" fill="#FDBA74" stroke="#C2410C" stroke-width="0.7"/>
+  <rect x="788" y="608" width="6" height="24" rx="1" fill="#CBD5E1" stroke="#475569" stroke-width="0.7"/>
+  <rect x="794" y="608" width="6" height="24" rx="1" fill="#FDA4AF" stroke="#BE123C" stroke-width="0.7"/>
+  <text x="836" y="625" text-anchor="middle" class="sans" font-size="12.2" font-weight="700" fill="#0369A1"><tspan class="math">z</tspan><tspan dy="2" font-size="8.5">sim</tspan></text>
+
+  <rect x="754" y="670" width="138" height="40" rx="7" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.6"/>
+  <text x="823" y="694" text-anchor="middle" class="sans" font-size="11.2" font-weight="700" fill="#7C2D12">Top-<tspan class="math">K</tspan> Candidates</text>
+
+  <!-- Pairwise Contrast & MSK-CB -->
+  <rect x="926" y="670" width="140" height="40" rx="7" fill="#E0F2FE" stroke="#0369A1" stroke-width="1.6"/>
+  <text x="996" y="694" text-anchor="middle" class="sans" font-size="11.2" font-weight="700" fill="#0C4A6E">Pairwise Contrast</text>
+
+  <rect x="920" y="722" width="152" height="24" rx="5" fill="#FEF9C3" stroke="#A16207" stroke-width="1.5"/>
+  <text x="996" y="737.5" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#713F12">Multi-Axis Concept Bank</text>
+
+  <!-- Concept Evidence -->
+  <rect x="1096" y="600" width="148" height="44" rx="7" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.7"/>
+  <text x="1170" y="626" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#1E3A8A">Concept Evidence</text>
+
+  <!-- Decision Fusion -->
+  <rect x="1284" y="628" width="160" height="54" rx="8" fill="#FFEDD5" stroke="#C2410C" stroke-width="2"/>
+  <text x="1364" y="659" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#7C2D12">Decision Fusion</text>
+
+  <!-- Output ŷ -->
+  <g filter="url(#card-shadow)">
+    <circle cx="1520" cy="655" r="28" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.4"/>
+    <circle cx="1520" cy="655" r="22.5" fill="none" stroke="#CBD5E1" stroke-width="1"/>
+  </g>
+  <text x="1520" y="662" text-anchor="middle" class="sans" font-size="22" font-weight="700" fill="#0F172A">ŷ</text>
+
+
+  <!-- ===================================================================== -->
+  <!-- ALL ARROWS & LOSS CONNECTIONS                                         -->
+  <!-- ===================================================================== -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Row 1 (Stage 1) -->
+    <path d="M 244 108 L 264 108" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 244 196 L 264 196" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 108 L 396 108" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 196 L 396 196" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 516 108 L 540 108" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 516 196 L 540 196" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+
+    <!-- Row 1 Direct L_align -->
+    <path d="M 568 124 L 568 138" stroke="#BE123C" stroke-width="1.7" stroke-dasharray="3 2" marker-end="url(#arr-loss)"/>
+    <path d="M 568 180 L 568 166" stroke="#BE123C" stroke-width="1.7" stroke-dasharray="3 2" marker-end="url(#arr-loss)"/>
+
+    <!-- Row 1 Latents -> Decoders & VAE Latent Adapter -->
+    <path d="M 594 108 L 612 108 L 612 89 L 634 89" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 612 108 L 612 177 L 644 177" stroke="#0369A1" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+    <path d="M 594 196 L 622 196 L 622 102 L 634 102" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <path d="M 622 191 L 644 191" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+
+    <!-- Row 1 Direct L_rec -->
+    <path d="M 780 95 L 806 95" stroke="#BE123C" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-loss)"/>
+
+    <!-- Row 1 VAE Latent Adapter -> Concept Head -> L_bce -->
+    <path d="M 790 184 L 902 184 L 902 109 L 910 109" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 902 177 L 910 177" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 1070 109 L 1098 109 L 1098 133" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <path d="M 1070 177 L 1098 177 L 1098 159" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <path d="M 1109 146 L 1118 146 L 1118 115 L 1130 115" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 1206 198 L 1206 184" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <path d="M 1206 152 L 1206 136" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <path d="M 1280 115 L 1336 115" stroke="#BE123C" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#arr-loss)"/>
+
+    <!-- Row 2 (Stage 2) -->
+    <path d="M 244 328 L 264 328" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 244 400 L 264 400" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 328 L 396 328" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 400 L 396 400" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+
+    <!-- Row 2 Skeleton Encoder Skip -> Skeleton Adapter (clean top lane) -->
+    <path d="M 386 328 L 386 285 L 596 285" stroke="#4338CA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+    <!-- Row 2 Motion & Semantic Encoders -> VAE Latent Adapter -->
+    <path d="M 516 328 L 552 328 L 552 356 L 596 356" stroke="#0369A1" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+    <path d="M 516 400 L 552 400 L 552 372 L 596 372" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-blue)"/>
+
+    <!-- Row 2 Adapters -> + -> z_c -> Concept Head -->
+    <path d="M 742 285 L 780 285 L 780 311" stroke="#4338CA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+    <path d="M 742 364 L 780 364 L 780 337" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 791 324 L 808 324" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 864 324 L 902 324 L 902 301 L 910 301" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 902 324 L 902 371 L 910 371" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 1070 301 L 1098 301 L 1098 327" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <path d="M 1070 371 L 1098 371 L 1098 353" stroke="#1E293B" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+    <path d="M 1109 340 L 1118 340 L 1118 307 L 1130 307" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 1206 390 L 1206 376" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <path d="M 1206 344 L 1206 328" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+
+    <!-- Row 2 Direct L_bce -->
+    <path d="M 1280 307 L 1336 307" stroke="#BE123C" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#arr-loss)"/>
+
+    <!-- Row 3 (Stage 3) -->
+    <path d="M 244 488 L 264 488" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 244 540 L 264 540" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 488 L 396 488" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 540 L 396 540" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 516 488 L 556 488 L 556 502 L 596 502" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+    <path d="M 516 540 L 556 540 L 556 526 L 596 526" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+    <path d="M 784 514 L 816 514" stroke="#BE123C" stroke-width="1.9" stroke-dasharray="4 3" marker-end="url(#arr-loss)"/>
+
+    <!-- Row 4 (Inference) -->
+    <path d="M 244 652 L 264 652" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 244 726 L 264 726" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 652 L 396 652" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+    <path d="M 374 726 L 396 726" stroke="#1E293B" stroke-width="1.7" marker-end="url(#arr-dark)"/>
+
+    <!-- Row 4 Skeleton Encoder Skip -> Concept Head -->
+    <path d="M 386 652 L 386 612 L 578 612" stroke="#4338CA" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+    <!-- Row 4 Motion & Semantic Encoders -> Concept Head & DiT Flow Matching -->
+    <path d="M 516 652 L 542 652 L 542 626 L 578 626" stroke="#0369A1" stroke-width="1.7" marker-end="url(#arr-teal)"/>
+    <path d="M 542 652 L 542 682 L 578 682" stroke="#15803D" stroke-width="1.7" marker-end="url(#arr-green)"/>
+    <path d="M 516 726 L 556 726 L 556 698 L 578 698" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+
+    <!-- Row 4 Arbitration Pipeline -->
+    <path d="M 722 620 L 752 620" stroke="#0369A1" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <path d="M 722 690 L 752 690" stroke="#15803D" stroke-width="1.8" marker-end="url(#arr-green)"/>
+    <path d="M 870 620 L 1094 620" stroke="#2563EB" stroke-width="2" marker-end="url(#arr-blue)"/>
+    <path d="M 892 690 L 924 690" stroke="#0369A1" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-teal)"/>
+    <path d="M 996 722 L 996 712" stroke="#D97706" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <path d="M 1066 690 L 1080 690 L 1080 634 L 1094 634" stroke="#0369A1" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <path d="M 1244 622 L 1264 622 L 1264 646 L 1282 646" stroke="#1D4ED8" stroke-width="1.9" marker-end="url(#arr-blue)"/>
+    <path d="M 823 710 L 823 760 L 1364 760 L 1364 684" stroke="#C2410C" stroke-width="1.9" marker-end="url(#arr-dark)"/>
+    <path d="M 1444 655 L 1490 655" stroke="#0F172A" stroke-width="2.1" marker-end="url(#arr-dark)"/>
+  </g>
+
+  <!-- Junction Dots -->
+  <circle cx="612" cy="108" r="2.4" fill="#1E293B"/>
+  <circle cx="622" cy="191" r="2.4" fill="#2563EB"/>
+  <circle cx="902" cy="177" r="2.4" fill="#1E293B"/>
+  <circle cx="386" cy="328" r="2.5" fill="#4338CA"/>
+  <circle cx="902" cy="324" r="2.4" fill="#1E293B"/>
+  <circle cx="386" cy="652" r="2.5" fill="#4338CA"/>
+  <circle cx="542" cy="652" r="2.5" fill="#15803D"/>
+</svg>
