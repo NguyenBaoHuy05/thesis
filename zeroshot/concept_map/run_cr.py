@@ -2,9 +2,9 @@
 
 Ablates each new component cleanly on 48/12 and 110/10:
   - gf_arb       : Full model (Centered CLIP + 6-axis Group Heads + Concept-Grounded VAE + Top-K Diff Arbitration)
-  - gf_arb_b     : gf_arb + Proposal B (Cross-Domain Differential Debate in GZSL; ZSL unchanged)
-  - gf_arb_c     : gf_arb + Proposal C (Seen-fitted Logistic Meta-Arbiter for ZSL + GZSL)
-  - gf_arb_bc    : gf_arb + Proposals B + C (Cross-Domain Debate + Seen-fitted Meta-Arbiter)
+  - gf_arb_b     : gf_arb + Proposal B (Cross-Domain Differential Debate at GZSL gate; ZSL unchanged)
+  - gf_arb_c     : gf_arb + Proposal C (Seen-fitted LOCO Adaptive GZSL Gate; ZSL unchanged)
+  - gf_arb_bc    : gf_arb + Proposals B + C (Cross-Domain Debate + LOCO Adaptive GZSL Gate; ZSL unchanged)
   - gf_novae     : Without Concept-Grounded VAE (use_vae_latent=0, lambda_vae_c=0)
   - gf_soft      : Full model + Soft LLM Text Distillation (lambda_soft=0.2)
   - gf_no_group  : Single shared CLIP projection without the axis group heads (use_groups=0)
@@ -285,11 +285,11 @@ def main():
     ap.add_argument('--use-b', '--use_b', dest='use_b', type=int, choices=[0, 1], default=None,
                     help='toggle Proposal B (Cross-Domain Differential Debate at GZSL gate; 0/1)')
     ap.add_argument('--use-c', '--use_c', dest='use_c', type=int, choices=[0, 1], default=None,
-                    help='toggle Proposal C (Seen-fitted Logistic Meta-Arbiter for ZSL + GZSL; 0/1)')
+                    help='toggle Proposal C (Seen-fitted LOCO Adaptive GZSL Gate; 0/1)')
     ap.add_argument('--debate-beta', '--debate_beta', dest='debate_beta', type=float, default=None,
                     help='weight beta for Proposal B when C=0 (default 0.05)')
     ap.add_argument('--meta-calib-samples', '--meta_calib_samples', dest='meta_calib_samples', type=int, default=None,
-                    help='max seen training samples used to fit Meta-Arbiter C (default 2048)')
+                    help='max seen training samples used to fit LOCO GZSL Gate C (default 512)')
     ap.add_argument('--low-shot', action='store_true',
                     help='Flora low-shot training: keep --percentage of each seen class; runs go to <feat>/lowshot<p>/')
     ap.add_argument('--percentage', type=float, default=0.1)
