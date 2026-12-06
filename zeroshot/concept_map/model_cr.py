@@ -159,13 +159,6 @@ class ConceptArbitratedMappingNet(MappingNet):
         self.arb_topk = int(getattr(args, 'arb_topk', 5))
         self.arb_alpha = float(getattr(args, 'arb_alpha', 0.05))
         self.arb_forbid_boost = float(getattr(args, 'arb_forbid_boost', 1.5))
-        # Inference-time GZSL extensions (both default OFF -> 100% identical to base CODA; ZSL always untouched)
-        self.use_cross_debate = bool(getattr(args, 'use_cross_debate', 0))   # B: GZSL cross-domain D[u*, s*] debate
-        self.debate_beta = float(getattr(args, 'debate_beta', 0.05))         # B strength when C is off
-        self.debate_max_ratio = float(getattr(args, 'debate_max_ratio', 0.08))  # cap w_debate / w_lr in GZSL-BC
-        self.use_meta_arbiter = bool(getattr(args, 'use_meta_arbiter', 0))   # C: seen-fitted LOCO GZSL gate
-        self.meta_calib_samples = int(getattr(args, 'meta_calib_samples', 512))
-        self._meta_params = None  # populated by fit_meta_arbiter(...) on seen data only
 
         with _preserve_rng_state():
             self.concept_encoder = ConceptEncoder(
@@ -379,13 +372,8 @@ class ConceptArbitratedMappingNet(MappingNet):
         return mse_fm
 
     @torch.no_grad()
-    def build_split_diff_matrices(self, candidate_classes):
-        """Precompute positive/negative zero-sum differential tensors (norm_k, norm_m), each (C, C, P).
-
-        norm_k - norm_m equals build_pairwise_diff_matrix(candidate_classes).
-        Separating norm_k (exclusive concepts of c_k) and norm_m (exclusive concepts of c_m)
-        enables split support E^+(c_k) and refutation E^-(c_m) evidence in Meta-Arbiter C.
-        """
+    def build_pairwise_diff_matrix(self, candidate_classes):
+        """Precompute (N_cand, N_cand, P) IDF-weighted differential concept tensor D[k, m, p]."""
         cand_idx = torch.as_tensor(candidate_classes, device=self.class_concepts.device, dtype=torch.long)
         req = self.class_concepts[cand_idx]   # (C, P)
         forb = self.class_forbids[cand_idx]   # (C, P)
@@ -414,133 +402,7 @@ class ConceptArbitratedMappingNet(MappingNet):
         sum_m = w_m.sum(dim=-1, keepdim=True)
         norm_k = torch.where(sum_k > 1e-6, w_k / sum_k.clamp(min=1e-6), torch.zeros_like(w_k))
         norm_m = torch.where(sum_m > 1e-6, w_m / sum_m.clamp(min=1e-6), torch.zeros_like(w_m))
-        return norm_k, norm_m  # each (C, C, P)
-
-    @torch.no_grad()
-    def build_pairwise_diff_matrix(self, candidate_classes):
-        """Precompute (N_cand, N_cand, P) IDF-weighted differential concept tensor D[k, m, p]."""
-        norm_k, norm_m = self.build_split_diff_matrices(candidate_classes)
         return norm_k - norm_m  # (C, C, P)
-
-    @torch.no_grad()
-    def _cached_split_diff(self, classes):
-        key = tuple(int(c) for c in classes)
-        cache = getattr(self, '_split_diff_cache', None)
-        if cache is None:
-            cache = self._split_diff_cache = {}
-        if key not in cache:
-            cache[key] = self.build_split_diff_matrices(list(key))
-        return cache[key]
-
-    def fit_meta_arbiter(self, mse_seen, z_sim, labels_local, seen_classes, n_unseen=None, l2_reg=1e-2, steps=150):
-        """Fit lightweight class-agnostic LOCO logistic GZSL domain gate (C) strictly on seen data.
-
-        Intra-domain ranking (ZSL and within-seen / within-unseen in GZSL) stays on CODA's fixed
-        Differential Top-K Arbitration (alpha=0.05) to avoid seen-train Concept Head overconfidence.
-        Here we fit two compact logistic domain gates (pure PyTorch, inside isolated RNG):
-          - dom_c : P(unseen | log_ratio, ood_seen)
-          - dom_bc: P(unseen | log_ratio, ood_seen, delta_s_us) with bounded w_debate / w_lr <= debate_max_ratio
-        using cardinality-matched, de-memorized Leave-One-Class-Out (LOCO) pseudo-unseen views (zero test leakage).
-        """
-        with _preserve_rng_state(), torch.enable_grad():
-            dev = mse_seen.device
-            mse_seen = mse_seen.detach()
-            z_sim = z_sim.detach()
-            labels_local = labels_local.detach()
-            M, Cs = mse_seen.shape
-            diff_s = self._cached_diff_matrix(seen_classes)
-
-            # 1) Seen in-distribution DiT velocity error statistics
-            row_idx = torch.arange(M, device=dev)
-            true_mse = mse_seen[row_idx, labels_local]
-            fm_mean = true_mse.mean()
-            fm_std = true_mse.std(unbiased=False).clamp(min=1e-5)
-
-            # 2) Cardinality-matched, de-memorized LOCO dataset: Seen (0) vs Pseudo-Unseen (1)
-            mse_masked = mse_seen.clone()
-            mse_masked[row_idx, labels_local] = float('inf')
-            other_mse, other_idx = mse_masked.min(dim=1)
-            best_mse, best_idx = mse_seen.min(dim=1)
-
-            cu = max(1, min(int(n_unseen) if n_unseen is not None else max(2, Cs // 4), Cs - 1))
-            torch.manual_seed(0)
-            rand_scores = torch.rand(M, Cs, device=dev)
-            rand_scores[row_idx, labels_local] = -1.0  # exclude true class y
-            sub_idx = rand_scores.topk(k=cu, dim=1).indices  # (M, cu)
-            sub_mse = mse_seen.gather(1, sub_idx)            # (M, cu)
-
-            # In-domain seen (label=0): s*=best_idx (over Cs), rival u*=min over cu random wrong classes
-            rival_pos = sub_mse.argmin(dim=1)
-            rival_mse_in = sub_mse[row_idx, rival_pos]
-            rival_idx_in = sub_idx[row_idx, rival_pos]
-            lr_in = torch.log(best_mse.clamp(min=1e-12) / rival_mse_in.clamp(min=1e-12))
-            ood_in = ((best_mse - fm_mean) / fm_std).clamp(-4.0, 4.0)
-            ds_in = (diff_s[rival_idx_in, best_idx] * z_sim).sum(dim=-1)
-
-            # LOCO Pseudo-Unseen (label=1): true class y held out of seen -> s*=other_idx (over Cs-1);
-            # u* is min over {y (de-memorized halfway toward other_mse)} U {cu-1 random wrong classes}
-            u_true_demem = torch.maximum(true_mse, 0.5 * (true_mse + other_mse))
-            if cu > 1:
-                pu_idx_set = torch.cat([labels_local.unsqueeze(1), sub_idx[:, :cu - 1]], dim=1)
-                pu_mse_set = torch.cat([u_true_demem.unsqueeze(1), sub_mse[:, :cu - 1]], dim=1)
-                pu_pos = pu_mse_set.argmin(dim=1)
-                u_mse_pu = pu_mse_set[row_idx, pu_pos]
-                u_idx_pu = pu_idx_set[row_idx, pu_pos]
-            else:
-                u_mse_pu = u_true_demem
-                u_idx_pu = labels_local
-            lr_pu = torch.log(other_mse.clamp(min=1e-12) / u_mse_pu.clamp(min=1e-12))
-            ood_pu = ((other_mse - fm_mean) / fm_std).clamp(-4.0, 4.0)
-            ds_pu = (diff_s[u_idx_pu, other_idx] * z_sim).sum(dim=-1)
-
-            X_lr = torch.cat([lr_in, lr_pu], dim=0)
-            X_ood = torch.cat([ood_in, ood_pu], dim=0)
-            X_ds = torch.cat([ds_in, ds_pu], dim=0)
-            y_dom = torch.cat([torch.zeros(M, device=dev), torch.ones(M, device=dev)], dim=0)
-            max_db_ratio = max(0.0, float(self.debate_max_ratio))
-
-            def _fit_dom(use_debate):
-                raw_lr = torch.tensor(1.5, device=dev, requires_grad=True)
-                raw_od = torch.tensor(0.0, device=dev, requires_grad=True)
-                raw_db = torch.tensor(-1.0, device=dev, requires_grad=True)
-                b_dom = torch.tensor(0.0, device=dev, requires_grad=True)
-                params = [raw_lr, raw_od, b_dom] + ([raw_db] if use_debate else [])
-                opt_d = torch.optim.Adam(params, lr=0.05)
-                for _ in range(steps):
-                    w_lr = F.softplus(raw_lr) + 1e-3
-                    w_od = F.softplus(raw_od)
-                    if use_debate and max_db_ratio > 0.0:
-                        # Bounded debate weight prevents seen-train Concept Head overconfidence from dominating DiT
-                        w_db = (max_db_ratio * w_lr) * torch.sigmoid(raw_db)
-                    else:
-                        w_db = torch.tensor(0.0, device=dev)
-                    logits_d = w_lr * X_lr + w_od * X_ood + w_db * X_ds + b_dom
-                    loss_d = F.binary_cross_entropy_with_logits(logits_d, y_dom)
-                    loss_d = loss_d + l2_reg * (w_od.pow(2) + w_db.pow(2) + 0.05 * b_dom.pow(2))
-                    opt_d.zero_grad()
-                    loss_d.backward()
-                    opt_d.step()
-                with torch.no_grad():
-                    w_lr_f = float((F.softplus(raw_lr) + 1e-3).item())
-                    w_od_f = float(F.softplus(raw_od).item())
-                    w_db_f = float(((max_db_ratio * w_lr_f) * torch.sigmoid(raw_db)).item()) if (use_debate and max_db_ratio > 0.0) else 0.0
-                    return dict(
-                        w_lr=w_lr_f,
-                        w_ood=w_od_f,
-                        w_debate=w_db_f,
-                        bias=float(b_dom.item()),
-                    )
-
-            dom_c = _fit_dom(use_debate=False)
-            dom_bc = _fit_dom(use_debate=True)
-
-            self._meta_params = dict(
-                fm_mean=float(fm_mean.item()),
-                fm_std=float(fm_std.item()),
-                dom_c=dom_c,
-                dom_bc=dom_bc,
-            )
-            return self._meta_params
 
     @torch.no_grad()
     def differential_topk_arbitrate(self, mse_fm, z_sim, diff_mat, topk=5, alpha=0.08):
@@ -619,7 +481,6 @@ class ConceptArbitratedMappingNet(MappingNet):
         unseen_t = torch.as_tensor(unseen_classes, device=dev, dtype=torch.long)
         mse_seen, mse_unseen = mse_all[:, seen_t], mse_all[:, unseen_t]
 
-        # Intra-domain arbitration stays on CODA's proven differential_topk_arbitrate (alpha=0.05)
         pred_seen = seen_t[self.differential_topk_arbitrate(
             mse_seen, z_sim, self._cached_diff_matrix(seen_classes),
             topk=self.arb_topk, alpha=alpha)]
@@ -630,50 +491,15 @@ class ConceptArbitratedMappingNet(MappingNet):
         min_seen = mse_seen.min(dim=1).values
         min_unseen = mse_unseen.min(dim=1).values
         log_ratio = torch.log(min_seen.clamp(min=1e-12) / min_unseen.clamp(min=1e-12))
-
-        # Cross-domain differential debate score (B): Delta_s(pred_unseen vs pred_seen) on full label space
-        n_total = len(seen_classes) + len(unseen_classes)
-        diff_all = self._cached_diff_matrix(list(range(n_total)))
-        delta_s_us = (diff_all[pred_unseen, pred_seen] * z_sim).sum(dim=-1)
-
-        return {'pred_seen': pred_seen, 'pred_unseen': pred_unseen,
-                'log_ratio': log_ratio, 'min_seen': min_seen,
-                'delta_s_us': delta_s_us}
+        return {'pred_seen': pred_seen, 'pred_unseen': pred_unseen, 'log_ratio': log_ratio}
 
     @torch.no_grad()
     def gzsl_decide(self, mse_all, z_sim, seen_classes, unseen_classes, calibration_factor,
-                    alpha=None, cands=None, use_b=None, use_c=None, debate_beta=None):
-        """GZSL domain decision with independent toggles for B (cross-domain debate) and C (LOCO adaptive gate).
-
-        - B=0, C=0 (default): Flora's exact inductive rule log(min_seen / min_unseen) > log(calibration_factor)
-        - B=1, C=0: Cross-domain differential debate: log_ratio + debate_beta * delta_s_us > log(calibration_factor)
-        - B=0, C=1: Seen-fitted LOCO logistic gate using (log_ratio, ood_z_seen) — per-sample adaptive threshold
-        - B=1, C=1: Seen-fitted LOCO logistic gate using (log_ratio, ood_z_seen, bounded delta_s_us)
-        """
-        if use_b is None:
-            use_b = self.use_cross_debate
-        if use_c is None:
-            use_c = self.use_meta_arbiter
-        if debate_beta is None:
-            debate_beta = self.debate_beta
+                    alpha=None, cands=None):
+        """Flora's exact inductive GZSL domain decision, with Concept Arbitration within each domain."""
         c = cands if cands is not None else self.gzsl_candidates(
             mse_all, z_sim, seen_classes, unseen_classes, alpha)
-
-        if use_c and self._meta_params is not None:
-            mp = self._meta_params
-            dom = mp['dom_bc'] if use_b else mp['dom_c']
-            ood_seen = ((c['min_seen'] - mp['fm_mean']) / max(mp['fm_std'], 1e-5)).clamp(-4.0, 4.0)
-            logit_u = (
-                dom['w_lr'] * c['log_ratio']
-                + dom['w_ood'] * ood_seen
-                + (dom['w_debate'] * c['delta_s_us'] if use_b else 0.0)
-                + dom['bias']
-            )
-            go_unseen = logit_u > 0.0
-        elif use_b:
-            go_unseen = (c['log_ratio'] + float(debate_beta) * c['delta_s_us']) > math.log(calibration_factor)
-        else:
-            go_unseen = c['log_ratio'] > math.log(calibration_factor)
+        go_unseen = c['log_ratio'] > math.log(calibration_factor)
         return torch.where(go_unseen, c['pred_unseen'], c['pred_seen'])
 
 

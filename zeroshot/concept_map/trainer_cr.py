@@ -1,7 +1,6 @@
 """Trainer for Group-Factorized Centered CLIPConceptHead + Differential Top-K Arbitration."""
 import csv
 import json
-import math
 import os
 import numpy as np
 import torch
@@ -172,8 +171,7 @@ class ConceptArbitratedTrainer(Trainer):
         self.logger.info(
             f'[GF-CA] Multi-Axis Concepts attached: P={W_req.shape[1]}, seen-cov={int(seen_mask.sum())}/{W_req.shape[1]}, '
             f'axes={num_groups} (use_groups={m.use_groups}), center_clip={m.center_clip}, '
-            f'lambda_soft={m.lambda_soft}, topk={m.arb_topk}, alpha={m.arb_alpha}, '
-            f'use_b={int(m.use_cross_debate)}(beta={m.debate_beta}), use_c={int(m.use_meta_arbiter)}'
+            f'lambda_soft={m.lambda_soft}, topk={m.arb_topk}, alpha={m.arb_alpha}'
         )
 
     def train_concept_stage(self):
@@ -297,46 +295,6 @@ class ConceptArbitratedTrainer(Trainer):
                 break
         m.train()
 
-    def _fit_meta_arbiter_on_seen(self, nb_iter):
-        """Fit Meta-Arbiter (C) strictly on seen training samples inside an isolated RNG."""
-        m = self.mapping_model
-        max_n = max(64, int(m.meta_calib_samples))
-        mse_l, z_l, y_l = [], [], []
-        n_seen_got = 0
-        with _preserve_rng_state():
-            with torch.no_grad():
-                sem = self.current_attuned_semantics()
-                for gt_motion, label_idx, _, _, _ in self.data_loader['train']:
-                    gt_motion = gt_motion.to(self.device, dtype=torch.float32, non_blocking=True)
-                    label_idx = label_idx.to(self.device, non_blocking=True)
-                    targets = self.train_target_lookup[label_idx]
-                    mse_seen, mu_ske_p = m.compute_fm_mse(
-                        gt_motion, self.seen_classes, sem, return_mu=True
-                    )
-                    _, _, z_sim = m.infer_concepts(gt_motion, mu_ske_p=mu_ske_p)
-                    mse_l.append(mse_seen)
-                    z_l.append(z_sim)
-                    y_l.append(targets)
-                    n_seen_got += gt_motion.shape[0]
-                    if n_seen_got >= max_n:
-                        break
-            mse_s = torch.cat(mse_l, dim=0)[:max_n]
-            z_s = torch.cat(z_l, dim=0)[:max_n]
-            y_s = torch.cat(y_l, dim=0)[:max_n]
-            mp = m.fit_meta_arbiter(
-                mse_s, z_s, y_s, self.seen_classes, n_unseen=len(self.unseen_classes)
-            )
-        dc, dbc = mp['dom_c'], mp['dom_bc']
-        cal_in = math.exp(-dc['bias'] / max(dc['w_lr'], 1e-6))
-        cal_ood2 = math.exp(-(dc['bias'] + 2.0 * dc['w_ood']) / max(dc['w_lr'], 1e-6))
-        db_ratio = dbc['w_debate'] / max(dbc['w_lr'], 1e-6)
-        self.logger.info(
-            f"[META-FIT] iter={nb_iter} M={mse_s.shape[0]} fm={mp['fm_mean']:.4f}+/-{mp['fm_std']:.4f} | "
-            f"GZSL-C(lr={dc['w_lr']:.2f},ood={dc['w_ood']:.2f},b={dc['bias']:+.2f} => cal@0={cal_in:.2f},cal@+2={cal_ood2:.2f}) | "
-            f"GZSL-BC(lr={dbc['w_lr']:.2f},ood={dbc['w_ood']:.2f},db={dbc['w_debate']:.2f}[{db_ratio:.3f}],b={dbc['bias']:+.2f})"
-        )
-        return mp
-
     def test_zsl(self, nb_iter):
         """Evaluate Differential Top-K Arbitration across alpha sweep at zero extra forward cost."""
         m = self.mapping_model
@@ -394,11 +352,10 @@ class ConceptArbitratedTrainer(Trainer):
         return s, u, h
 
     def test_gzsl(self, nb_iter):
-        """GZSL with Flora's inductive domain decision plus optional B (cross-domain debate) & C (meta-arbiter)."""
+        """GZSL with Flora's inductive domain decision (fixed calibration_factor)
+        plus diagnostic sweep over calibration_factor."""
         m = self.mapping_model
         m.eval()
-        if m.use_meta_arbiter:
-            self._fit_meta_arbiter_on_seen(nb_iter)
         mse_l, z_l, y_l = [], [], []
         with torch.no_grad():
             sem = self.current_attuned_semantics()
@@ -415,44 +372,19 @@ class ConceptArbitratedTrainer(Trainer):
 
             cal0 = float(self.args.calibration_factor)
             cands = m.gzsl_candidates(mse_all, z_sim, self.seen_classes, self.unseen_classes)
-            preds = m.gzsl_decide(
-                mse_all, z_sim, self.seen_classes, self.unseen_classes, cal0,
-                cands=cands, use_b=m.use_cross_debate, use_c=m.use_meta_arbiter,
-            )
+            preds = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal0, cands=cands)
             s, u, h = self._gzsl_shu(preds, labels, seen_mask)
             self.logger.info(
                 f"Iter {nb_iter}: Seen Accuracy: {s:.2f}% \t Unseen Accuracy: {u:.2f}% \t Harmonic Mean: {h:.2f}%")
             if h > self.best_accuracy[3]:
                 self.best_accuracy[1], self.best_accuracy[2], self.best_accuracy[3] = s, u, h
 
-            if m.use_cross_debate or m.use_meta_arbiter:
-                bc_hist = getattr(self, '_bc_diag_hist', None)
-                if bc_hist is None:
-                    bc_hist = self._bc_diag_hist = {}
-                cells = [('B0C0', False, False), ('B1C0', True, False)]
-                if m._meta_params is not None:
-                    cells += [('B0C1', False, True), ('B1C1', True, True)]
-                parts = []
-                for name, ub, uc in cells:
-                    p_cell = m.gzsl_decide(
-                        mse_all, z_sim, self.seen_classes, self.unseen_classes, cal0,
-                        cands=cands, use_b=ub, use_c=uc,
-                    )
-                    sc, uc_, hc = self._gzsl_shu(p_cell, labels, seen_mask)
-                    bc_hist.setdefault(name, []).append((nb_iter, sc, uc_, hc))
-                    parts.append(f"{name} S={sc:.2f}/U={uc_:.2f}/H={hc:.2f}")
-                self.logger.info(f"Iter {nb_iter}: [BC-DIAG] " + " | ".join(parts))
-
             best_here = (h, s, u, cal0)
             sweep_rows = {cal0: (s, u, h)}
             for cal in self.GZSL_CAL_SWEEP:
-                p = m.gzsl_decide(
-                    mse_all, z_sim, self.seen_classes, self.unseen_classes, cal,
-                    cands=cands, use_b=m.use_cross_debate, use_c=False,
-                )
+                p = m.gzsl_decide(mse_all, z_sim, self.seen_classes, self.unseen_classes, cal, cands=cands)
                 s_c, u_c, h_c = self._gzsl_shu(p, labels, seen_mask)
-                if not (m.use_meta_arbiter and abs(cal - cal0) < 1e-8):
-                    sweep_rows[cal] = (s_c, u_c, h_c)
+                sweep_rows[cal] = (s_c, u_c, h_c)
                 if h_c > best_here[0]:
                     best_here = (h_c, s_c, u_c, cal)
             if os.environ.get('CODA_GZSL_SWEEP_CSV') == '1':
@@ -474,15 +406,6 @@ class ConceptArbitratedTrainer(Trainer):
 
     def print_best_accuracy(self):
         super().print_best_accuracy()
-        bc_hist = getattr(self, '_bc_diag_hist', None)
-        if bc_hist:
-            self.logger.info('=== 2x2 GZSL Summary (B=Cross-Debate, C=LOCO Adaptive Gate) ===')
-            for name, rows in bc_hist.items():
-                best_it, bs_s, bs_u, bs_h = max(rows, key=lambda r: r[3])
-                last10_h = sum(r[3] for r in rows[-10:]) / min(len(rows), 10)
-                self.logger.info(
-                    f'  [{name}] Best H={bs_h:.2f}% (S={bs_s:.2f}%, U={bs_u:.2f}% @iter {best_it}) | Last10 H={last10_h:.2f}%'
-                )
         bs = getattr(self, 'best_sweep', None)
         if bs is not None:
             self.logger.info(
