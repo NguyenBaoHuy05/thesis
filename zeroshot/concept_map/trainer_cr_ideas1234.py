@@ -58,11 +58,11 @@ class Ideas1234Trainer(ConceptArbitratedTrainer):
         )
 
     def test_zsl(self, nb_iter):
-        """Evaluate active (use_1, use_2, use_3) ZSL config + optional full 8-way inference diagnostic."""
+        """Evaluate active (use_1, use_2, use_3) ZSL config + optional fast inference diagnostic."""
         m = self.mapping_model
         m.eval()
         diag_all = bool(getattr(self.args, 'diag_all', 1))
-        need_mt = m.use_2 or diag_all
+        need_mt = m.use_2
 
         mse_base_l, mse_mt_l, zsim_l, labels_l = [], [], [], []
         sem = self.current_attuned_semantics()
@@ -111,18 +111,19 @@ class Ideas1234Trainer(ConceptArbitratedTrainer):
             k = m.arb_topk
             specs = [
                 ('DiT_base(a=0)',   torch.argmin(mse_base, dim=1)),
-                ('DiT_MT(a=0,+I2)', torch.argmin(mse_mt, dim=1)),
                 ('CODA_000',        m.arbitrate(mse_base, z_sim, diff_std, topk=k, alpha=a, use_1=False)),
                 ('I1_allp(100)',    m.arbitrate(mse_base, z_sim, diff_std, topk=k, alpha=a, use_1=True, i1_mode='allpairs')),
                 ('I1_roff(1r00)',   m.arbitrate(mse_base, z_sim, diff_std, topk=k, alpha=a, use_1=True, i1_mode='runoff')),
-                ('I2_MT(010)',      m.arbitrate(mse_mt,   z_sim, diff_std, topk=k, alpha=a, use_1=False)),
                 ('I3_ax(001)',      m.arbitrate(mse_base, z_sim, diff_ax,  topk=k, alpha=a, use_1=False)),
-                ('I12(110)',        m.arbitrate(mse_mt,   z_sim, diff_std, topk=k, alpha=a, use_1=True, i1_mode='allpairs')),
                 ('I13(101)',        m.arbitrate(mse_base, z_sim, diff_ax,  topk=k, alpha=a, use_1=True, i1_mode='allpairs')),
-                ('I23(011)',        m.arbitrate(mse_mt,   z_sim, diff_ax,  topk=k, alpha=a, use_1=False)),
-                ('I123(111)',       m.arbitrate(mse_mt,   z_sim, diff_ax,  topk=k, alpha=a, use_1=True, i1_mode='allpairs')),
-                ('I1r23(1r11)',     m.arbitrate(mse_mt,   z_sim, diff_ax,  topk=k, alpha=a, use_1=True, i1_mode='runoff')),
+                ('I13_a06',         m.arbitrate(mse_base, z_sim, diff_ax,  topk=k, alpha=0.06, use_1=True, i1_mode='allpairs')),
             ]
+            if need_mt:
+                specs += [
+                    ('DiT_MT(a=0,+I2)', torch.argmin(mse_mt, dim=1)),
+                    ('I2_MT(010)',      m.arbitrate(mse_mt, z_sim, diff_std, topk=k, alpha=a, use_1=False)),
+                    ('I123(111)',       m.arbitrate(mse_mt, z_sim, diff_ax,  topk=k, alpha=a, use_1=True, i1_mode='allpairs')),
+                ]
             parts = []
             for name, p in specs:
                 v = 100.0 * (p == labels).float().mean().item()
@@ -141,11 +142,11 @@ class Ideas1234Trainer(ConceptArbitratedTrainer):
         m.train()
 
     def test_gzsl(self, nb_iter):
-        """Evaluate active (use_1, use_2, use_3) GZSL config + optional full 8-way inference diagnostic."""
+        """Evaluate active (use_1, use_2, use_3) GZSL config + optional fast inference diagnostic."""
         m = self.mapping_model
         m.eval()
         diag_all = bool(getattr(self.args, 'diag_all', 1))
-        need_mt = m.use_2 or diag_all
+        need_mt = m.use_2
 
         mse_l, mse_s_mt_l, mse_u_mt_l, z_l, y_l = [], [], [], [], []
         with torch.no_grad():
@@ -199,22 +200,24 @@ class Ideas1234Trainer(ConceptArbitratedTrainer):
                 if ghist is None:
                     ghist = self._gzsl_diag_hist = {}
                 g_specs = [
-                    ('CODA_000',     mse_s_base, mse_u_base, False, 'allpairs', False),
-                    ('I1_allp(100)', mse_s_base, mse_u_base, True,  'allpairs', False),
-                    ('I1_roff(1r00)',mse_s_base, mse_u_base, True,  'runoff',   False),
-                    ('I2_MT(010)',   mse_s_mt,   mse_u_mt,   False, 'allpairs', False),
-                    ('I3_ax(001)',   mse_s_base, mse_u_base, False, 'allpairs', True),
-                    ('I12(110)',     mse_s_mt,   mse_u_mt,   True,  'allpairs', False),
-                    ('I13(101)',     mse_s_base, mse_u_base, True,  'allpairs', True),
-                    ('I23(011)',     mse_s_mt,   mse_u_mt,   False, 'allpairs', True),
-                    ('I123(111)',    mse_s_mt,   mse_u_mt,   True,  'allpairs', True),
+                    ('CODA_000',     mse_s_base, mse_u_base, False, 'allpairs', False, None),
+                    ('I1_allp(100)', mse_s_base, mse_u_base, True,  'allpairs', False, None),
+                    ('I1_roff(1r00)',mse_s_base, mse_u_base, True,  'runoff',   False, None),
+                    ('I3_ax(001)',   mse_s_base, mse_u_base, False, 'allpairs', True,  None),
+                    ('I13(101)',     mse_s_base, mse_u_base, True,  'allpairs', True,  None),
+                    ('I13_a06',      mse_s_base, mse_u_base, True,  'allpairs', True,  0.06),
                 ]
+                if need_mt:
+                    g_specs += [
+                        ('I2_MT(010)', mse_s_mt, mse_u_mt, False, 'allpairs', False, None),
+                        ('I123(111)',  mse_s_mt, mse_u_mt, True,  'allpairs', True,  None),
+                    ]
                 parts = []
                 thr = math.log(cal0)
-                for name, ms_, mu_, u1, mode1, u3 in g_specs:
+                for name, ms_, mu_, u1, mode1, u3, a_ov in g_specs:
                     cd = m.gzsl_candidates_exp(
                         ms_, mu_, z_sim, self.seen_classes, self.unseen_classes,
-                        use_1=u1, i1_mode=mode1, use_3=u3,
+                        alpha=a_ov, use_1=u1, i1_mode=mode1, use_3=u3,
                     )
                     pr = torch.where(cd['log_ratio'] > thr, cd['pred_unseen'], cd['pred_seen'])
                     sc, uc_, hc = self._gzsl_shu(pr, labels, seen_mask)
