@@ -1,0 +1,3 @@
+feat,setting,low_shot,variant,split,task,seed,S,U,H,calibration_factor,H_last10,sweep_H,sweep_cal
+star,GZSL,,base_diag,48,ntu60_xsub_seen48_unseen12,1,70.82,49.83,58.5,0.75,57.412,,
+star,GZSL,,base_diag,110,ntu120_xsub_seen110_unseen10,1,58.95,73.64,65.48,0.75,63.346999999999994,,
