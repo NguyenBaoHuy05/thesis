@@ -219,7 +219,8 @@ def geometric_evidence(skeleton, primitive_ids, *, softness=0.05,
     return probability, confidence
 
 
-def rule_scores(probability, confidence, kg, forbid_weight=0.5, order_weight=1.0):
+def rule_scores(probability, confidence, kg, forbid_weight=0.5, order_weight=1.0,
+                support_damping=1.0):
     """Bounded rule evidence; absent/unsupported predicates contribute zero."""
     if forbid_weight < 0 or order_weight < 0:
         raise ValueError('Sample rule weights must be nonnegative')
@@ -227,9 +228,15 @@ def rule_scores(probability, confidence, kg, forbid_weight=0.5, order_weight=1.0
     req = torch.as_tensor(kg.W > 0, device=signed.device, dtype=signed.dtype)
     forb = torch.as_tensor(kg.W < 0, device=signed.device, dtype=signed.dtype)
     temporal = torch.tensor([p.startswith('seq.') for p in kg.prim_ids], device=signed.device)
+    use_supported = support_damping is not None and support_damping >= 0
+    supported = (confidence > 0).to(signed.dtype) if use_supported else None
 
     def average(mask):
-        return signed @ mask.T / mask.sum(1).clamp_min(1)
+        if not use_supported:
+            return signed @ mask.T / mask.sum(1).clamp_min(1)
+        count = supported @ mask.T
+        denom = (count + support_damping).clamp_min(1e-8)
+        return torch.where(count > 0, (signed @ mask.T) / denom, torch.zeros_like(count))
 
     ordinary = (~temporal).to(signed.dtype)
     ordered = temporal.to(signed.dtype)
@@ -278,6 +285,14 @@ SAMPLE_ARGS = [
     ('--sample-top', dict(type=int, default=5, help='rerank top-k per domain; 0=all')),
     ('--sample-forbid-weight', dict(type=float, default=0.5)),
     ('--sample-order-weight', dict(type=float, default=1.0)),
+    ('--sample-derive-neg', dict(type=int, default=1, choices=[0, 1],
+                                 help='derive seen negatives from exclusive_group and interaction entailment')),
+    ('--sample-within-weight', dict(type=float, default=1.0,
+                                    help='within-class scatter weight for SeenPrimitiveProbe (0=centroid-only)')),
+    ('--sample-square-margin', dict(type=int, default=0, choices=[0, 1],
+                                    help='1=legacy confidence*|2p-1| squaring; 0=single margin factor')),
+    ('--sample-support-damping', dict(type=float, default=1.0,
+                                      help='damping tau for supported-primitive denominator; <0=legacy all-predicate mean')),
     ('--sample-softness', dict(type=float, default=0.05)),
     ('--sample-forward-sign', dict(type=int, default=1, choices=[-1, 1])),
     ('--sample-order-gap', dict(type=float, default=0.05)),
@@ -289,8 +304,8 @@ class SampleRuleTrainer(FuseTrainer):
     def load_prototypes(self):
         a = self.args
         if (a.sample_strength < 0 or a.sample_top < 0 or a.sample_forbid_weight < 0
-                or a.sample_order_weight < 0 or a.sample_softness <= 0
-                or not 0 <= a.sample_order_gap < 1):
+                or a.sample_order_weight < 0 or a.sample_within_weight < 0
+                or a.sample_softness <= 0 or not 0 <= a.sample_order_gap < 1):
             raise ValueError('Invalid sample rule correction hyperparameters')
         self._raw_path = a.sample_rule_data.format(task=a.task_name)
         if a.sample_source == 'raw' and not os.path.isfile(self._raw_path):
@@ -300,9 +315,20 @@ class SampleRuleTrainer(FuseTrainer):
         self._probe = None
         if a.sample_source == 'feature':
             ds = self.data_loader['train'].dataset
-            self._probe = SeenPrimitiveProbe(ds.data, ds.label, self.seen_classes,
-                                             self.rule_kg, a.probe_ridge,
-                                             a.probe_min_side, a.probe_temperature)
+            self._probe = SeenPrimitiveProbe(
+                ds.data, ds.label, self.seen_classes, self.rule_kg,
+                a.probe_ridge, a.probe_min_side, a.probe_temperature,
+                derive_neg=bool(a.sample_derive_neg),
+                within_weight=a.sample_within_weight,
+                square_margin=bool(a.sample_square_margin),
+            )
+            self.logger.info(
+                f'[sample-rules] probe: classes={len(self._probe.centers)}; '
+                f'observed={int(self._probe.observed.sum())}/{len(self.rule_kg.prim_ids)}; '
+                f'positive_loo={int((self._probe.reliability > 0).sum())}; '
+                f'derive_neg={a.sample_derive_neg}; within_weight={a.sample_within_weight}; '
+                f'square_margin={a.sample_square_margin}; support_damping={a.sample_support_damping}'
+            )
         self._evidence_cache = {}
         self.logger.info(f'[sample-rules] source={a.sample_source}; strength={a.sample_strength}; '
                          f'top={a.sample_top}; temporal grounding={a.sample_source == "raw"}; '
@@ -394,7 +420,8 @@ class SampleRuleTrainer(FuseTrainer):
                     idx = torch.as_tensor(indices, dtype=torch.long, device='cpu')
                     rules = rule_scores(probability[idx].to(self.device), confidence[idx].to(self.device),
                                         self.rule_kg, self.args.sample_forbid_weight,
-                                        self.args.sample_order_weight)[:, classes]
+                                        self.args.sample_order_weight,
+                                        support_damping=self.args.sample_support_damping)[:, classes]
                     gzsl = dict(seen=self.seen_classes, unseen=self.unseen_classes,
                                 calibration_factor=self.args.calibration_factor) if split == 'gzsl' else {}
                     base, corrected = corrected_predictions(
@@ -413,6 +440,7 @@ class SampleRuleTrainer(FuseTrainer):
             base_accuracy = 100 * (base == target).float().mean().item()
             self.best_accuracy[0] = max(self.best_accuracy[0], accuracy)
             self.logger.info(f'Iter {iteration}: ZSL Accuracy: {accuracy:.2f}% ')
+            self.logger.info(f'Iter {iteration}: [base] ZSL Accuracy: {base_accuracy:.2f}%')
             detail = f'base={base_accuracy:.2f} corrected={accuracy:.2f}'
         else:
             seen_mask = torch.isin(target, torch.as_tensor(self.seen_classes))

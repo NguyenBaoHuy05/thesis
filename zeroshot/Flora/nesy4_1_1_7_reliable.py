@@ -40,9 +40,10 @@ class SeenPrimitiveProbe:
     """Balanced kernel ridge on seen class centroids; exact class-LOO reliability."""
 
     def __init__(self, data, labels, seen, kg, ridge=0.1, min_side=2,
-                 temperature=0.5):
-        if ridge <= 0 or min_side < 2 or temperature <= 0:
-            raise ValueError('probe-ridge/temperature must be > 0; probe-min-side >= 2')
+                 temperature=0.5, derive_neg=False, within_weight=0.0,
+                 square_margin=True):
+        if ridge <= 0 or min_side < 2 or temperature <= 0 or within_weight < 0:
+            raise ValueError('probe-ridge/temperature must be > 0; probe-min-side >= 2; within_weight >= 0')
         x = np.asarray(data)
         labels = np.asarray(labels, dtype=np.int64)
         seen = np.asarray(seen, dtype=np.int64)
@@ -51,41 +52,98 @@ class SeenPrimitiveProbe:
         if not np.isin(labels, seen).all():
             raise ValueError('Primitive probe received a non-seen training label')
         centers, classes = [], []
+        xn = None
+        sigma_w = None
+        if within_weight > 0:
+            x64 = x.astype(np.float64)
+            xn = x64 / np.maximum(np.linalg.norm(x64, axis=1, keepdims=True), 1e-8)
+            sigma_w = np.zeros((x.shape[1], x.shape[1]), dtype=np.float64)
         for c in seen:
-            values = x[labels == c]
-            if len(values):
+            mask = labels == c
+            if mask.any():
+                values = x[mask]
                 centers.append(values.mean(0, dtype=np.float64))
                 classes.append(c)
+                if sigma_w is not None:
+                    centered = xn[mask] - xn[mask].mean(0, keepdims=True)
+                    sigma_w += (centered.T @ centered) / len(centered)
         if not centers:
             raise ValueError('No seen training samples for primitive probe')
         centers = np.asarray(centers)
         centers /= np.maximum(np.linalg.norm(centers, axis=1, keepdims=True), 1e-8)
         # An unnormalized constant coordinate provides a regularized intercept.
         design = np.column_stack((centers, np.ones(len(centers))))
+        eigvals = eigvecs = centers_u = None
+        if sigma_w is not None:
+            sigma_w /= len(classes)
+            sigma_w = 0.5 * (sigma_w + sigma_w.T)
+            eigvals, eigvecs = np.linalg.eigh(sigma_w)
+            eigvals = np.maximum(eigvals, 0.0)
+            centers_u = centers @ eigvecs
+        prims = getattr(kg, 'prims', None)
+        groups = {}
+        two_person_idx = None
+        if derive_neg and prims is not None:
+            for idx_p, meta in enumerate(prims):
+                pid = meta.get('id', '')
+                if pid == 'inter.two_person':
+                    two_person_idx = idx_p
+                if pid.startswith('seq.'):
+                    continue
+                group = meta.get('exclusive_group')
+                if group:
+                    groups.setdefault(group, []).append(idx_p)
         self.coef = np.zeros((design.shape[1], len(kg.prim_ids)), np.float32)
         self.reliability = np.zeros(len(kg.prim_ids), np.float32)
         self.temperature = temperature
+        self.square_margin = bool(square_margin)
         self.centers = centers.astype(np.float32)
         self.observed = np.zeros(len(kg.prim_ids), dtype=bool)
         for p, primitive in enumerate(kg.prim_ids):
             if primitive.startswith('seq.'):
                 continue
             y = np.sign(kg.W[classes, p]).astype(np.float64)
+            if derive_neg and prims is not None:
+                meta = prims[p]
+                group = meta.get('exclusive_group')
+                if group:
+                    peers = [q for q in groups.get(group, ()) if q != p]
+                    if peers:
+                        derived = (y == 0) & (kg.W[classes][:, peers] > 0).any(axis=1)
+                        y[derived] = -1.0
+                if (meta.get('part') == 'interaction'
+                        and two_person_idx is not None and p != two_person_idx):
+                    derived = (y == 0) & (kg.W[classes, two_person_idx] < 0)
+                    y[derived] = -1.0
             known = y != 0
             target = y[known]
             np_, nn_ = int((target > 0).sum()), int((target < 0).sum())
             if min(np_, nn_) < min_side:
                 continue
-            z = design[known]
             # Each polarity contributes half of the total training weight.
             w = np.where(target > 0, len(target) / (2 * np_),
                          len(target) / (2 * nn_))
             root = np.sqrt(w)
-            weighted = z * root[:, None]
-            matrix = weighted @ weighted.T + ridge * np.eye(len(target))
-            inverse = np.linalg.solve(matrix, np.eye(len(target)))
-            alpha = inverse @ (root * target)
-            self.coef[:, p] = weighted.T @ alpha
+            if within_weight > 0:
+                m = len(target)
+                inv_sqrt_d = 1.0 / np.sqrt(within_weight * m * eigvals + ridge)
+                inv_sqrt_b = 1.0 / np.sqrt(ridge)
+                z_tilde = np.column_stack((centers_u[known] * inv_sqrt_d,
+                                           np.full(m, inv_sqrt_b)))
+                weighted = z_tilde * root[:, None]
+                matrix = weighted @ weighted.T + np.eye(m)
+                inverse = np.linalg.solve(matrix, np.eye(m))
+                alpha = inverse @ (root * target)
+                theta_tilde = weighted.T @ alpha
+                self.coef[:-1, p] = eigvecs @ (theta_tilde[:-1] * inv_sqrt_d)
+                self.coef[-1, p] = theta_tilde[-1] * inv_sqrt_b
+            else:
+                z = design[known]
+                weighted = z * root[:, None]
+                matrix = weighted @ weighted.T + ridge * np.eye(len(target))
+                inverse = np.linalg.solve(matrix, np.eye(len(target)))
+                alpha = inverse @ (root * target)
+                self.coef[:, p] = weighted.T @ alpha
             # Delete one entire class centroid, not one training example.
             loo = target - alpha / (np.diag(inverse) * root)
             balanced = 0.5 * ((loo[target > 0] > 0).mean()
@@ -105,8 +163,9 @@ class SeenPrimitiveProbe:
         centers = torch.as_tensor(self.centers, device=features.device)
         proximity = (features @ centers.T).amax(1).clamp(0, 1)
         confidence = reliability[None] * proximity[:, None]
-        # A weak margin is uncertain even if class-LOO reliability is high.
-        confidence = confidence * (2 * probability - 1).abs()
+        if self.square_margin:
+            # A weak margin is uncertain even if class-LOO reliability is high.
+            confidence = confidence * (2 * probability - 1).abs()
         return probability, confidence
 
 
