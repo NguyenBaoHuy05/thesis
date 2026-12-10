@@ -82,12 +82,9 @@ class SeenPrimitiveProbe:
             centers_u = centers @ eigvecs
         prims = getattr(kg, 'prims', None)
         groups = {}
-        two_person_idx = None
         if derive_neg and prims is not None:
             for idx_p, meta in enumerate(prims):
                 pid = meta.get('id', '')
-                if pid == 'inter.two_person':
-                    two_person_idx = idx_p
                 if pid.startswith('seq.'):
                     continue
                 group = meta.get('exclusive_group')
@@ -104,17 +101,12 @@ class SeenPrimitiveProbe:
                 continue
             y = np.sign(kg.W[classes, p]).astype(np.float64)
             if derive_neg and prims is not None:
-                meta = prims[p]
-                group = meta.get('exclusive_group')
+                group = prims[p].get('exclusive_group')
                 if group:
                     peers = [q for q in groups.get(group, ()) if q != p]
                     if peers:
                         derived = (y == 0) & (kg.W[classes][:, peers] > 0).any(axis=1)
                         y[derived] = -1.0
-                if (meta.get('part') == 'interaction'
-                        and two_person_idx is not None and p != two_person_idx):
-                    derived = (y == 0) & (kg.W[classes, two_person_idx] < 0)
-                    y[derived] = -1.0
             known = y != 0
             target = y[known]
             np_, nn_ = int((target > 0).sum()), int((target < 0).sum())
@@ -252,17 +244,13 @@ def prepare_reliable(opts):
              'align_iter', 'eval_iter', 'train_batch_size', 'test_batch_size',
              'eval_class_chunk']
     config = {key: getattr(opts, key, None) for key in keys}
-    for key in ('kg_prims', 'kg_rules', 'sample_rule_data'):
+    for key in ('kg_prims', 'kg_rules'):
         path = config.get(key)
         if path and os.path.isfile(path):
-            if key.startswith('kg_'):
-                with open(path, 'rb') as source:
-                    config[key + '_sha256'] = hashlib.sha256(source.read()).hexdigest()
-            else:
-                stat = os.stat(path)
-                config[key + '_stat'] = [stat.st_size, stat.st_mtime_ns]
-    # The effective PKU KG and per-task raw sidecars can differ from the paths
-    # before dataset substitution; bind those inputs as well.
+            with open(path, 'rb') as source:
+                config[key + '_sha256'] = hashlib.sha256(source.read()).hexdigest()
+    # The effective PKU KG can differ from the paths before dataset substitution;
+    # bind those inputs as well.
     effective_inputs = {}
     for task, cfg_path, _ in C.SPLITS.values():
         paths = list(C.kg_for_task(task, opts.kg_prims, opts.kg_rules)) + [cfg_path]
@@ -270,10 +258,6 @@ def prepare_reliable(opts):
             if os.path.isfile(path):
                 with open(path, 'rb') as source:
                     effective_inputs[path] = hashlib.sha256(source.read()).hexdigest()
-        raw_path = getattr(opts, 'sample_rule_data', '').format(task=task)
-        if raw_path and os.path.isfile(raw_path):
-            stat = os.stat(raw_path)
-            effective_inputs[raw_path] = [stat.st_size, stat.st_mtime_ns]
     config['inputs'] = effective_inputs
     opts.variant_tag = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()[:12]
 
